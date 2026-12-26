@@ -8,6 +8,7 @@ with the corpus.
 
 from __future__ import annotations
 
+from collections import Counter
 from typing import ClassVar
 
 from ..data import NEMOTRON, TULU, TrainingCorpus
@@ -17,9 +18,13 @@ from .rates import Rate, false_discovery_share
 
 class Replication(Experiment):
     corpus: ClassVar[TrainingCorpus]
+    decon_result: ClassVar[str]
 
     def run(self):
-        documents = self.study.questions(self.corpus)
+        # The whole corpus: a prefix can be a single source. The first 100,000
+        # math rows of the Tulu 3 mixture are all PersonaHub word problems.
+        full = self.study.full_documents(self.corpus)
+        documents = [document.problem for document in full]
         split = self.study.split(self.corpus)
 
         filters = {}
@@ -37,9 +42,23 @@ class Replication(Experiment):
                 "fd_share": false_discovery_share(control, measurement),
             }
 
+        # decon is a separate binary; include it when it has been run on these documents.
+        decon = self.study.decon_result(self.decon_result, len(documents))
+        if decon:
+            measurement = Rate(len(decon["measure"]), len(split.measurement))
+            control = Rate(len(decon["control"]), len(split.control))
+            filters["decon"] = {
+                "detect": measurement.percent,
+                "fp": control.percent,
+                "n_detect": measurement.count,
+                "n_fp": control.count,
+                "fd_share": false_discovery_share(control, measurement),
+            }
+
         return {
             "corpus": self.corpus.name,
             "docs": len(documents),
+            "sources": dict(Counter(document.source for document in full).most_common()),
             "n_measure": len(split.measurement),
             "n_control": len(split.control),
             "filters": filters,
@@ -67,18 +86,21 @@ class TuluReplication(Replication):
     """
 
     name = "tulu"
-    title = "Replication on the Tulu 3 math SFT data (100,000 documents)"
+    decon_result = "decon_tulu"
+    title = "Replication on all of the Tulu 3 math SFT data"
     corpus = TULU
 
 
 class NemotronReplication(Replication):
-    """Nemotron's May 2026 release falls between Dolci's two groups.
+    """Nemotron's June 2026 release falls between Dolci's two groups.
 
-    Everything published before May 2026 could be inside it and becomes
+    Everything published before then could be inside it and becomes
     measurement, including the early-2026 sets that are controls for Dolci.
-    Only sets from June 2026 onward can serve as its control.
+    Only sets from June 2026 onward can serve as its control, and of those only
+    the questions whose source paper appeared after the release.
     """
 
     name = "nemotron"
-    title = "Replication on Nemotron-SFT-Math-v4 (100,000 documents)"
+    decon_result = "decon_nemotron"
+    title = "Replication on all of Nemotron-SFT-Math-v4"
     corpus = NEMOTRON

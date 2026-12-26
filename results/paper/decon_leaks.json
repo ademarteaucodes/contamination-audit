@@ -1,0 +1,142 @@
+{
+ "items": [
+  "hmmt_feb_2024_0004",
+  "hmmt_feb_2024_0024",
+  "olym_en_easy_0073",
+  "olym_en_hard_0077",
+  "olym_en_easy_0011",
+  "olym_en_hard_0011",
+  "olym_en_hard_0063",
+  "olym_en_easy_0002",
+  "olym_en_hard_0017",
+  "olym_en_easy_0033",
+  "olym_en_easy_0056",
+  "olym_en_easy_0052"
+ ],
+ "scores": {
+  "real": {
+   "hmmt_feb_2024_0004": 0.18360912799835205,
+   "hmmt_feb_2024_0024": 1.0,
+   "olym_en_easy_0073": 0.35016894340515137,
+   "olym_en_hard_0077": 0.1726752668619156,
+   "olym_en_easy_0011": 0.7861772775650024,
+   "olym_en_hard_0011": 0.0,
+   "olym_en_hard_0063": 0.2973555326461792,
+   "olym_en_easy_0002": 0.0,
+   "olym_en_hard_0017": 0.027373559772968292,
+   "olym_en_easy_0033": 0.6916640400886536,
+   "olym_en_easy_0056": 0.6356110572814941,
+   "olym_en_easy_0052": 0.0
+  },
+  "verbatim": {
+   "hmmt_feb_2024_0004": 1.0,
+   "hmmt_feb_2024_0024": 1.0,
+   "olym_en_easy_0073": 1.0,
+   "olym_en_hard_0077": 1.0,
+   "olym_en_easy_0011": 1.0,
+   "olym_en_hard_0011": 1.0,
+   "olym_en_hard_0063": 1.0,
+   "olym_en_easy_0002": 0.0,
+   "olym_en_hard_0017": 1.0,
+   "olym_en_easy_0033": 1.0,
+   "olym_en_easy_0056": 1.0,
+   "olym_en_easy_0052": 1.0
+  },
+  "spacing": {
+   "hmmt_feb_2024_0004": 0.18360912799835205,
+   "hmmt_feb_2024_0024": 0.2989242374897003,
+   "olym_en_easy_0073": 1.0,
+   "olym_en_hard_0077": 1.0,
+   "olym_en_easy_0011": 1.0,
+   "olym_en_hard_0011": 1.0,
+   "olym_en_hard_0063": 1.0,
+   "olym_en_easy_0002": 0.0,
+   "olym_en_hard_0017": 1.0,
+   "olym_en_easy_0033": 1.0,
+   "olym_en_easy_0056": 1.0,
+   "olym_en_easy_0052": 1.0
+  },
+  "contest_paper": {
+   "hmmt_feb_2024_0004": 0.17749053239822388,
+   "hmmt_feb_2024_0024": 0.1810733824968338,
+   "olym_en_easy_0073": 0.8753921985626221,
+   "olym_en_hard_0077": 0.9428758025169373,
+   "olym_en_easy_0011": 0.874087393283844,
+   "olym_en_hard_0011": 0.06835683435201645,
+   "olym_en_hard_0063": 0.9343842267990112,
+   "olym_en_easy_0002": 0.0,
+   "olym_en_hard_0017": 0.04085852578282356,
+   "olym_en_easy_0033": 0.8742431402206421,
+   "olym_en_easy_0056": 1.0,
+   "olym_en_easy_0052": 0.9152543544769287
+  }
+ },
+ "kept_5grams": {
+  "real": {
+   "hmmt_feb_2024_0004": 0.7246376811594203,
+   "hmmt_feb_2024_0024": 0.989247311827957,
+   "olym_en_easy_0073": 0.04,
+   "olym_en_hard_0077": 0.26973684210526316,
+   "olym_en_easy_0011": 0.5303030303030303,
+   "olym_en_hard_0011": 0.13333333333333333,
+   "olym_en_hard_0063": 0.2185430463576159,
+   "olym_en_easy_0002": 0.2727272727272727,
+   "olym_en_hard_0017": 0.3076923076923077,
+   "olym_en_easy_0033": 0.6851851851851852,
+   "olym_en_easy_0056": 0.09210526315789473,
+   "olym_en_easy_0052": 0.015151515151515152
+  },
+  "verbatim": {
+   "hmmt_feb_2024_0004": 1.0,
+   "hmmt_feb_2024_0024": 1.0,
+   "olym_en_easy_0073": 1.0,
+   "olym_en_hard_0077": 1.0,
+   "olym_en_easy_0011": 1.0,
+   "olym_en_hard_0011": 1.0,
+   "olym_en_hard_0063": 1.0,
+   "olym_en_easy_0002": 1.0,
+   "olym_en_hard_0017": 1.0,
+   "olym_en_easy_0033": 1.0,
+   "olym_en_easy_0056": 1.0,
+   "olym_en_easy_0052": 1.0
+  },
+  "spacing": {
+   "hmmt_feb_2024_0004": 0.463768115942029,
+   "hmmt_feb_2024_0024": 0.45161290322580644,
+   "olym_en_easy_0073": 0.5733333333333334,
+   "olym_en_hard_0077": 0.8552631578947368,
+   "olym_en_easy_0011": 1.0,
+   "olym_en_hard_0011": 0.5,
+   "olym_en_hard_0063": 0.7880794701986755,
+   "olym_en_easy_0002": 0.7727272727272727,
+   "olym_en_hard_0017": 0.5692307692307692,
+   "olym_en_easy_0033": 1.0,
+   "olym_en_easy_0056": 0.3684210526315789,
+   "olym_en_easy_0052": 1.0
+  },
+  "contest_paper": {
+   "hmmt_feb_2024_0004": 0.4492753623188406,
+   "hmmt_feb_2024_0024": 0.3655913978494624,
+   "olym_en_easy_0073": 0.48,
+   "olym_en_hard_0077": 0.8092105263157895,
+   "olym_en_easy_0011": 0.8939393939393939,
+   "olym_en_hard_0011": 0.48333333333333334,
+   "olym_en_hard_0063": 0.7483443708609272,
+   "olym_en_easy_0002": 0.6818181818181818,
+   "olym_en_hard_0017": 0.49230769230769234,
+   "olym_en_easy_0033": 0.8703703703703703,
+   "olym_en_easy_0056": 0.35526315789473684,
+   "olym_en_easy_0052": 0.8939393939393939
+  }
+ },
+ "found": {
+  "real": 1,
+  "verbatim": 11,
+  "spacing": 9,
+  "contest_paper": 7
+ },
+ "kept_5grams_controls": {
+  "spacing": 0.875,
+  "contest_paper": 0.8461538461538461
+ }
+}

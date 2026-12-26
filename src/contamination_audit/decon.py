@@ -14,31 +14,50 @@ and pass the binary at target/release/decon to `contamination-audit decon`.
 from __future__ import annotations
 
 import hashlib
+import json
 import logging
 import re
+import shutil
 import subprocess
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass
 from pathlib import Path
+from statistics import median
+from typing import ClassVar
 
-from .data import DOLCI, BenchmarkItem, TrainingDocument
+from .data import DOLCI, NEMOTRON, TULU, BenchmarkItem, TrainingCorpus, TrainingDocument
 from .experiments.base import Experiment, Study
 from .experiments.scaling import CORPUS_SIZES
 from .jsonio import write_jsonl
 
 log = logging.getLogger(__name__)
 
-SCORE_THRESHOLDS = (0.8, 0.6, 0.4, 0.2)  # 0.8 is decon's default
+DEFAULT_THRESHOLD = 0.8
+SCORE_THRESHOLDS = (DEFAULT_THRESHOLD, 0.6, 0.4, 0.2)
+
+
+@dataclass(frozen=True)
+class DeconFindings:
+    documents: int  # training documents decon reports as contaminated
+    items: list[int]  # positions, in the eval file, of the items they contaminate
+
+    def as_json(self) -> dict:
+        return {"documents": self.documents, "items": self.items}
 
 
 @dataclass(frozen=True)
 class DeconBinary:
     path: Path
 
-    def contaminated_documents(
-        self, training: Path, evals: Path, report: Path, threshold: float | None = None
-    ) -> int:
-        """How many training documents decon reports as contaminated."""
+    def detect(
+        self,
+        training: Path,
+        evals: Path,
+        report: Path,
+        threshold: float | None = None,
+        index_answers: bool = True,
+    ) -> DeconFindings:
+        """What decon reports as contaminated, at its defaults unless told otherwise."""
         command = [
             str(self.path), "detect",
             "--training-dir", str(training),
@@ -48,6 +67,10 @@ class DeconBinary:
         ]  # fmt: skip
         if threshold is not None:
             command += ["--contamination-score-threshold", str(threshold)]
+        if not index_answers:
+            command += ["--index-answers", "false"]
+        # A report left by an earlier run would be read as this run's.
+        shutil.rmtree(report, ignore_errors=True)
 
         # decon draws box characters, which Windows' default codec cannot decode.
         finished = subprocess.run(
@@ -61,7 +84,17 @@ class DeconBinary:
         reported = re.search(r"Contaminated documents\s*│?\s*([\d,]+)", finished.stdout)
         if not reported:
             raise RuntimeError(f"decon's report did not parse:\n{finished.stdout[-800:]}")
-        return int(reported.group(1).replace(",", ""))
+        # The report holds one line per contaminated (document, item) pair, above
+        # the threshold only; eval_instance_index is the item's line in the eval file.
+        items = {row["eval_instance_index"] for row in report_rows(report)}
+        return DeconFindings(int(reported.group(1).replace(",", "")), sorted(items))
+
+
+def report_rows(report: Path) -> Iterator[dict]:
+    for path in sorted(report.rglob("*.jsonl")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                yield json.loads(line)
 
 
 def write_training_set(documents: Iterable[TrainingDocument], directory: Path) -> int:
@@ -91,58 +124,327 @@ def write_eval_set(items: Iterable[BenchmarkItem], group: str, directory: Path) 
 
 
 class DeconRun(Experiment):
-    """decon at its default setting, a sweep of its score threshold, and optionally
-    the corpus sizes of the scaling experiment."""
+    """decon at its default setting on one corpus, writing results/paper/<name>.json."""
 
-    name = "decon"
-    title = "Ai2 decon on the main corpus"
+    corpus: ClassVar[TrainingCorpus]
 
     def __init__(self, study: Study, binary: Path, scaling: bool = False) -> None:
         super().__init__(study)
         self.decon = DeconBinary(binary)
         self.scaling = scaling
-        self.work = study.paths.work / "decon"
+        self.work = study.paths.work / self.name
+
+    def training_documents(self) -> list[TrainingDocument]:
+        return self.study.full_documents(self.corpus)
 
     def run(self):
-        split = self.study.split(DOLCI)
+        split = self.study.split(self.corpus)
         training = self.work / "training"
         result = {
-            "corpus_rows": write_training_set(self.study.documents(DOLCI), training),
+            "corpus_rows": write_training_set(self.training_documents(), training),
             "n_measure": write_eval_set(split.measurement, "measure", self.work / "evals_measure"),
             "n_control": write_eval_set(split.control, "control", self.work / "evals_control"),
         }
-
+        # Flagged items under the same keys as flag_counts uses for every other filter.
+        result["documents"] = {}
         for group in ("measure", "control"):
-            result[group] = self.decon.contaminated_documents(
+            findings = self.decon.detect(
                 training, self.work / f"evals_{group}", self.work / f"report_{group}"
             )
-
-        result["threshold_sweep"] = {
-            threshold: self.decon.contaminated_documents(
-                training, self.work / "evals_measure", self.work / f"report_t{threshold}", threshold
-            )
-            for threshold in SCORE_THRESHOLDS
-        }
-
-        if self.scaling:
-            # decon is not a rule in this package, so the claim that it stays at
-            # zero across corpus sizes needs its own run at each size.
-            result["scaling"] = {}
-            for size in CORPUS_SIZES:
-                sized = self.work / "training_scaling"
-                write_training_set(self.study.documents(DOLCI, size), sized)
-                result["scaling"][size] = self.decon.contaminated_documents(
-                    sized, self.work / "evals_measure", self.work / f"report_size{size}"
-                )
+            result[group] = findings.items
+            result["documents"][group] = findings.documents
         return result
 
     def report(self, result):
         lines = [
-            f"measurement {result['measure']}/{result['n_measure']}, "
-            f"control {result['control']}/{result['n_control']} contaminated"
+            f"measurement {len(result['measure'])}/{result['n_measure']} items, "
+            f"control {len(result['control'])}/{result['n_control']} items flagged; "
+            f"{result['documents']['measure']} and {result['documents']['control']} "
+            "contaminated documents"
         ]
-        for threshold, hits in result["threshold_sweep"].items():
-            lines.append(f"score threshold {threshold}: {hits} contaminated documents")
-        for size, hits in result.get("scaling", {}).items():
-            lines.append(f"{size:>9,d} documents: {hits} contaminated")
+
+        def found(findings):
+            return f"{len(findings['items'])} items, {findings['documents']} documents"
+
+        for group, by_threshold in result.get("threshold_sweep", {}).items():
+            for threshold, findings in by_threshold.items():
+                lines.append(f"threshold {threshold}, {group}: {found(findings)}")
+        for group, findings in result.get("without_answers", {}).items():
+            lines.append(f"without answers, {group}: {found(findings)}")
+        for size, findings in result.get("scaling", {}).items():
+            # sizes are ints when just run, strings when read back from JSON
+            lines.append(f"{int(size):>9,d} documents: {found(findings)}")
         return lines
+
+
+class DolciDecon(DeconRun):
+    """On all of Dolci, with a sweep of decon's score threshold and, optionally,
+    every corpus size of the scaling experiment."""
+
+    name = "decon"
+    title = "Ai2 decon on all of Dolci"
+    corpus = DOLCI
+
+    def run(self):
+        result = super().run()
+        training = self.work / "training"
+        # Swept on the controls too: what a lower threshold adds is only
+        # contamination if it adds more measurement items than controls.
+        result["threshold_sweep"] = {
+            group: {
+                threshold: (
+                    {"documents": result["documents"][group], "items": result[group]}
+                    if threshold == DEFAULT_THRESHOLD
+                    else self.decon.detect(
+                        training,
+                        self.work / f"evals_{group}",
+                        self.work / f"report_{group}_t{threshold}",
+                        threshold,
+                    ).as_json()
+                )
+                for threshold in SCORE_THRESHOLDS
+            }
+            for group in ("measure", "control")
+        }
+        # Our eval files carry the benchmark answer and the training documents do
+        # not, so a question matched alone is scored on decon's question-and-answer
+        # weights, where the question term counts 0.75: below the 0.8 default even
+        # for a verbatim copy. Without indexed answers that ceiling is gone.
+        result["without_answers"] = {
+            group: self.decon.detect(
+                training,
+                self.work / f"evals_{group}",
+                self.work / f"report_{group}_without_answers",
+                index_answers=False,
+            ).as_json()
+            for group in ("measure", "control")
+        }
+        if self.scaling:
+            # decon is not a rule in this package, so the claim that it stays at
+            # zero across corpus sizes needs its own run at each size.
+            documents = self.training_documents()
+            result["scaling"] = {}
+            for size in CORPUS_SIZES:
+                if size is None:  # the whole corpus, already run above
+                    result["scaling"][len(documents)] = result["threshold_sweep"]["measure"][
+                        DEFAULT_THRESHOLD
+                    ]
+                    continue
+                sized = self.work / "training_scaling"
+                write_training_set(documents[:size], sized)
+                result["scaling"][size] = self.decon.detect(
+                    sized, self.work / "evals_measure", self.work / f"report_size{size}"
+                ).as_json()
+        return result
+
+
+class TuluDecon(DeconRun):
+    name = "decon_tulu"
+    title = "Ai2 decon on all of the Tulu 3 math SFT data"
+    corpus = TULU
+
+
+class NemotronDecon(DeconRun):
+    name = "decon_nemotron"
+    title = "Ai2 decon on all of Nemotron-SFT-Math-v4"
+    corpus = NEMOTRON
+
+
+class PlantedDecon(DeconRun):
+    """decon's recall on the control items planted into Dolci.
+
+    The same documents as the planted experiment, so the recall is comparable
+    with the other filters'. Only the planted documents are searched: recall
+    counts an item when one of its own planted copies is flagged, which the
+    rest of the corpus cannot change.
+    """
+
+    name = "decon_planted"
+    title = "Ai2 decon's recall on control items planted into Dolci"
+    corpus = DOLCI
+
+    SETTINGS: ClassVar[dict[str, dict]] = {
+        "default": {},
+        **{f"threshold {t}": {"threshold": t} for t in SCORE_THRESHOLDS[1:]},
+        "without answers": {"index_answers": False},
+    }
+
+    def run(self):
+        from .experiments.planted import planted_documents
+        from .experiments.rates import bootstrap_rate
+
+        control, planted, forms = planted_documents(self.study, realistic=True)
+        evals = self.work / "evals_control"
+        write_eval_set(control, "control", evals)
+        result = {"planted": len(planted), "forms": {}}
+        for form, documents in forms.items():
+            training = self.work / form / "training"
+            write_training_set(
+                (
+                    TrainingDocument(f"planted-{i}", text, "planted")
+                    for i, text in zip(planted, documents, strict=True)
+                ),
+                training,
+            )
+            result["forms"][form] = {}
+            for setting, options in self.SETTINGS.items():
+                findings = self.decon.detect(
+                    training, evals, self.work / form / setting.replace(" ", "_"), **options
+                )
+                within = {planted.index(i) for i in findings.items if i in planted}
+                result["forms"][form][setting] = bootstrap_rate(within, len(planted))
+        return result
+
+    def report(self, result):
+        lines = [f"{result['planted']} items planted; recall by form and setting"]
+        for form, settings in result["forms"].items():
+            cells = [f"{s} {r['pct']:.0f}%" for s, r in settings.items()]
+            lines.append(f"{form:16s} " + "  ".join(cells))
+        return lines
+
+
+class LeakDecon(DeconRun):
+    """Why decon recovers nearly every planted copy and few real leaks.
+
+    Without indexed answers, scores the real leak documents alone, which tests whether
+    the rest of the corpus matters, and copies of the same items edited as in
+    `realistic`, which tests whether those edits explain the gap. The share of each
+    item's 5-grams that survive shows how much each kind of copy changes the text,
+    on the leak items and on the planted controls.
+    """
+
+    name = "decon_leaks"
+    title = "Ai2 decon on real leaks and on edited copies of the same items"
+    corpus = DOLCI
+
+    def run(self):
+        from .experiments.planted import REALISTIC_FORMS, planted_documents
+        from .experiments.realistic import READ_AS_LEAKS, kept_ngrams
+
+        measurement = list(self.study.split(DOLCI).measurement)
+        position = {item.id: i for i, item in enumerate(measurement)}
+        leaks = [key for key in READ_AS_LEAKS if key in position]
+        nearest = self.study.load_result("embedding")["nearest"]
+        corpus = self.study.full_documents(DOLCI)
+        evals = self.work / "evals"
+        write_eval_set(measurement, "measure", evals)
+
+        copies = {
+            "real": {key: corpus[nearest[key][1]].problem for key in leaks},
+            "verbatim": {key: measurement[position[key]].problem for key in leaks},
+        }
+        for name, form in REALISTIC_FORMS.items():
+            copies[name] = {key: form(measurement[position[key]], "") for key in leaks}
+
+        result = {"items": leaks, "scores": {}, "kept_5grams": {}, "found": {}}
+        for condition, documents in copies.items():
+            training = self.work / condition / "training"
+            write_training_set(
+                (TrainingDocument(key, text, "leak") for key, text in documents.items()), training
+            )
+            # A threshold near zero, so the report holds the score of every near miss.
+            report = self.work / condition / "report"
+            self.decon.detect(training, evals, report, threshold=0.01, index_answers=False)
+            best = dict.fromkeys(leaks, 0.0)
+            for row in report_rows(report):
+                key = measurement[row["eval_instance_index"]].id
+                if key in best:
+                    best[key] = max(best[key], row["contamination_score"])
+            result["scores"][condition] = best
+            result["found"][condition] = sum(s >= DEFAULT_THRESHOLD for s in best.values())
+            result["kept_5grams"][condition] = {
+                key: kept_ngrams(measurement[position[key]].problem, text)
+                for key, text in documents.items()
+            }
+
+        control, planted, forms = planted_documents(self.study, realistic=True)
+        result["kept_5grams_controls"] = {
+            form: median(
+                kept_ngrams(control[i].problem, text)
+                for i, text in zip(planted, forms[form], strict=True)
+            )
+            for form in REALISTIC_FORMS
+        }
+        return result
+
+    def report(self, result):
+        lines = [f"{len(result['items'])} leaks in the measurement set, without indexed answers"]
+        for condition, found in result["found"].items():
+            kept = median(result["kept_5grams"][condition].values())
+            lines.append(
+                f"{condition:14s} {found} at or above {DEFAULT_THRESHOLD}; "
+                f"median 5-grams kept {kept:.2f}"
+            )
+        for form, kept in result["kept_5grams_controls"].items():
+            lines.append(f"{form:14s} on planted controls: median 5-grams kept {kept:.2f}")
+        return lines
+
+
+def with_identical_texts(items: Iterable[int], texts: Sequence[str]) -> list[int]:
+    """decon reports the first of several identical questions; this adds the others."""
+    flagged = {texts[i] for i in items}
+    return [i for i, text in enumerate(texts) if text in flagged]
+
+
+class CodeDecon(DeconRun):
+    """decon on the programming problems of `code_domain`, over all of Dolci.
+
+    These problems have no short answer to index, so decon scores the question alone
+    and the ceiling that hides verbatim copies in `decon` does not apply.
+    """
+
+    name = "decon_code"
+    title = "Ai2 decon on programming problems, over all of Dolci"
+    corpus = DOLCI
+
+    def run(self):
+        from .experiments.code_domain import CodeDomain, planted_forms, text_items
+        from .experiments.frozen import rate_with_interval
+
+        domain = CodeDomain(self.study)
+        groups = domain._groups()
+        # The Dolci run writes the same documents.
+        training = self.study.paths.work / DolciDecon.name / "training"
+        if not (training / "dolci.jsonl").exists():
+            write_training_set(self.training_documents(), training)
+        result = {"rates": {}, "documents": {}, "flagged": {}, "recall": {}}
+        for group, problems in groups.items():
+            texts = [p.description for p in problems]
+            evals = self.work / f"evals_{group}"
+            write_eval_set(text_items(problems), group, evals)
+            findings = self.decon.detect(training, evals, self.work / f"report_{group}")
+            items = with_identical_texts(findings.items, texts)
+            result["rates"][group] = rate_with_interval(len(items), len(problems))
+            result["documents"][group] = findings.documents
+            result["flagged"][group] = [problems[i].id for i in items]
+            if group == "leetcode_2025":
+                continue
+            result["recall"][group] = {}
+            for form, copies in planted_forms(problems, domain._fillers(len(problems))).items():
+                planted = self.work / group / form / "training"
+                write_training_set(
+                    (TrainingDocument(str(i), text, "planted") for i, text in enumerate(copies)),
+                    planted,
+                )
+                found = self.decon.detect(planted, evals, self.work / group / form / "report")
+                result["recall"][group][form] = rate_with_interval(
+                    len(with_identical_texts(found.items, texts)), len(problems)
+                )
+        return result
+
+    def report(self, result):
+        lines = [f"{g}: {r['flagged']}/{r['n']} flagged" for g, r in result["rates"].items()]
+        for group, forms in result["recall"].items():
+            cells = [f"{form} {rate['pct']:.0f}%" for form, rate in forms.items()]
+            lines.append(f"planted {group} " + "  ".join(cells))
+        return lines
+
+
+DECON_RUNS: dict[str, type[DeconRun]] = {
+    "dolci": DolciDecon,
+    "tulu": TuluDecon,
+    "nemotron": NemotronDecon,
+    "planted": PlantedDecon,
+    "leaks": LeakDecon,
+    "code": CodeDecon,
+}
