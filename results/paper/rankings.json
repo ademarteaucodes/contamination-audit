@@ -1,0 +1,877 @@
+{
+ "rules": [
+  "s1-8gram-word",
+  "ot3-13gram-qwen-or-fuzz75",
+  "ot114k-fuzz95",
+  "tulu3-8gram-50pct",
+  "decon, no answers",
+  "word n=13",
+  "fuzz 65",
+  "phrase 0.20",
+  "cosine 0.85"
+ ],
+ "populations": {
+  "all": {
+   "n": 126,
+   "labelled": {
+    "s1-8gram-word": 55.55555555555556,
+    "ot3-13gram-qwen-or-fuzz75": 64.28571428571429,
+    "ot114k-fuzz95": 29.365079365079367,
+    "tulu3-8gram-50pct": 42.06349206349206,
+    "decon, no answers": 35.714285714285715,
+    "word n=13": 30.158730158730158,
+    "fuzz 65": 69.04761904761905,
+    "phrase 0.20": 38.88888888888889,
+    "cosine 0.85": 70.63492063492063
+   },
+   "best_on_labelled": [
+    "cosine 0.85"
+   ],
+   "by_form": {
+    "verbatim": {
+     "s1-8gram-word": 98.4126984126984,
+     "ot3-13gram-qwen-or-fuzz75": 100.0,
+     "ot114k-fuzz95": 100.0,
+     "tulu3-8gram-50pct": 100.0,
+     "decon, no answers": 88.88888888888889,
+     "word n=13": 91.26984126984127,
+     "fuzz 65": 100.0,
+     "phrase 0.20": 98.4126984126984,
+     "cosine 0.85": 100.0
+    },
+    "with_answer": {
+     "s1-8gram-word": 98.4126984126984,
+     "ot3-13gram-qwen-or-fuzz75": 100.0,
+     "ot114k-fuzz95": 77.77777777777779,
+     "tulu3-8gram-50pct": 100.0,
+     "decon, no answers": 88.88888888888889,
+     "word n=13": 91.26984126984127,
+     "fuzz 65": 100.0,
+     "phrase 0.20": 98.4126984126984,
+     "cosine 0.85": 100.0
+    },
+    "retypeset": {
+     "s1-8gram-word": 86.5079365079365,
+     "ot3-13gram-qwen-or-fuzz75": 100.0,
+     "ot114k-fuzz95": 42.857142857142854,
+     "tulu3-8gram-50pct": 53.96825396825397,
+     "decon, no answers": 82.53968253968253,
+     "word n=13": 54.761904761904766,
+     "fuzz 65": 100.0,
+     "phrase 0.20": 65.87301587301587,
+     "cosine 0.85": 100.0
+    },
+    "stem": {
+     "s1-8gram-word": 79.36507936507937,
+     "ot3-13gram-qwen-or-fuzz75": 86.5079365079365,
+     "ot114k-fuzz95": 0.0,
+     "tulu3-8gram-50pct": 23.809523809523807,
+     "decon, no answers": 0.0,
+     "word n=13": 68.25396825396825,
+     "fuzz 65": 46.82539682539682,
+     "phrase 0.20": 76.98412698412699,
+     "cosine 0.85": 16.666666666666664
+    },
+    "in_conversation": {
+     "s1-8gram-word": 98.4126984126984,
+     "ot3-13gram-qwen-or-fuzz75": 100.0,
+     "ot114k-fuzz95": 0.0,
+     "tulu3-8gram-50pct": 100.0,
+     "decon, no answers": 88.88888888888889,
+     "word n=13": 91.26984126984127,
+     "fuzz 65": 23.809523809523807,
+     "phrase 0.20": 98.4126984126984,
+     "cosine 0.85": 1.5873015873015872
+    },
+    "spacing": {
+     "s1-8gram-word": 96.03174603174604,
+     "ot3-13gram-qwen-or-fuzz75": 100.0,
+     "ot114k-fuzz95": 85.71428571428571,
+     "tulu3-8gram-50pct": 81.74603174603175,
+     "decon, no answers": 88.88888888888889,
+     "word n=13": 70.63492063492063,
+     "fuzz 65": 100.0,
+     "phrase 0.20": 84.92063492063492,
+     "cosine 0.85": 100.0
+    },
+    "contest_paper": {
+     "s1-8gram-word": 96.03174603174604,
+     "ot3-13gram-qwen-or-fuzz75": 100.0,
+     "ot114k-fuzz95": 53.17460317460318,
+     "tulu3-8gram-50pct": 81.74603174603175,
+     "decon, no answers": 76.98412698412699,
+     "word n=13": 70.63492063492063,
+     "fuzz 65": 100.0,
+     "phrase 0.20": 84.92063492063492,
+     "cosine 0.85": 97.61904761904762
+    }
+   },
+   "named_mixes": {
+    "mechanical": {
+     "recall": {
+      "s1-8gram-word": 92.22222222222221,
+      "ot3-13gram-qwen-or-fuzz75": 97.3015873015873,
+      "ot114k-fuzz95": 44.12698412698413,
+      "tulu3-8gram-50pct": 75.55555555555556,
+      "decon, no answers": 69.84126984126983,
+      "word n=13": 79.36507936507937,
+      "fuzz 65": 74.12698412698413,
+      "phrase 0.20": 87.61904761904762,
+      "cosine 0.85": 63.65079365079365
+     },
+     "best": [
+      "ot3-13gram-qwen-or-fuzz75"
+     ],
+     "tau_with_labelled": 0.16666666666666666
+    },
+    "mechanical, no verbatim": {
+     "recall": {
+      "s1-8gram-word": 90.67460317460316,
+      "ot3-13gram-qwen-or-fuzz75": 96.62698412698413,
+      "ot114k-fuzz95": 30.158730158730158,
+      "tulu3-8gram-50pct": 69.44444444444444,
+      "decon, no answers": 65.07936507936508,
+      "word n=13": 76.38888888888889,
+      "fuzz 65": 67.65873015873015,
+      "phrase 0.20": 84.92063492063491,
+      "cosine 0.85": 54.56349206349206
+     },
+     "best": [
+      "ot3-13gram-qwen-or-fuzz75"
+     ],
+     "tau_with_labelled": 0.16666666666666666
+    },
+    "formatting": {
+     "recall": {
+      "s1-8gram-word": 92.85714285714285,
+      "ot3-13gram-qwen-or-fuzz75": 100.0,
+      "ot114k-fuzz95": 60.58201058201058,
+      "tulu3-8gram-50pct": 72.4867724867725,
+      "decon, no answers": 82.8042328042328,
+      "word n=13": 65.34391534391534,
+      "fuzz 65": 100.0,
+      "phrase 0.20": 78.57142857142857,
+      "cosine 0.85": 99.2063492063492
+     },
+     "best": [
+      "ot3-13gram-qwen-or-fuzz75",
+      "fuzz 65"
+     ],
+     "tau_with_labelled": 0.7042952122737638
+    },
+    "truncated or embedded": {
+     "recall": {
+      "s1-8gram-word": 88.88888888888889,
+      "ot3-13gram-qwen-or-fuzz75": 93.25396825396825,
+      "ot114k-fuzz95": 0.0,
+      "tulu3-8gram-50pct": 61.904761904761905,
+      "decon, no answers": 44.44444444444444,
+      "word n=13": 79.76190476190476,
+      "fuzz 65": 35.317460317460316,
+      "phrase 0.20": 87.6984126984127,
+      "cosine 0.85": 9.126984126984127
+     },
+     "best": [
+      "ot3-13gram-qwen-or-fuzz75"
+     ],
+     "tau_with_labelled": 0.1111111111111111
+    },
+    "all": {
+     "recall": {
+      "s1-8gram-word": 93.31065759637188,
+      "ot3-13gram-qwen-or-fuzz75": 98.07256235827664,
+      "ot114k-fuzz95": 51.36054421768707,
+      "tulu3-8gram-50pct": 77.32426303854875,
+      "decon, no answers": 73.58276643990929,
+      "word n=13": 76.87074829931973,
+      "fuzz 65": 81.51927437641723,
+      "phrase 0.20": 86.84807256235828,
+      "cosine 0.85": 73.69614512471655
+     },
+     "best": [
+      "ot3-13gram-qwen-or-fuzz75"
+     ],
+     "tau_with_labelled": 0.3888888888888889
+    }
+   },
+   "random_mixes": {
+    "mechanical, concentration 0.5": {
+     "ranked_first_pct": {
+      "ot3-13gram-qwen-or-fuzz75": 100.0
+     },
+     "wrong_order_pct": {
+      "s1-8gram-word vs ot3-13gram-qwen-or-fuzz75": 0.0,
+      "s1-8gram-word vs ot114k-fuzz95": 0.03,
+      "s1-8gram-word vs tulu3-8gram-50pct": 5.59,
+      "s1-8gram-word vs decon, no answers": 0.0,
+      "s1-8gram-word vs word n=13": 0.0,
+      "s1-8gram-word vs fuzz 65": 85.925,
+      "s1-8gram-word vs phrase 0.20": 0.0,
+      "s1-8gram-word vs cosine 0.85": 90.56,
+      "ot3-13gram-qwen-or-fuzz75 vs ot114k-fuzz95": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs tulu3-8gram-50pct": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs decon, no answers": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs word n=13": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs phrase 0.20": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs cosine 0.85": 100.0,
+      "ot114k-fuzz95 vs tulu3-8gram-50pct": 0.0,
+      "ot114k-fuzz95 vs decon, no answers": 5.065,
+      "ot114k-fuzz95 vs fuzz 65": 0.0,
+      "ot114k-fuzz95 vs phrase 0.20": 0.03,
+      "ot114k-fuzz95 vs cosine 0.85": 0.0,
+      "tulu3-8gram-50pct vs decon, no answers": 23.575,
+      "tulu3-8gram-50pct vs word n=13": 51.18000000000001,
+      "tulu3-8gram-50pct vs fuzz 65": 45.03,
+      "tulu3-8gram-50pct vs cosine 0.85": 67.565,
+      "decon, no answers vs word n=13": 72.055,
+      "decon, no answers vs fuzz 65": 33.18,
+      "decon, no answers vs cosine 0.85": 47.265,
+      "word n=13 vs fuzz 65": 56.71000000000001,
+      "word n=13 vs phrase 0.20": 0.0,
+      "word n=13 vs cosine 0.85": 69.11,
+      "fuzz 65 vs phrase 0.20": 74.505,
+      "phrase 0.20 vs cosine 0.85": 81.27
+     },
+     "mean_wrong_order_pct": 29.311129032258062
+    },
+    "mechanical, concentration 1.0": {
+     "ranked_first_pct": {
+      "ot3-13gram-qwen-or-fuzz75": 100.0
+     },
+     "wrong_order_pct": {
+      "s1-8gram-word vs ot3-13gram-qwen-or-fuzz75": 0.0,
+      "s1-8gram-word vs ot114k-fuzz95": 0.0,
+      "s1-8gram-word vs tulu3-8gram-50pct": 0.9900000000000001,
+      "s1-8gram-word vs decon, no answers": 0.0,
+      "s1-8gram-word vs word n=13": 0.0,
+      "s1-8gram-word vs fuzz 65": 94.46,
+      "s1-8gram-word vs phrase 0.20": 0.0,
+      "s1-8gram-word vs cosine 0.85": 97.19,
+      "ot3-13gram-qwen-or-fuzz75 vs ot114k-fuzz95": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs tulu3-8gram-50pct": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs decon, no answers": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs word n=13": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs phrase 0.20": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs cosine 0.85": 100.0,
+      "ot114k-fuzz95 vs tulu3-8gram-50pct": 0.0,
+      "ot114k-fuzz95 vs decon, no answers": 1.2850000000000001,
+      "ot114k-fuzz95 vs fuzz 65": 0.0,
+      "ot114k-fuzz95 vs phrase 0.20": 0.0,
+      "ot114k-fuzz95 vs cosine 0.85": 0.0,
+      "tulu3-8gram-50pct vs decon, no answers": 19.915,
+      "tulu3-8gram-50pct vs word n=13": 59.419999999999995,
+      "tulu3-8gram-50pct vs fuzz 65": 48.065000000000005,
+      "tulu3-8gram-50pct vs cosine 0.85": 72.92,
+      "decon, no answers vs word n=13": 77.89,
+      "decon, no answers vs fuzz 65": 33.43,
+      "decon, no answers vs cosine 0.85": 55.084999999999994,
+      "word n=13 vs fuzz 65": 61.745000000000005,
+      "word n=13 vs phrase 0.20": 0.0,
+      "word n=13 vs cosine 0.85": 77.64,
+      "fuzz 65 vs phrase 0.20": 82.33500000000001,
+      "phrase 0.20 vs cosine 0.85": 90.16499999999999
+     },
+     "mean_wrong_order_pct": 31.372096774193547
+    },
+    "mechanical, concentration 5.0": {
+     "ranked_first_pct": {
+      "ot3-13gram-qwen-or-fuzz75": 100.0
+     },
+     "wrong_order_pct": {
+      "s1-8gram-word vs ot3-13gram-qwen-or-fuzz75": 0.0,
+      "s1-8gram-word vs ot114k-fuzz95": 0.0,
+      "s1-8gram-word vs tulu3-8gram-50pct": 0.0,
+      "s1-8gram-word vs decon, no answers": 0.0,
+      "s1-8gram-word vs word n=13": 0.0,
+      "s1-8gram-word vs fuzz 65": 99.965,
+      "s1-8gram-word vs phrase 0.20": 0.0,
+      "s1-8gram-word vs cosine 0.85": 100.0,
+      "ot3-13gram-qwen-or-fuzz75 vs ot114k-fuzz95": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs tulu3-8gram-50pct": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs decon, no answers": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs word n=13": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs phrase 0.20": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs cosine 0.85": 100.0,
+      "ot114k-fuzz95 vs tulu3-8gram-50pct": 0.0,
+      "ot114k-fuzz95 vs decon, no answers": 0.0,
+      "ot114k-fuzz95 vs fuzz 65": 0.0,
+      "ot114k-fuzz95 vs phrase 0.20": 0.0,
+      "ot114k-fuzz95 vs cosine 0.85": 0.0,
+      "tulu3-8gram-50pct vs decon, no answers": 6.4,
+      "tulu3-8gram-50pct vs word n=13": 82.255,
+      "tulu3-8gram-50pct vs fuzz 65": 55.345,
+      "tulu3-8gram-50pct vs cosine 0.85": 91.16,
+      "decon, no answers vs word n=13": 95.205,
+      "decon, no answers vs fuzz 65": 26.775,
+      "decon, no answers vs cosine 0.85": 76.885,
+      "word n=13 vs fuzz 65": 75.905,
+      "word n=13 vs phrase 0.20": 0.0,
+      "word n=13 vs cosine 0.85": 95.7,
+      "fuzz 65 vs phrase 0.20": 97.705,
+      "phrase 0.20 vs cosine 0.85": 99.72
+     },
+     "mean_wrong_order_pct": 35.58129032258064
+    },
+    "all, concentration 0.5": {
+     "ranked_first_pct": {
+      "ot3-13gram-qwen-or-fuzz75": 100.0
+     },
+     "wrong_order_pct": {
+      "s1-8gram-word vs ot3-13gram-qwen-or-fuzz75": 0.0,
+      "s1-8gram-word vs ot114k-fuzz95": 0.0,
+      "s1-8gram-word vs tulu3-8gram-50pct": 0.645,
+      "s1-8gram-word vs decon, no answers": 0.0,
+      "s1-8gram-word vs word n=13": 0.0,
+      "s1-8gram-word vs fuzz 65": 80.00500000000001,
+      "s1-8gram-word vs phrase 0.20": 0.0,
+      "s1-8gram-word vs cosine 0.85": 87.47,
+      "ot3-13gram-qwen-or-fuzz75 vs ot114k-fuzz95": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs tulu3-8gram-50pct": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs decon, no answers": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs word n=13": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs phrase 0.20": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs cosine 0.85": 100.0,
+      "ot114k-fuzz95 vs tulu3-8gram-50pct": 0.145,
+      "ot114k-fuzz95 vs decon, no answers": 2.375,
+      "ot114k-fuzz95 vs fuzz 65": 0.0,
+      "ot114k-fuzz95 vs phrase 0.20": 0.01,
+      "ot114k-fuzz95 vs cosine 0.85": 0.0,
+      "tulu3-8gram-50pct vs decon, no answers": 26.6,
+      "tulu3-8gram-50pct vs word n=13": 35.4,
+      "tulu3-8gram-50pct vs fuzz 65": 31.130000000000003,
+      "tulu3-8gram-50pct vs cosine 0.85": 48.49,
+      "decon, no answers vs word n=13": 51.959999999999994,
+      "decon, no answers vs fuzz 65": 23.585,
+      "decon, no answers vs cosine 0.85": 35.545,
+      "word n=13 vs fuzz 65": 33.800000000000004,
+      "word n=13 vs phrase 0.20": 0.0,
+      "word n=13 vs cosine 0.85": 49.46,
+      "fuzz 65 vs phrase 0.20": 57.535000000000004,
+      "phrase 0.20 vs cosine 0.85": 69.5
+     },
+     "mean_wrong_order_pct": 23.666290322580643
+    },
+    "all, concentration 1.0": {
+     "ranked_first_pct": {
+      "ot3-13gram-qwen-or-fuzz75": 100.0
+     },
+     "wrong_order_pct": {
+      "s1-8gram-word vs ot3-13gram-qwen-or-fuzz75": 0.0,
+      "s1-8gram-word vs ot114k-fuzz95": 0.0,
+      "s1-8gram-word vs tulu3-8gram-50pct": 0.03,
+      "s1-8gram-word vs decon, no answers": 0.0,
+      "s1-8gram-word vs word n=13": 0.0,
+      "s1-8gram-word vs fuzz 65": 90.39500000000001,
+      "s1-8gram-word vs phrase 0.20": 0.0,
+      "s1-8gram-word vs cosine 0.85": 95.88,
+      "ot3-13gram-qwen-or-fuzz75 vs ot114k-fuzz95": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs tulu3-8gram-50pct": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs decon, no answers": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs word n=13": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs phrase 0.20": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs cosine 0.85": 100.0,
+      "ot114k-fuzz95 vs tulu3-8gram-50pct": 0.01,
+      "ot114k-fuzz95 vs decon, no answers": 0.27499999999999997,
+      "ot114k-fuzz95 vs fuzz 65": 0.0,
+      "ot114k-fuzz95 vs phrase 0.20": 0.0,
+      "ot114k-fuzz95 vs cosine 0.85": 0.0,
+      "tulu3-8gram-50pct vs decon, no answers": 23.25,
+      "tulu3-8gram-50pct vs word n=13": 38.035000000000004,
+      "tulu3-8gram-50pct vs fuzz 65": 30.875000000000004,
+      "tulu3-8gram-50pct vs cosine 0.85": 52.96999999999999,
+      "decon, no answers vs word n=13": 56.675,
+      "decon, no answers vs fuzz 65": 20.94,
+      "decon, no answers vs cosine 0.85": 38.95,
+      "word n=13 vs fuzz 65": 31.65,
+      "word n=13 vs phrase 0.20": 0.0,
+      "word n=13 vs cosine 0.85": 52.964999999999996,
+      "fuzz 65 vs phrase 0.20": 63.59,
+      "phrase 0.20 vs cosine 0.85": 79.17
+     },
+     "mean_wrong_order_pct": 25.021290322580644
+    },
+    "all, concentration 5.0": {
+     "ranked_first_pct": {
+      "ot3-13gram-qwen-or-fuzz75": 100.0
+     },
+     "wrong_order_pct": {
+      "s1-8gram-word vs ot3-13gram-qwen-or-fuzz75": 0.0,
+      "s1-8gram-word vs ot114k-fuzz95": 0.0,
+      "s1-8gram-word vs tulu3-8gram-50pct": 0.0,
+      "s1-8gram-word vs decon, no answers": 0.0,
+      "s1-8gram-word vs word n=13": 0.0,
+      "s1-8gram-word vs fuzz 65": 99.885,
+      "s1-8gram-word vs phrase 0.20": 0.0,
+      "s1-8gram-word vs cosine 0.85": 100.0,
+      "ot3-13gram-qwen-or-fuzz75 vs ot114k-fuzz95": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs tulu3-8gram-50pct": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs decon, no answers": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs word n=13": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs phrase 0.20": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs cosine 0.85": 100.0,
+      "ot114k-fuzz95 vs tulu3-8gram-50pct": 0.0,
+      "ot114k-fuzz95 vs decon, no answers": 0.0,
+      "ot114k-fuzz95 vs fuzz 65": 0.0,
+      "ot114k-fuzz95 vs phrase 0.20": 0.0,
+      "ot114k-fuzz95 vs cosine 0.85": 0.0,
+      "tulu3-8gram-50pct vs decon, no answers": 8.200000000000001,
+      "tulu3-8gram-50pct vs word n=13": 40.085,
+      "tulu3-8gram-50pct vs fuzz 65": 22.785,
+      "tulu3-8gram-50pct vs cosine 0.85": 67.96,
+      "decon, no answers vs word n=13": 74.59,
+      "decon, no answers vs fuzz 65": 7.925,
+      "decon, no answers vs cosine 0.85": 44.675,
+      "word n=13 vs fuzz 65": 21.245,
+      "word n=13 vs phrase 0.20": 0.0,
+      "word n=13 vs cosine 0.85": 64.97500000000001,
+      "fuzz 65 vs phrase 0.20": 82.72,
+      "phrase 0.20 vs cosine 0.85": 97.43
+     },
+     "mean_wrong_order_pct": 26.854032258064514
+    }
+   },
+   "phrase_minus_fuzzy": {
+    "planted": {
+     "value": 13.492063492063485,
+     "ci": [
+      7.171965236893747,
+      19.789582202930006
+     ]
+    },
+    "labelled": {
+     "value": -30.158730158730158,
+     "ci": [
+      -42.47787610619469,
+      -18.269021739130437
+     ]
+    },
+    "reversed_in_resamples_pct": 100.0
+   }
+  },
+  "edited": {
+   "n": 89,
+   "labelled": {
+    "s1-8gram-word": 39.325842696629216,
+    "ot3-13gram-qwen-or-fuzz75": 49.43820224719101,
+    "ot114k-fuzz95": 0.0,
+    "tulu3-8gram-50pct": 19.101123595505616,
+    "decon, no answers": 16.853932584269664,
+    "word n=13": 15.730337078651685,
+    "fuzz 65": 56.17977528089888,
+    "phrase 0.20": 16.853932584269664,
+    "cosine 0.85": 58.42696629213483
+   },
+   "best_on_labelled": [
+    "cosine 0.85"
+   ],
+   "by_form": {
+    "verbatim": {
+     "s1-8gram-word": 97.75280898876404,
+     "ot3-13gram-qwen-or-fuzz75": 100.0,
+     "ot114k-fuzz95": 100.0,
+     "tulu3-8gram-50pct": 100.0,
+     "decon, no answers": 91.01123595505618,
+     "word n=13": 92.13483146067416,
+     "fuzz 65": 100.0,
+     "phrase 0.20": 97.75280898876404,
+     "cosine 0.85": 100.0
+    },
+    "with_answer": {
+     "s1-8gram-word": 97.75280898876404,
+     "ot3-13gram-qwen-or-fuzz75": 100.0,
+     "ot114k-fuzz95": 76.40449438202246,
+     "tulu3-8gram-50pct": 100.0,
+     "decon, no answers": 91.01123595505618,
+     "word n=13": 92.13483146067416,
+     "fuzz 65": 100.0,
+     "phrase 0.20": 97.75280898876404,
+     "cosine 0.85": 100.0
+    },
+    "retypeset": {
+     "s1-8gram-word": 88.76404494382022,
+     "ot3-13gram-qwen-or-fuzz75": 100.0,
+     "ot114k-fuzz95": 35.95505617977528,
+     "tulu3-8gram-50pct": 53.93258426966292,
+     "decon, no answers": 83.14606741573034,
+     "word n=13": 62.92134831460674,
+     "fuzz 65": 100.0,
+     "phrase 0.20": 69.66292134831461,
+     "cosine 0.85": 100.0
+    },
+    "stem": {
+     "s1-8gram-word": 87.64044943820225,
+     "ot3-13gram-qwen-or-fuzz75": 91.01123595505618,
+     "ot114k-fuzz95": 0.0,
+     "tulu3-8gram-50pct": 29.213483146067414,
+     "decon, no answers": 0.0,
+     "word n=13": 75.28089887640449,
+     "fuzz 65": 50.56179775280899,
+     "phrase 0.20": 86.51685393258427,
+     "cosine 0.85": 19.101123595505616
+    },
+    "in_conversation": {
+     "s1-8gram-word": 97.75280898876404,
+     "ot3-13gram-qwen-or-fuzz75": 100.0,
+     "ot114k-fuzz95": 0.0,
+     "tulu3-8gram-50pct": 100.0,
+     "decon, no answers": 91.01123595505618,
+     "word n=13": 92.13483146067416,
+     "fuzz 65": 22.47191011235955,
+     "phrase 0.20": 97.75280898876404,
+     "cosine 0.85": 2.247191011235955
+    },
+    "spacing": {
+     "s1-8gram-word": 95.50561797752809,
+     "ot3-13gram-qwen-or-fuzz75": 100.0,
+     "ot114k-fuzz95": 80.89887640449437,
+     "tulu3-8gram-50pct": 75.28089887640449,
+     "decon, no answers": 91.01123595505618,
+     "word n=13": 69.66292134831461,
+     "fuzz 65": 100.0,
+     "phrase 0.20": 79.7752808988764,
+     "cosine 0.85": 100.0
+    },
+    "contest_paper": {
+     "s1-8gram-word": 95.50561797752809,
+     "ot3-13gram-qwen-or-fuzz75": 100.0,
+     "ot114k-fuzz95": 47.19101123595505,
+     "tulu3-8gram-50pct": 75.28089887640449,
+     "decon, no answers": 74.15730337078652,
+     "word n=13": 69.66292134831461,
+     "fuzz 65": 100.0,
+     "phrase 0.20": 79.7752808988764,
+     "cosine 0.85": 97.75280898876404
+    }
+   },
+   "named_mixes": {
+    "mechanical": {
+     "recall": {
+      "s1-8gram-word": 93.93258426966293,
+      "ot3-13gram-qwen-or-fuzz75": 98.20224719101124,
+      "ot114k-fuzz95": 42.471910112359545,
+      "tulu3-8gram-50pct": 76.62921348314606,
+      "decon, no answers": 71.23595505617978,
+      "word n=13": 82.92134831460675,
+      "fuzz 65": 74.6067415730337,
+      "phrase 0.20": 89.88764044943821,
+      "cosine 0.85": 64.26966292134831
+     },
+     "best": [
+      "ot3-13gram-qwen-or-fuzz75"
+     ],
+     "tau_with_labelled": 0.14085904245475275
+    },
+    "mechanical, no verbatim": {
+     "recall": {
+      "s1-8gram-word": 92.97752808988764,
+      "ot3-13gram-qwen-or-fuzz75": 97.75280898876404,
+      "ot114k-fuzz95": 28.089887640449437,
+      "tulu3-8gram-50pct": 70.78651685393258,
+      "decon, no answers": 66.29213483146067,
+      "word n=13": 80.61797752808988,
+      "fuzz 65": 68.25842696629213,
+      "phrase 0.20": 87.92134831460675,
+      "cosine 0.85": 55.33707865168539
+     },
+     "best": [
+      "ot3-13gram-qwen-or-fuzz75"
+     ],
+     "tau_with_labelled": 0.14085904245475275
+    },
+    "formatting": {
+     "recall": {
+      "s1-8gram-word": 93.25842696629213,
+      "ot3-13gram-qwen-or-fuzz75": 100.0,
+      "ot114k-fuzz95": 54.6816479400749,
+      "tulu3-8gram-50pct": 68.16479400749063,
+      "decon, no answers": 82.77153558052434,
+      "word n=13": 67.41573033707864,
+      "fuzz 65": 100.0,
+      "phrase 0.20": 76.40449438202246,
+      "cosine 0.85": 99.25093632958801
+     },
+     "best": [
+      "ot3-13gram-qwen-or-fuzz75",
+      "fuzz 65"
+     ],
+     "tau_with_labelled": 0.7428571428571429
+    },
+    "truncated or embedded": {
+     "recall": {
+      "s1-8gram-word": 92.69662921348315,
+      "ot3-13gram-qwen-or-fuzz75": 95.50561797752809,
+      "ot114k-fuzz95": 0.0,
+      "tulu3-8gram-50pct": 64.6067415730337,
+      "decon, no answers": 45.50561797752809,
+      "word n=13": 83.70786516853933,
+      "fuzz 65": 36.51685393258427,
+      "phrase 0.20": 92.13483146067415,
+      "cosine 0.85": 10.674157303370785
+     },
+     "best": [
+      "ot3-13gram-qwen-or-fuzz75"
+     ],
+     "tau_with_labelled": 0.08451542547285165
+    },
+    "all": {
+     "recall": {
+      "s1-8gram-word": 94.38202247191012,
+      "ot3-13gram-qwen-or-fuzz75": 98.71589085072232,
+      "ot114k-fuzz95": 48.635634028892454,
+      "tulu3-8gram-50pct": 76.24398073836277,
+      "decon, no answers": 74.47833065810595,
+      "word n=13": 79.13322632423755,
+      "fuzz 65": 81.86195826645265,
+      "phrase 0.20": 86.9983948635634,
+      "cosine 0.85": 74.15730337078651
+     },
+     "best": [
+      "ot3-13gram-qwen-or-fuzz75"
+     ],
+     "tau_with_labelled": 0.253546276418555
+    }
+   },
+   "random_mixes": {
+    "mechanical, concentration 0.5": {
+     "ranked_first_pct": {
+      "ot3-13gram-qwen-or-fuzz75": 100.0
+     },
+     "wrong_order_pct": {
+      "s1-8gram-word vs ot3-13gram-qwen-or-fuzz75": 0.0,
+      "s1-8gram-word vs ot114k-fuzz95": 0.055,
+      "s1-8gram-word vs tulu3-8gram-50pct": 7.41,
+      "s1-8gram-word vs decon, no answers": 0.0,
+      "s1-8gram-word vs word n=13": 0.0,
+      "s1-8gram-word vs fuzz 65": 87.235,
+      "s1-8gram-word vs phrase 0.20": 0.0,
+      "s1-8gram-word vs cosine 0.85": 91.29,
+      "ot3-13gram-qwen-or-fuzz75 vs ot114k-fuzz95": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs tulu3-8gram-50pct": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs decon, no answers": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs word n=13": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs fuzz 65": 100.0,
+      "ot3-13gram-qwen-or-fuzz75 vs phrase 0.20": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs cosine 0.85": 100.0,
+      "ot114k-fuzz95 vs tulu3-8gram-50pct": 0.0,
+      "ot114k-fuzz95 vs decon, no answers": 3.34,
+      "ot114k-fuzz95 vs word n=13": 0.98,
+      "ot114k-fuzz95 vs fuzz 65": 0.0,
+      "ot114k-fuzz95 vs phrase 0.20": 0.08,
+      "ot114k-fuzz95 vs cosine 0.85": 0.0,
+      "tulu3-8gram-50pct vs fuzz 65": 45.95,
+      "tulu3-8gram-50pct vs cosine 0.85": 68.85,
+      "decon, no answers vs fuzz 65": 35.28,
+      "decon, no answers vs cosine 0.85": 48.82,
+      "word n=13 vs fuzz 65": 62.529999999999994,
+      "word n=13 vs cosine 0.85": 73.11999999999999,
+      "fuzz 65 vs phrase 0.20": 76.435,
+      "phrase 0.20 vs cosine 0.85": 82.62
+     },
+     "mean_wrong_order_pct": 30.482586206896553
+    },
+    "mechanical, concentration 1.0": {
+     "ranked_first_pct": {
+      "ot3-13gram-qwen-or-fuzz75": 100.0
+     },
+     "wrong_order_pct": {
+      "s1-8gram-word vs ot3-13gram-qwen-or-fuzz75": 0.0,
+      "s1-8gram-word vs ot114k-fuzz95": 0.0,
+      "s1-8gram-word vs tulu3-8gram-50pct": 1.4949999999999999,
+      "s1-8gram-word vs decon, no answers": 0.0,
+      "s1-8gram-word vs word n=13": 0.0,
+      "s1-8gram-word vs fuzz 65": 95.5,
+      "s1-8gram-word vs phrase 0.20": 0.0,
+      "s1-8gram-word vs cosine 0.85": 97.76,
+      "ot3-13gram-qwen-or-fuzz75 vs ot114k-fuzz95": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs tulu3-8gram-50pct": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs decon, no answers": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs word n=13": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs fuzz 65": 100.0,
+      "ot3-13gram-qwen-or-fuzz75 vs phrase 0.20": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs cosine 0.85": 100.0,
+      "ot114k-fuzz95 vs tulu3-8gram-50pct": 0.0,
+      "ot114k-fuzz95 vs decon, no answers": 0.615,
+      "ot114k-fuzz95 vs word n=13": 0.065,
+      "ot114k-fuzz95 vs fuzz 65": 0.0,
+      "ot114k-fuzz95 vs phrase 0.20": 0.0,
+      "ot114k-fuzz95 vs cosine 0.85": 0.0,
+      "tulu3-8gram-50pct vs fuzz 65": 49.405,
+      "tulu3-8gram-50pct vs cosine 0.85": 74.11,
+      "decon, no answers vs fuzz 65": 36.17,
+      "decon, no answers vs cosine 0.85": 57.175,
+      "word n=13 vs fuzz 65": 69.49,
+      "word n=13 vs cosine 0.85": 82.825,
+      "fuzz 65 vs phrase 0.20": 85.21,
+      "phrase 0.20 vs cosine 0.85": 91.58500000000001
+     },
+     "mean_wrong_order_pct": 32.46224137931035
+    },
+    "mechanical, concentration 5.0": {
+     "ranked_first_pct": {
+      "ot3-13gram-qwen-or-fuzz75": 100.0
+     },
+     "wrong_order_pct": {
+      "s1-8gram-word vs ot3-13gram-qwen-or-fuzz75": 0.0,
+      "s1-8gram-word vs ot114k-fuzz95": 0.0,
+      "s1-8gram-word vs tulu3-8gram-50pct": 0.0,
+      "s1-8gram-word vs decon, no answers": 0.0,
+      "s1-8gram-word vs word n=13": 0.0,
+      "s1-8gram-word vs fuzz 65": 99.995,
+      "s1-8gram-word vs phrase 0.20": 0.0,
+      "s1-8gram-word vs cosine 0.85": 100.0,
+      "ot3-13gram-qwen-or-fuzz75 vs ot114k-fuzz95": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs tulu3-8gram-50pct": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs decon, no answers": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs word n=13": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs fuzz 65": 100.0,
+      "ot3-13gram-qwen-or-fuzz75 vs phrase 0.20": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs cosine 0.85": 100.0,
+      "ot114k-fuzz95 vs tulu3-8gram-50pct": 0.0,
+      "ot114k-fuzz95 vs decon, no answers": 0.0,
+      "ot114k-fuzz95 vs word n=13": 0.0,
+      "ot114k-fuzz95 vs fuzz 65": 0.0,
+      "ot114k-fuzz95 vs phrase 0.20": 0.0,
+      "ot114k-fuzz95 vs cosine 0.85": 0.0,
+      "tulu3-8gram-50pct vs fuzz 65": 58.085,
+      "tulu3-8gram-50pct vs cosine 0.85": 92.325,
+      "decon, no answers vs fuzz 65": 31.765,
+      "decon, no answers vs cosine 0.85": 79.855,
+      "word n=13 vs fuzz 65": 88.05,
+      "word n=13 vs cosine 0.85": 98.44000000000001,
+      "fuzz 65 vs phrase 0.20": 98.83999999999999,
+      "phrase 0.20 vs cosine 0.85": 99.83999999999999
+     },
+     "mean_wrong_order_pct": 36.11017241379311
+    },
+    "all, concentration 0.5": {
+     "ranked_first_pct": {
+      "ot3-13gram-qwen-or-fuzz75": 100.0
+     },
+     "wrong_order_pct": {
+      "s1-8gram-word vs ot3-13gram-qwen-or-fuzz75": 0.0,
+      "s1-8gram-word vs ot114k-fuzz95": 0.0,
+      "s1-8gram-word vs tulu3-8gram-50pct": 0.8250000000000001,
+      "s1-8gram-word vs decon, no answers": 0.0,
+      "s1-8gram-word vs word n=13": 0.0,
+      "s1-8gram-word vs fuzz 65": 80.695,
+      "s1-8gram-word vs phrase 0.20": 0.0,
+      "s1-8gram-word vs cosine 0.85": 87.55,
+      "ot3-13gram-qwen-or-fuzz75 vs ot114k-fuzz95": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs tulu3-8gram-50pct": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs decon, no answers": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs word n=13": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs fuzz 65": 100.0,
+      "ot3-13gram-qwen-or-fuzz75 vs phrase 0.20": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs cosine 0.85": 100.0,
+      "ot114k-fuzz95 vs tulu3-8gram-50pct": 0.27499999999999997,
+      "ot114k-fuzz95 vs decon, no answers": 1.035,
+      "ot114k-fuzz95 vs word n=13": 1.7850000000000001,
+      "ot114k-fuzz95 vs fuzz 65": 0.0,
+      "ot114k-fuzz95 vs phrase 0.20": 0.02,
+      "ot114k-fuzz95 vs cosine 0.85": 0.0,
+      "tulu3-8gram-50pct vs fuzz 65": 28.994999999999997,
+      "tulu3-8gram-50pct vs cosine 0.85": 45.625,
+      "decon, no answers vs fuzz 65": 25.06,
+      "decon, no answers vs cosine 0.85": 36.68,
+      "word n=13 vs fuzz 65": 37.53,
+      "word n=13 vs cosine 0.85": 52.370000000000005,
+      "fuzz 65 vs phrase 0.20": 56.035000000000004,
+      "phrase 0.20 vs cosine 0.85": 67.435
+     },
+     "mean_wrong_order_pct": 24.893620689655172
+    },
+    "all, concentration 1.0": {
+     "ranked_first_pct": {
+      "ot3-13gram-qwen-or-fuzz75": 100.0
+     },
+     "wrong_order_pct": {
+      "s1-8gram-word vs ot3-13gram-qwen-or-fuzz75": 0.0,
+      "s1-8gram-word vs ot114k-fuzz95": 0.0,
+      "s1-8gram-word vs tulu3-8gram-50pct": 0.034999999999999996,
+      "s1-8gram-word vs decon, no answers": 0.0,
+      "s1-8gram-word vs word n=13": 0.0,
+      "s1-8gram-word vs fuzz 65": 91.28,
+      "s1-8gram-word vs phrase 0.20": 0.0,
+      "s1-8gram-word vs cosine 0.85": 96.175,
+      "ot3-13gram-qwen-or-fuzz75 vs ot114k-fuzz95": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs tulu3-8gram-50pct": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs decon, no answers": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs word n=13": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs fuzz 65": 100.0,
+      "ot3-13gram-qwen-or-fuzz75 vs phrase 0.20": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs cosine 0.85": 100.0,
+      "ot114k-fuzz95 vs tulu3-8gram-50pct": 0.01,
+      "ot114k-fuzz95 vs decon, no answers": 0.08,
+      "ot114k-fuzz95 vs word n=13": 0.16999999999999998,
+      "ot114k-fuzz95 vs fuzz 65": 0.0,
+      "ot114k-fuzz95 vs phrase 0.20": 0.0,
+      "ot114k-fuzz95 vs cosine 0.85": 0.0,
+      "tulu3-8gram-50pct vs fuzz 65": 28.17,
+      "tulu3-8gram-50pct vs cosine 0.85": 48.72,
+      "decon, no answers vs fuzz 65": 22.945,
+      "decon, no answers vs cosine 0.85": 40.365,
+      "word n=13 vs fuzz 65": 36.82,
+      "word n=13 vs cosine 0.85": 57.32000000000001,
+      "fuzz 65 vs phrase 0.20": 61.934999999999995,
+      "phrase 0.20 vs cosine 0.85": 77.06
+     },
+     "mean_wrong_order_pct": 26.24431034482759
+    },
+    "all, concentration 5.0": {
+     "ranked_first_pct": {
+      "ot3-13gram-qwen-or-fuzz75": 100.0
+     },
+     "wrong_order_pct": {
+      "s1-8gram-word vs ot3-13gram-qwen-or-fuzz75": 0.0,
+      "s1-8gram-word vs ot114k-fuzz95": 0.0,
+      "s1-8gram-word vs tulu3-8gram-50pct": 0.0,
+      "s1-8gram-word vs decon, no answers": 0.0,
+      "s1-8gram-word vs word n=13": 0.0,
+      "s1-8gram-word vs fuzz 65": 99.95,
+      "s1-8gram-word vs phrase 0.20": 0.0,
+      "s1-8gram-word vs cosine 0.85": 100.0,
+      "ot3-13gram-qwen-or-fuzz75 vs ot114k-fuzz95": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs tulu3-8gram-50pct": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs decon, no answers": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs word n=13": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs fuzz 65": 100.0,
+      "ot3-13gram-qwen-or-fuzz75 vs phrase 0.20": 0.0,
+      "ot3-13gram-qwen-or-fuzz75 vs cosine 0.85": 100.0,
+      "ot114k-fuzz95 vs tulu3-8gram-50pct": 0.0,
+      "ot114k-fuzz95 vs decon, no answers": 0.0,
+      "ot114k-fuzz95 vs word n=13": 0.0,
+      "ot114k-fuzz95 vs fuzz 65": 0.0,
+      "ot114k-fuzz95 vs phrase 0.20": 0.0,
+      "ot114k-fuzz95 vs cosine 0.85": 0.0,
+      "tulu3-8gram-50pct vs fuzz 65": 17.89,
+      "tulu3-8gram-50pct vs cosine 0.85": 59.265,
+      "decon, no answers vs fuzz 65": 10.35,
+      "decon, no answers vs cosine 0.85": 47.42,
+      "word n=13 vs fuzz 65": 31.080000000000002,
+      "word n=13 vs cosine 0.85": 73.54,
+      "fuzz 65 vs phrase 0.20": 80.84,
+      "phrase 0.20 vs cosine 0.85": 96.71499999999999
+     },
+     "mean_wrong_order_pct": 28.174137931034487
+    }
+   },
+   "phrase_minus_fuzzy": {
+    "planted": {
+     "value": 15.280898876404493,
+     "ci": [
+      6.665322580645161,
+      23.513587763587765
+     ]
+    },
+    "labelled": {
+     "value": -39.325842696629216,
+     "ci": [
+      -53.94736842105263,
+      -24.63768115942029
+     ]
+    },
+    "reversed_in_resamples_pct": 99.99
+   }
+  }
+ }
+}

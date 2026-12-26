@@ -81,6 +81,11 @@ Each experiment writes one file, `results/paper/<name>.json`.
 | Recall on published labelled duplicates, against planted copies of the same questions | `real_pairs` |
 | Upper bounds on false positives, and settings chosen by them | `certification` |
 | Corpus composition, and the sources the flags come from | `composition` |
+| Programming problems from after the corpus, with every threshold carried over | `code_domain`, plus `decon_code` |
+| Recall by how much a copy was edited, planted against labelled | `edit_size` |
+| How the ranking of filters depends on the planted copies | `rankings` |
+| Questions flagged against documents removed | `denominators` |
+| Heavily edited duplicates found against controls flagged, as each setting loosens | `loosening` |
 
 Almost everything reads the whole corpus: all of Dolci, or all of the other two
 corpora for the replications. Only `mechanism`, `validation` and `composition`
@@ -228,7 +233,7 @@ src/contamination_audit/
     cli.py          the contamination-audit command
 data/benchmarks/    measurement and control questions
 results/paper/      one JSON file per experiment, and nothing else
-paper/              submission.tex, its figures and working notes
+paper/              the paper, its figures and working notes
 tests/
 ```
 
