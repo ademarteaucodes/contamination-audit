@@ -11,15 +11,19 @@ from .code_domain import CodeDomain
 from .collateral import CollateralLoss
 from .combined import CombinedFilter
 from .composition import Composition
+from .denominators import Denominators
+from .edit_size import EditSize
 from .embedding import EmbeddingFilter
 from .flag_counts import FlagCounts
 from .frozen import FrozenPair
 from .identification import Identification
+from .loosening import Loosening
 from .matched import MatchedCompetitions
 from .mechanism import Mechanism
 from .phrases import PhraseAgreementSweep
 from .planted import PlantedRecall
 from .provenance import ControlProvenance
+from .rankings import Rankings
 from .rare_ngrams import RareNgramEvaluation
 from .real_pairs import RealPairs
 from .realistic import RealisticRecall
@@ -60,6 +64,10 @@ EXPERIMENTS: dict[str, type[Experiment]] = {
         Certification,
         Composition,
         CodeDomain,
+        EditSize,
+        Rankings,
+        Denominators,
+        Loosening,
     )
 }
 

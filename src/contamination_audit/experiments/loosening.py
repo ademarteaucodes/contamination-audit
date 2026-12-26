@@ -1,0 +1,138 @@
+"""Can a looser setting reach the heavily edited duplicates, and what does it cost?
+
+The sweeps in `tuning`, `phrases` and `embedding` give the controls each setting flags
+on all of Dolci. This adds the labelled duplicates each setting finds, by edit size, so
+both errors of one setting stand side by side. The two sides hold different questions:
+the controls are 2026 problems, the duplicates mostly come from MATH-500.
+
+Pairs that reviewers called altered or distinct are reported too, since a rule loose
+enough to accept a rewrite may also accept a different problem.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+
+import numpy as np
+from rapidfuzz import fuzz
+
+from ..data import DOLCI
+from ..data.labelled_pairs import ALTERED, DISTINCT, SAME, load
+from ..filters import QWEN2, S1_WORDS, MatchingRule, PhraseAgreement, SharedNgram
+from ..filters.embedding import Encoder
+from .base import Experiment
+from .edit_size import HEAVIEST, bin_of, character_distance
+from .phrases import REQUIRED_FRACTIONS
+from .rates import Rate
+from .real_pairs import clustered_rate
+from .strata import kind_of
+from .tuning import FUZZY_THRESHOLDS, NGRAM_SIZES
+
+COSINES = tuple(round(0.95 - 0.05 * i, 2) for i in range(8))
+FAMILIES = ("word", "qwen", "fuzz", "phrase", "cosine")
+
+
+def pair_flags(rule: MatchingRule, documents: Sequence[str], questions: Sequence[str]):
+    """Whether each document flags its own question."""
+    matches = rule.match(documents, questions)
+    return np.array([i in matches.get(i, ()) for i in range(len(questions))])
+
+
+class Loosening(Experiment):
+    name = "loosening"
+    title = "Heavily edited duplicates found against controls flagged, as each setting loosens"
+
+    def run(self):
+        pairs = load(self.study.paths.benchmarks)
+        documents, questions = [p.document for p in pairs], [p.question for p in pairs]
+        labels = np.array([p.label for p in pairs])
+        clusters = np.array([p.benchmark_id for p in pairs])
+        same = labels == SAME
+        distance = np.array(
+            [character_distance(d, q) for d, q in zip(documents, questions, strict=True)]
+        )
+        groups = {
+            "same": same,
+            "heaviest": same & (bin_of(distance) == HEAVIEST),
+            "altered": labels == ALTERED,
+            "distinct": np.isin(labels, DISTINCT),
+        }
+        encoder = Encoder()
+        cosine = (encoder.encode(documents) * encoder.encode(questions)).sum(axis=1)
+        ratio = np.array([fuzz.ratio(d, q) for d, q in zip(documents, questions, strict=True)])
+
+        def found(family: str, setting: float) -> np.ndarray:
+            if family == "cosine":
+                return cosine >= setting
+            if family == "fuzz":
+                return ratio >= setting
+            rule = (
+                PhraseAgreement(required_fraction=setting)
+                if family == "phrase"
+                else SharedNgram(setting, S1_WORDS if family == "word" else QWEN2)
+            )
+            return pair_flags(rule, documents, questions)
+
+        controls = self._controls()
+        return {
+            "groups": {
+                name: {"n": int(mask.sum()), "questions": len(set(clusters[mask]))}
+                for name, mask in groups.items()
+            },
+            "families": {
+                family: [
+                    {"setting": setting, "controls": rates}
+                    | {
+                        name: {"found": int(hits[mask].sum())}
+                        | clustered_rate(hits[mask], np.ones(int(mask.sum())), clusters[mask])
+                        for name, mask in groups.items()
+                    }
+                    for setting, rates in controls[family]
+                    for hits in [found(family, setting)]
+                ]
+                for family in FAMILIES
+            },
+        }
+
+    def _controls(self) -> dict[str, list[tuple[float, dict]]]:
+        """For each setting, strict to loose, the controls it flags on all of Dolci."""
+        split = self.study.split(DOLCI)
+        first = len(split.measurement)
+        contest = np.array([kind_of(item) == "competition" for item in split.control])
+
+        def rates(flagged: np.ndarray) -> dict:
+            return {
+                name: Rate(int(flagged[mask].sum()), int(mask.sum())).percent
+                for name, mask in {
+                    "all": np.ones(len(contest), bool),
+                    "contest": contest,
+                    "research": ~contest,
+                }.items()
+            }
+
+        def listed(rows: list[dict], key: str, order: Sequence[float]):
+            by_setting = {row[key]: set(row["flagged"]) for row in rows}
+            return [
+                (s, rates(np.array([first + i in by_setting[s] for i in range(len(contest))])))
+                for s in order
+            ]
+
+        sweeps, phrases = self.study.load_result("tuning"), self.study.load_result("phrases")
+        nearest = self.study.load_result("embedding")["nearest"]
+        best = np.array([nearest[item.id][0] for item in split.control])
+        return {
+            "word": listed(sweeps["word"], "n", NGRAM_SIZES[::-1]),
+            "qwen": listed(sweeps["qwen"], "n", NGRAM_SIZES[::-1]),
+            "fuzz": listed(sweeps["fuzz"], "threshold", FUZZY_THRESHOLDS),
+            "phrase": listed(phrases, "required", REQUIRED_FRACTIONS),
+            "cosine": [(c, rates(best >= c)) for c in COSINES],
+        }
+
+    def report(self, result):
+        lines = [f"{name}: {row}" for name, row in result["groups"].items()]
+        for family, rows in result["families"].items():
+            for row in rows:
+                control = "  ".join(f"{k} {v:5.1f}" for k, v in row["controls"].items())
+                pairs = "  ".join(f"{k} {row[k]['pct']:5.1f}" for k in result["groups"])
+                lines.append(f"{family:7s} {row['setting']:>5}  {control}  |  {pairs}")
+        return lines

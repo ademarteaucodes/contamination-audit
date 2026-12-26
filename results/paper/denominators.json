@@ -1,0 +1,458 @@
+{
+ "corpus_n": 2253676,
+ "draws": 200,
+ "filters": {
+  "s1-8gram-word": {
+   "groups": {
+    "all": {
+     "questions": 280,
+     "questions_flagged": 56,
+     "questions_flagged_pct": 20.0,
+     "documents_removed": 9742,
+     "documents_removed_pct": 0.4322715421382666,
+     "removed_for_the_top_questions": 7451,
+     "most_documents_for_one_question": 3367
+    },
+    "competition": {
+     "questions": 69,
+     "questions_flagged": 37,
+     "questions_flagged_pct": 53.6231884057971,
+     "documents_removed": 9102,
+     "documents_removed_pct": 0.403873493794139,
+     "removed_for_the_top_questions": 7451,
+     "most_documents_for_one_question": 3367
+    },
+    "research": {
+     "questions": 211,
+     "questions_flagged": 19,
+     "questions_flagged_pct": 9.004739336492891,
+     "documents_removed": 640,
+     "documents_removed_pct": 0.02839804834412755,
+     "removed_for_the_top_questions": 467,
+     "most_documents_for_one_question": 132
+    }
+   },
+   "by_benchmark_size": {
+    "10": {
+     "questions_flagged_pct": {
+      "mean": 18.1,
+      "central_95": [
+       0.0,
+       50.0
+      ]
+     },
+     "documents_removed_pct": {
+      "mean": 0.015643553021818576,
+      "central_95": [
+       0.0,
+       0.12372674687932073
+      ]
+     }
+    },
+    "25": {
+     "questions_flagged_pct": {
+      "mean": 19.6,
+      "central_95": [
+       8.0,
+       36.0
+      ]
+     },
+     "documents_removed_pct": {
+      "mean": 0.03839194276373356,
+      "central_95": [
+       0.0013245027235503242,
+       0.1726201991768116
+      ]
+     }
+    },
+    "50": {
+     "questions_flagged_pct": {
+      "mean": 20.42,
+      "central_95": [
+       12.0,
+       30.0
+      ]
+     },
+     "documents_removed_pct": {
+      "mean": 0.08883796961053853,
+      "central_95": [
+       0.008936510838292638,
+       0.27803575136798725
+      ]
+     }
+    },
+    "100": {
+     "questions_flagged_pct": {
+      "mean": 20.39,
+      "central_95": [
+       15.0,
+       28.0
+      ]
+     },
+     "documents_removed_pct": {
+      "mean": 0.1610513223728699,
+      "central_95": [
+       0.03427400389408238,
+       0.35215243894863335
+      ]
+     }
+    },
+    "200": {
+     "questions_flagged_pct": {
+      "mean": 19.95,
+      "central_95": [
+       17.0,
+       23.5
+      ]
+     },
+     "documents_removed_pct": {
+      "mean": 0.3150173316838801,
+      "central_95": [
+       0.09442794793927788,
+       0.4203587827176577
+      ]
+     }
+    }
+   }
+  },
+  "ot3-13gram-qwen-or-fuzz75": {
+   "groups": {
+    "all": {
+     "questions": 280,
+     "questions_flagged": 64,
+     "questions_flagged_pct": 22.857142857142858,
+     "documents_removed": 11938,
+     "documents_removed_pct": 0.5297123455190542,
+     "removed_for_the_top_questions": 10214,
+     "most_documents_for_one_question": 8215
+    },
+    "competition": {
+     "questions": 69,
+     "questions_flagged": 38,
+     "questions_flagged_pct": 55.072463768115945,
+     "documents_removed": 11248,
+     "documents_removed_pct": 0.4990956996480417,
+     "removed_for_the_top_questions": 10214,
+     "most_documents_for_one_question": 8215
+    },
+    "research": {
+     "questions": 211,
+     "questions_flagged": 26,
+     "questions_flagged_pct": 12.322274881516588,
+     "documents_removed": 690,
+     "documents_removed_pct": 0.030616645871012513,
+     "removed_for_the_top_questions": 520,
+     "most_documents_for_one_question": 148
+    }
+   },
+   "by_benchmark_size": {
+    "10": {
+     "questions_flagged_pct": {
+      "mean": 22.35,
+      "central_95": [
+       0.0,
+       50.0
+      ]
+     },
+     "documents_removed_pct": {
+      "mean": 0.011880589756468987,
+      "central_95": [
+       0.0,
+       0.07361861243586035
+      ]
+     }
+    },
+    "25": {
+     "questions_flagged_pct": {
+      "mean": 22.74,
+      "central_95": [
+       7.900000000000002,
+       36.0
+      ]
+     },
+     "documents_removed_pct": {
+      "mean": 0.04814711608944675,
+      "central_95": [
+       0.0011081894646790401,
+       0.38927623136599937
+      ]
+     }
+    },
+    "50": {
+     "questions_flagged_pct": {
+      "mean": 22.99,
+      "central_95": [
+       14.0,
+       32.05000000000001
+      ]
+     },
+     "documents_removed_pct": {
+      "mean": 0.11266748192730454,
+      "central_95": [
+       0.007980295304205218,
+       0.44865033838049484
+      ]
+     }
+    },
+    "100": {
+     "questions_flagged_pct": {
+      "mean": 23.405,
+      "central_95": [
+       17.0,
+       30.025000000000006
+      ]
+     },
+     "documents_removed_pct": {
+      "mean": 0.23074102044836967,
+      "central_95": [
+       0.025005812725520438,
+       0.4860891716466786
+      ]
+     }
+    },
+    "200": {
+     "questions_flagged_pct": {
+      "mean": 22.8925,
+      "central_95": [
+       19.5,
+       27.0
+      ]
+     },
+     "documents_removed_pct": {
+      "mean": 0.37098633521411245,
+      "central_95": [
+       0.07622546452995019,
+       0.5185794231291454
+      ]
+     }
+    }
+   }
+  },
+  "ot114k-fuzz95": {
+   "groups": {
+    "all": {
+     "questions": 280,
+     "questions_flagged": 0,
+     "questions_flagged_pct": 0.0,
+     "documents_removed": 0,
+     "documents_removed_pct": 0.0,
+     "removed_for_the_top_questions": 0,
+     "most_documents_for_one_question": 0
+    },
+    "competition": {
+     "questions": 69,
+     "questions_flagged": 0,
+     "questions_flagged_pct": 0.0,
+     "documents_removed": 0,
+     "documents_removed_pct": 0.0,
+     "removed_for_the_top_questions": 0,
+     "most_documents_for_one_question": 0
+    },
+    "research": {
+     "questions": 211,
+     "questions_flagged": 0,
+     "questions_flagged_pct": 0.0,
+     "documents_removed": 0,
+     "documents_removed_pct": 0.0,
+     "removed_for_the_top_questions": 0,
+     "most_documents_for_one_question": 0
+    }
+   },
+   "by_benchmark_size": {
+    "10": {
+     "questions_flagged_pct": {
+      "mean": 0.0,
+      "central_95": [
+       0.0,
+       0.0
+      ]
+     },
+     "documents_removed_pct": {
+      "mean": 0.0,
+      "central_95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "25": {
+     "questions_flagged_pct": {
+      "mean": 0.0,
+      "central_95": [
+       0.0,
+       0.0
+      ]
+     },
+     "documents_removed_pct": {
+      "mean": 0.0,
+      "central_95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "50": {
+     "questions_flagged_pct": {
+      "mean": 0.0,
+      "central_95": [
+       0.0,
+       0.0
+      ]
+     },
+     "documents_removed_pct": {
+      "mean": 0.0,
+      "central_95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "100": {
+     "questions_flagged_pct": {
+      "mean": 0.0,
+      "central_95": [
+       0.0,
+       0.0
+      ]
+     },
+     "documents_removed_pct": {
+      "mean": 0.0,
+      "central_95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "200": {
+     "questions_flagged_pct": {
+      "mean": 0.0,
+      "central_95": [
+       0.0,
+       0.0
+      ]
+     },
+     "documents_removed_pct": {
+      "mean": 0.0,
+      "central_95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   }
+  },
+  "tulu3-8gram-50pct": {
+   "groups": {
+    "all": {
+     "questions": 280,
+     "questions_flagged": 1,
+     "questions_flagged_pct": 0.35714285714285715,
+     "documents_removed": 1,
+     "documents_removed_pct": 4.43719505376993e-05,
+     "removed_for_the_top_questions": 1,
+     "most_documents_for_one_question": 1
+    },
+    "competition": {
+     "questions": 69,
+     "questions_flagged": 1,
+     "questions_flagged_pct": 1.4492753623188406,
+     "documents_removed": 1,
+     "documents_removed_pct": 4.43719505376993e-05,
+     "removed_for_the_top_questions": 1,
+     "most_documents_for_one_question": 1
+    },
+    "research": {
+     "questions": 211,
+     "questions_flagged": 0,
+     "questions_flagged_pct": 0.0,
+     "documents_removed": 0,
+     "documents_removed_pct": 0.0,
+     "removed_for_the_top_questions": 0,
+     "most_documents_for_one_question": 0
+    }
+   },
+   "by_benchmark_size": {
+    "10": {
+     "questions_flagged_pct": {
+      "mean": 0.35,
+      "central_95": [
+       0.0,
+       10.0
+      ]
+     },
+     "documents_removed_pct": {
+      "mean": 1.5530182688194753e-06,
+      "central_95": [
+       0.0,
+       4.43719505376993e-05
+      ]
+     }
+    },
+    "25": {
+     "questions_flagged_pct": {
+      "mean": 0.28,
+      "central_95": [
+       0.0,
+       4.0
+      ]
+     },
+     "documents_removed_pct": {
+      "mean": 3.1060365376389507e-06,
+      "central_95": [
+       0.0,
+       4.43719505376993e-05
+      ]
+     }
+    },
+    "50": {
+     "questions_flagged_pct": {
+      "mean": 0.34,
+      "central_95": [
+       0.0,
+       2.0
+      ]
+     },
+     "documents_removed_pct": {
+      "mean": 7.54323159140888e-06,
+      "central_95": [
+       0.0,
+       4.43719505376993e-05
+      ]
+     }
+    },
+    "100": {
+     "questions_flagged_pct": {
+      "mean": 0.38,
+      "central_95": [
+       0.0,
+       1.0
+      ]
+     },
+     "documents_removed_pct": {
+      "mean": 1.6861341204325732e-05,
+      "central_95": [
+       0.0,
+       4.43719505376993e-05
+      ]
+     }
+    },
+    "200": {
+     "questions_flagged_pct": {
+      "mean": 0.3375,
+      "central_95": [
+       0.0,
+       0.5
+      ]
+     },
+     "documents_removed_pct": {
+      "mean": 2.995106661294703e-05,
+      "central_95": [
+       0.0,
+       4.43719505376993e-05
+      ]
+     }
+    }
+   }
+  }
+ }
+}

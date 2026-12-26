@@ -47,3 +47,6 @@ paper/*.synctex.gz
 
 # Reference papers kept for reading, not distributed
 Literature/
+
+# Generated labelling page, see annotation/README.md
+annotation/annotate.html
