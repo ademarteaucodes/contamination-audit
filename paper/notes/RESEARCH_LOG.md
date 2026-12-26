@@ -318,7 +318,7 @@ Adding the context numbers left every primary number unchanged.
 
 ### Paraphrase reading (open)
 
-`results/paper/PARAPHRASE_READING.md` holds 60 items, 30 competition and 30 research, seed 20261105, each with both rewrites. Made by `make_reading_sheet.py` in the scratchpad. Waiting on an author's verdicts. Then report pass rates by condition and kind, keep rejected and ambiguous rewrites on record, and recompute recall without rejected items.
+`paper/notes/PARAPHRASE_READING.md` holds 60 items, 30 competition and 30 research, seed 20261105, each with both rewrites. Made by `make_reading_sheet.py` in the scratchpad. Waiting on an author's verdicts. Then report pass rates by condition and kind, keep rejected and ambiguous rewrites on record, and recompute recall without rejected items.
 
 ## 4. Omitted or changed in the rewrite
 
@@ -434,14 +434,14 @@ The paper says "we read" for these, and so far an LLM did the first reading.
 - **Global Python** has `huggingface-hub` 2.x, which breaks transformers. Use an environment with `huggingface-hub<2`.
 - **Run times on this laptop.** Dolci scans about an hour in total. `tuning` on all of Dolci about four hours. Embedding about 1.5 hours on the GPU, estimated 14 on CPU. decon about 6 to 7 minutes per full-corpus pass.
 - **Windows Command Prompt:** commands must be one line with no `\` continuations, and `<` and `>` are redirection.
-- **Overleaf:** the live paper may differ from `results/paper/acl_latex.tex`. Check before pasting.
+- **Overleaf:** the live paper may differ from `paper/submission.tex`. Check before pasting.
 
 ## 10. Where things are
 
 | What | Where |
 |---|---|
-| Paper | `results/paper/acl_latex.tex`, untracked |
-| Figures | `results/paper/scaling_figure.*`, `tradeoff_figure.*`, untracked. Drawing scripts `scaling_figure.py` and `tradeoff_figure.py` are in the scratchpad, not the repo |
+| Paper | `paper/long_version.tex` and `paper/submission.tex` |
+| Figures | `paper/figures/scaling_figure.*`, `tradeoff_figure.*`. Drawing scripts `scaling_figure.py` and `tradeoff_figure.py` are in the scratchpad, not the repo |
 | Results | `results/paper/*.json` |
 | Paraphrases | `data/benchmarks/planted_paraphrases.jsonl`, `planted_paraphrases_free.jsonl` |
 | Experiments | `src/contamination_audit/experiments/` |

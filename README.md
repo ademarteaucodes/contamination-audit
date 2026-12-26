@@ -227,7 +227,8 @@ src/contamination_audit/
     paraphrase.py   LLM restatements of the control items
     cli.py          the contamination-audit command
 data/benchmarks/    measurement and control questions
-results/paper/      one JSON file per experiment
+results/paper/      one JSON file per experiment, and nothing else
+paper/              submission.tex, its figures and working notes
 tests/
 ```
 

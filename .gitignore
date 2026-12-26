@@ -33,5 +33,17 @@ data/benchmarks/code/
 # Scratch: cached filter scans and decon's working copies
 work/
 
+# LaTeX output, and old builds and Overleaf exports kept locally
+paper/archive/
+paper/*.pdf
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+
 # Reference papers kept for reading, not distributed
 Literature/
