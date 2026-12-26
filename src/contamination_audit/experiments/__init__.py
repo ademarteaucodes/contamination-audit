@@ -14,12 +14,15 @@ from .composition import Composition
 from .denominators import Denominators
 from .edit_size import EditSize
 from .embedding import EmbeddingFilter
+from .flag_causes import FlagCauses
 from .flag_counts import FlagCounts
 from .frozen import FrozenPair
 from .identification import Identification
+from .llm_check import LLMCheck
 from .loosening import Loosening
 from .matched import MatchedCompetitions
 from .mechanism import Mechanism
+from .own_rules import OwnRules
 from .phrases import PhraseAgreementSweep
 from .planted import PlantedRecall
 from .provenance import ControlProvenance
@@ -68,6 +71,9 @@ EXPERIMENTS: dict[str, type[Experiment]] = {
         Rankings,
         Denominators,
         Loosening,
+        LLMCheck,
+        FlagCauses,
+        OwnRules,
     )
 }
 

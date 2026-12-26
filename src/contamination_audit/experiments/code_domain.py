@@ -96,11 +96,12 @@ def scan_part(rule: str, path: Path, part: int, texts: Sequence[str]) -> tuple[i
     return len(ids), found
 
 
-def fuzzy_part(path: Path, part: int, texts: Sequence[str]) -> tuple[int, dict]:
+def fuzzy_part(
+    path: Path, part: int, texts: Sequence[str], floor: float = min(FUZZY.values())
+) -> tuple[int, dict]:
     """`scan_part` for every fuzzy cutoff at once: each match with its score."""
     ids, questions = documents_in(path, part, PARTS)
     found: dict[int, list[tuple[str, float]]] = {}
-    floor = min(FUZZY.values())
     for start, scores in fuzzy_score_chunks(questions, texts, floor):
         for document, i in np.argwhere(scores >= floor).tolist():
             found.setdefault(i, []).append((ids[start + document], float(scores[document, i])))
