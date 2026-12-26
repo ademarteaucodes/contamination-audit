@@ -11,6 +11,7 @@ enough to accept a rewrite may also accept a different problem.
 
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Sequence
 
 import numpy as np
@@ -21,6 +22,7 @@ from ..data.labelled_pairs import ALTERED, DISTINCT, SAME, load
 from ..filters import QWEN2, S1_WORDS, MatchingRule, PhraseAgreement, SharedNgram
 from ..filters.embedding import Encoder
 from .base import Experiment
+from .code_domain import CodeDomain
 from .edit_size import HEAVIEST, bin_of, character_distance
 from .phrases import REQUIRED_FRACTIONS
 from .rates import Rate
@@ -29,6 +31,8 @@ from .strata import kind_of
 from .tuning import FUZZY_THRESHOLDS, NGRAM_SIZES
 
 COSINES = tuple(round(0.95 - 0.05 * i, 2) for i in range(8))
+NEWER_CODE = ("leetcode_2026", "icpc_2026")
+WITHOUT_TOP = "heaviest, without the most frequent question"
 FAMILIES = ("word", "qwen", "fuzz", "phrase", "cosine")
 
 
@@ -51,9 +55,12 @@ class Loosening(Experiment):
         distance = np.array(
             [character_distance(d, q) for d, q in zip(documents, questions, strict=True)]
         )
+        heaviest = same & (bin_of(distance) == HEAVIEST)
+        [(top, _)] = Counter(clusters[heaviest].tolist()).most_common(1)
         groups = {
             "same": same,
-            "heaviest": same & (bin_of(distance) == HEAVIEST),
+            "heaviest": heaviest,
+            WITHOUT_TOP: heaviest & (clusters != top),
             "altered": labels == ALTERED,
             "distinct": np.isin(labels, DISTINCT),
         }
@@ -92,6 +99,43 @@ class Loosening(Experiment):
                 ]
                 for family in FAMILIES
             },
+            "cosine_on_newer_code": self._newer_code(),
+            # The rules of `edit_size` at their own settings, on the same two groups.
+            "single_rules": self._single_rules(
+                {name: groups[name][same] for name in ("heaviest", WITHOUT_TOP)}, clusters[same]
+            ),
+        }
+
+    def _newer_code(self) -> list[dict]:
+        """The share of 2026 programming problems each cosine threshold flags on all of Dolci."""
+        code = CodeDomain(self.study)
+        keys, _ = code._texts()
+        scan = code.cosine_scan()
+        best = {
+            group: np.array(
+                [
+                    scan[n]["cosine"]
+                    for n, (g, form, _) in enumerate(keys)
+                    if (g, form) == (group, "description")
+                ]
+            )
+            for group in NEWER_CODE
+        }
+        return [
+            {"setting": c} | {g: Rate(int((b >= c).sum()), len(b)).percent for g, b in best.items()}
+            for c in COSINES
+        ]
+
+    def _single_rules(self, masks: dict[str, np.ndarray], clusters: np.ndarray) -> dict:
+        flags = self.study.load_result("edit_size")["flags"]["labelled"]
+        return {
+            rule: {
+                name: {"found": int(hits[mask].sum())}
+                | clustered_rate(hits[mask], np.ones(int(mask.sum())), clusters[mask])
+                for name, mask in masks.items()
+            }
+            for rule, digits in flags.items()
+            for hits in [np.array([d == "1" for d in digits])]
         }
 
     def _controls(self) -> dict[str, list[tuple[float, dict]]]:
@@ -135,4 +179,8 @@ class Loosening(Experiment):
                 control = "  ".join(f"{k} {v:5.1f}" for k, v in row["controls"].items())
                 pairs = "  ".join(f"{k} {row[k]['pct']:5.1f}" for k in result["groups"])
                 lines.append(f"{family:7s} {row['setting']:>5}  {control}  |  {pairs}")
+        lines += [f"cosine on code: {row}" for row in result["cosine_on_newer_code"]]
+        for rule, row in result["single_rules"].items():
+            found = "  ".join(f"{k} {r['found']} ({r['pct']:.1f}%)" for k, r in row.items())
+            lines.append(f"{rule:26s} {found}")
         return lines

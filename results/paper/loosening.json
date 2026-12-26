@@ -8,6 +8,10 @@
    "n": 41,
    "questions": 20
   },
+  "heaviest, without the most frequent question": {
+   "n": 31,
+   "questions": 19
+  },
   "altered": {
    "n": 141,
    "questions": 75
@@ -35,6 +39,14 @@
      ]
     },
     "heaviest": {
+     "found": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "heaviest, without the most frequent question": {
      "found": 0,
      "pct": 0.0,
      "ci": [
@@ -82,6 +94,14 @@
       0.0
      ]
     },
+    "heaviest, without the most frequent question": {
+     "found": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
     "altered": {
      "found": 6,
      "pct": 4.25531914893617,
@@ -115,6 +135,14 @@
      ]
     },
     "heaviest": {
+     "found": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "heaviest, without the most frequent question": {
      "found": 0,
      "pct": 0.0,
      "ci": [
@@ -162,6 +190,14 @@
       0.0
      ]
     },
+    "heaviest, without the most frequent question": {
+     "found": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
     "altered": {
      "found": 26,
      "pct": 18.43971631205674,
@@ -195,6 +231,14 @@
      ]
     },
     "heaviest": {
+     "found": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "heaviest, without the most frequent question": {
      "found": 0,
      "pct": 0.0,
      "ci": [
@@ -242,6 +286,14 @@
       0.0
      ]
     },
+    "heaviest, without the most frequent question": {
+     "found": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
     "altered": {
      "found": 45,
      "pct": 31.914893617021278,
@@ -280,6 +332,14 @@
      "ci": [
       0.0,
       9.375
+     ]
+    },
+    "heaviest, without the most frequent question": {
+     "found": 1,
+     "pct": 3.225806451612903,
+     "ci": [
+      0.0,
+      11.538461538461538
      ]
     },
     "altered": {
@@ -322,6 +382,14 @@
       70.2127659574468
      ]
     },
+    "heaviest, without the most frequent question": {
+     "found": 10,
+     "pct": 32.25806451612903,
+     "ci": [
+      13.157894736842104,
+      56.666666666666664
+     ]
+    },
     "altered": {
      "found": 89,
      "pct": 63.12056737588652,
@@ -357,6 +425,14 @@
      ]
     },
     "heaviest": {
+     "found": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "heaviest, without the most frequent question": {
      "found": 0,
      "pct": 0.0,
      "ci": [
@@ -404,6 +480,14 @@
       0.0
      ]
     },
+    "heaviest, without the most frequent question": {
+     "found": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
     "altered": {
      "found": 30,
      "pct": 21.27659574468085,
@@ -437,6 +521,14 @@
      ]
     },
     "heaviest": {
+     "found": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "heaviest, without the most frequent question": {
      "found": 0,
      "pct": 0.0,
      "ci": [
@@ -484,6 +576,14 @@
       14.814814814814815
      ]
     },
+    "heaviest, without the most frequent question": {
+     "found": 2,
+     "pct": 6.451612903225806,
+     "ci": [
+      0.0,
+      17.857142857142858
+     ]
+    },
     "altered": {
      "found": 46,
      "pct": 32.6241134751773,
@@ -522,6 +622,14 @@
      "ci": [
       0.0,
       14.814814814814815
+     ]
+    },
+    "heaviest, without the most frequent question": {
+     "found": 2,
+     "pct": 6.451612903225806,
+     "ci": [
+      0.0,
+      17.857142857142858
      ]
     },
     "altered": {
@@ -564,6 +672,14 @@
       24.324324324324323
      ]
     },
+    "heaviest, without the most frequent question": {
+     "found": 4,
+     "pct": 12.903225806451612,
+     "ci": [
+      2.857142857142857,
+      27.586206896551722
+     ]
+    },
     "altered": {
      "found": 65,
      "pct": 46.09929078014184,
@@ -602,6 +718,14 @@
      "ci": [
       12.5,
       50.0
+     ]
+    },
+    "heaviest, without the most frequent question": {
+     "found": 10,
+     "pct": 32.25806451612903,
+     "ci": [
+      13.333333333333334,
+      56.0
      ]
     },
     "altered": {
@@ -644,6 +768,14 @@
       70.58823529411765
      ]
     },
+    "heaviest, without the most frequent question": {
+     "found": 16,
+     "pct": 51.61290322580645,
+     "ci": [
+      30.232558139534884,
+      76.92307692307692
+     ]
+    },
     "altered": {
      "found": 107,
      "pct": 75.88652482269504,
@@ -679,6 +811,14 @@
      ]
     },
     "heaviest": {
+     "found": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "heaviest, without the most frequent question": {
      "found": 0,
      "pct": 0.0,
      "ci": [
@@ -726,6 +866,14 @@
       0.0
      ]
     },
+    "heaviest, without the most frequent question": {
+     "found": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
     "altered": {
      "found": 43,
      "pct": 30.49645390070922,
@@ -759,6 +907,14 @@
      ]
     },
     "heaviest": {
+     "found": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "heaviest, without the most frequent question": {
      "found": 0,
      "pct": 0.0,
      "ci": [
@@ -806,6 +962,14 @@
       0.0
      ]
     },
+    "heaviest, without the most frequent question": {
+     "found": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
     "altered": {
      "found": 57,
      "pct": 40.42553191489362,
@@ -839,6 +1003,14 @@
      ]
     },
     "heaviest": {
+     "found": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "heaviest, without the most frequent question": {
      "found": 0,
      "pct": 0.0,
      "ci": [
@@ -886,6 +1058,14 @@
       0.0
      ]
     },
+    "heaviest, without the most frequent question": {
+     "found": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
     "altered": {
      "found": 76,
      "pct": 53.90070921985816,
@@ -924,6 +1104,14 @@
      "ci": [
       0.0,
       14.814814814814815
+     ]
+    },
+    "heaviest, without the most frequent question": {
+     "found": 2,
+     "pct": 6.451612903225806,
+     "ci": [
+      0.0,
+      18.181818181818183
      ]
     },
     "altered": {
@@ -966,6 +1154,14 @@
       47.82608695652174
      ]
     },
+    "heaviest, without the most frequent question": {
+     "found": 9,
+     "pct": 29.032258064516128,
+     "ci": [
+      10.714285714285714,
+      51.851851851851855
+     ]
+    },
     "altered": {
      "found": 86,
      "pct": 60.99290780141844,
@@ -1001,6 +1197,14 @@
      ]
     },
     "heaviest": {
+     "found": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "heaviest, without the most frequent question": {
      "found": 0,
      "pct": 0.0,
      "ci": [
@@ -1048,6 +1252,14 @@
       0.0
      ]
     },
+    "heaviest, without the most frequent question": {
+     "found": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
     "altered": {
      "found": 40,
      "pct": 28.368794326241133,
@@ -1081,6 +1293,14 @@
      ]
     },
     "heaviest": {
+     "found": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "heaviest, without the most frequent question": {
      "found": 0,
      "pct": 0.0,
      "ci": [
@@ -1128,6 +1348,14 @@
       9.375
      ]
     },
+    "heaviest, without the most frequent question": {
+     "found": 1,
+     "pct": 3.225806451612903,
+     "ci": [
+      0.0,
+      11.538461538461538
+     ]
+    },
     "altered": {
      "found": 55,
      "pct": 39.00709219858156,
@@ -1168,6 +1396,14 @@
       9.375
      ]
     },
+    "heaviest, without the most frequent question": {
+     "found": 1,
+     "pct": 3.225806451612903,
+     "ci": [
+      0.0,
+      11.538461538461538
+     ]
+    },
     "altered": {
      "found": 56,
      "pct": 39.716312056737586,
@@ -1203,6 +1439,14 @@
      ]
     },
     "heaviest": {
+     "found": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "heaviest, without the most frequent question": {
      "found": 0,
      "pct": 0.0,
      "ci": [
@@ -1250,6 +1494,14 @@
       18.91891891891892
      ]
     },
+    "heaviest, without the most frequent question": {
+     "found": 3,
+     "pct": 9.67741935483871,
+     "ci": [
+      0.0,
+      22.22222222222222
+     ]
+    },
     "altered": {
      "found": 37,
      "pct": 26.24113475177305,
@@ -1288,6 +1540,14 @@
      "ci": [
       9.090909090909092,
       41.37931034482759
+     ]
+    },
+    "heaviest, without the most frequent question": {
+     "found": 8,
+     "pct": 25.806451612903224,
+     "ci": [
+      9.090909090909092,
+      46.42857142857143
      ]
     },
     "altered": {
@@ -1330,6 +1590,14 @@
       63.888888888888886
      ]
     },
+    "heaviest, without the most frequent question": {
+     "found": 13,
+     "pct": 41.935483870967744,
+     "ci": [
+      20.0,
+      65.38461538461539
+     ]
+    },
     "altered": {
      "found": 69,
      "pct": 48.93617021276596,
@@ -1368,6 +1636,14 @@
      "ci": [
       36.0,
       86.79245283018868
+     ]
+    },
+    "heaviest, without the most frequent question": {
+     "found": 17,
+     "pct": 54.83870967741935,
+     "ci": [
+      29.41176470588235,
+      80.0
      ]
     },
     "altered": {
@@ -1410,6 +1686,14 @@
       93.10344827586206
      ]
     },
+    "heaviest, without the most frequent question": {
+     "found": 20,
+     "pct": 64.51612903225806,
+     "ci": [
+      38.46153846153846,
+      90.0
+     ]
+    },
     "altered": {
      "found": 104,
      "pct": 73.75886524822695,
@@ -1448,6 +1732,14 @@
      "ci": [
       60.0,
       97.72727272727273
+     ]
+    },
+    "heaviest, without the most frequent question": {
+     "found": 24,
+     "pct": 77.41935483870968,
+     "ci": [
+      53.84615384615385,
+      96.66666666666667
      ]
     },
     "altered": {
@@ -1490,6 +1782,14 @@
       97.72727272727273
      ]
     },
+    "heaviest, without the most frequent question": {
+     "found": 24,
+     "pct": 77.41935483870968,
+     "ci": [
+      53.84615384615385,
+      96.66666666666667
+     ]
+    },
     "altered": {
      "found": 129,
      "pct": 91.48936170212765,
@@ -1508,5 +1808,247 @@
     }
    }
   ]
+ },
+ "cosine_on_newer_code": [
+  {
+   "setting": 0.95,
+   "leetcode_2026": 0.0,
+   "icpc_2026": 0.0
+  },
+  {
+   "setting": 0.9,
+   "leetcode_2026": 0.0,
+   "icpc_2026": 0.0
+  },
+  {
+   "setting": 0.85,
+   "leetcode_2026": 1.0416666666666667,
+   "icpc_2026": 0.0
+  },
+  {
+   "setting": 0.8,
+   "leetcode_2026": 9.027777777777779,
+   "icpc_2026": 0.0
+  },
+  {
+   "setting": 0.75,
+   "leetcode_2026": 32.291666666666664,
+   "icpc_2026": 0.0
+  },
+  {
+   "setting": 0.7,
+   "leetcode_2026": 59.72222222222222,
+   "icpc_2026": 2.127659574468085
+  },
+  {
+   "setting": 0.65,
+   "leetcode_2026": 83.68055555555556,
+   "icpc_2026": 19.148936170212767
+  },
+  {
+   "setting": 0.6,
+   "leetcode_2026": 95.13888888888889,
+   "icpc_2026": 40.42553191489362
+  }
+ ],
+ "single_rules": {
+  "s1-8gram-word": {
+   "heaviest": {
+    "found": 1,
+    "pct": 2.4390243902439024,
+    "ci": [
+     0.0,
+     9.375
+    ]
+   },
+   "heaviest, without the most frequent question": {
+    "found": 1,
+    "pct": 3.225806451612903,
+    "ci": [
+     0.0,
+     11.538461538461538
+    ]
+   }
+  },
+  "ot3-13gram-qwen-or-fuzz75": {
+   "heaviest": {
+    "found": 2,
+    "pct": 4.878048780487805,
+    "ci": [
+     0.0,
+     14.814814814814815
+    ]
+   },
+   "heaviest, without the most frequent question": {
+    "found": 2,
+    "pct": 6.451612903225806,
+    "ci": [
+     0.0,
+     17.857142857142858
+    ]
+   }
+  },
+  "ot114k-fuzz95": {
+   "heaviest": {
+    "found": 0,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "heaviest, without the most frequent question": {
+    "found": 0,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "tulu3-8gram-50pct": {
+   "heaviest": {
+    "found": 1,
+    "pct": 2.4390243902439024,
+    "ci": [
+     0.0,
+     9.375
+    ]
+   },
+   "heaviest, without the most frequent question": {
+    "found": 1,
+    "pct": 3.225806451612903,
+    "ci": [
+     0.0,
+     11.538461538461538
+    ]
+   }
+  },
+  "word n=13": {
+   "heaviest": {
+    "found": 0,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "heaviest, without the most frequent question": {
+    "found": 0,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "fuzz 65": {
+   "heaviest": {
+    "found": 2,
+    "pct": 4.878048780487805,
+    "ci": [
+     0.0,
+     14.814814814814815
+    ]
+   },
+   "heaviest, without the most frequent question": {
+    "found": 2,
+    "pct": 6.451612903225806,
+    "ci": [
+     0.0,
+     18.181818181818183
+    ]
+   }
+  },
+  "phrase 0.20": {
+   "heaviest": {
+    "found": 0,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "heaviest, without the most frequent question": {
+    "found": 0,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "cosine 0.85": {
+   "heaviest": {
+    "found": 9,
+    "pct": 21.951219512195124,
+    "ci": [
+     9.090909090909092,
+     41.37931034482759
+    ]
+   },
+   "heaviest, without the most frequent question": {
+    "found": 8,
+    "pct": 25.806451612903224,
+    "ci": [
+     9.090909090909092,
+     46.42857142857143
+    ]
+   }
+  },
+  "pair": {
+   "heaviest": {
+    "found": 9,
+    "pct": 21.951219512195124,
+    "ci": [
+     9.090909090909092,
+     41.37931034482759
+    ]
+   },
+   "heaviest, without the most frequent question": {
+    "found": 8,
+    "pct": 25.806451612903224,
+    "ci": [
+     9.090909090909092,
+     46.42857142857143
+    ]
+   }
+  },
+  "decon": {
+   "heaviest": {
+    "found": 0,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "heaviest, without the most frequent question": {
+    "found": 0,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "decon, no answers": {
+   "heaviest": {
+    "found": 0,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "heaviest, without the most frequent question": {
+    "found": 0,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  }
  }
 }

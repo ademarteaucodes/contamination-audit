@@ -16,7 +16,7 @@ from itertools import combinations
 import numpy as np
 
 from .base import Experiment
-from .edit_size import resampled_counts
+from .edit_size import WHOLE_QUESTION, resampled_counts
 from .planted import FORMS, REALISTIC_FORMS
 from .rates import SEED
 
@@ -25,6 +25,7 @@ ALL_FORMS = MECHANICAL + tuple(REALISTIC_FORMS)
 NAMED = {
     "mechanical": MECHANICAL,
     "mechanical, no verbatim": tuple(f for f in MECHANICAL if f != "verbatim"),
+    "whole question": WHOLE_QUESTION,
     "formatting": ("retypeset", "spacing", "contest_paper"),
     "truncated or embedded": ("stem", "in_conversation"),
     "all": ALL_FORMS,
@@ -46,6 +47,7 @@ RULES = (
 )
 CLEAR = 5.0  # points of labelled recall that make an order worth getting right
 REVERSAL = ("phrase 0.20", "fuzz 65")
+LEADERS = ("cosine 0.85", "ot3-13gram-qwen-or-fuzz75")  # best on labelled, best on planted
 
 
 def kendall(a: Sequence[float], b: Sequence[float]) -> float | None:
@@ -133,6 +135,9 @@ class Rankings(Experiment):
         planted_draws = 100 * (counts @ (planted[a] - planted[b])) / size
         labelled_draws = 100 * (counts @ (flags["labelled"][a] - flags["labelled"][b])) / size
 
+        c, d = (RULES.index(rule) for rule in LEADERS)
+        leaders = flags["labelled"][c] - flags["labelled"][d]
+
         def interval(value, draws):
             low, high = np.quantile(draws, [0.025, 0.975])
             return {"value": float(value), "ci": [float(low), float(high)]}
@@ -144,6 +149,7 @@ class Rankings(Experiment):
             "by_form": {form: by_rule(values) for form, values in recall.items()},
             "named_mixes": named,
             "random_mixes": random_mixes,
+            "cosine_minus_ot3": interval(100 * leaders.mean(), 100 * (counts @ leaders) / size),
             "phrase_minus_fuzzy": {
                 "planted": interval(100 * (planted[a] - planted[b]).mean(), planted_draws),
                 "labelled": interval(labelled[a] - labelled[b], labelled_draws),
@@ -172,4 +178,5 @@ class Rankings(Experiment):
                     f"wrong order {values['mean_wrong_order_pct']:.0f}%"
                 )
             lines.append(f"  phrase minus fuzzy: {row['phrase_minus_fuzzy']}")
+            lines.append(f"  cosine minus OT3 on labelled: {row['cosine_minus_ot3']}")
         return lines

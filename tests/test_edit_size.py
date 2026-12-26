@@ -1,8 +1,11 @@
 """Edit size, the matched gap, and how rankings move with the planted mix."""
 
+from itertools import combinations
+
 import numpy as np
 import pytest
 
+from contamination_audit.experiments.denominators import expected_documents
 from contamination_audit.experiments.edit_size import (
     BINS,
     bin_of,
@@ -97,3 +100,10 @@ def test_a_reversal_between_planted_and_labelled_copies_is_counted():
     assert row["phrase_minus_fuzzy"]["reversed_in_resamples_pct"] == 100
     mix = row["random_mixes"]["mechanical, concentration 1.0"]
     assert mix["wrong_order_pct"]["fuzz 65 vs phrase 0.20"] == 100
+
+
+def test_expected_documents_is_the_mean_over_every_possible_benchmark():
+    matched = [{1, 2}, {2, 3}, set(), {4}]
+    exact = np.mean([len(a | b) for a, b in combinations(matched, 2)])
+    assert expected_documents(matched, 2) == pytest.approx(exact)
+    assert expected_documents(matched, 4) == 4

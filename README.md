@@ -11,8 +11,8 @@ same training documents and benchmark questions. They disagree widely: on all
 reimplemented filters flag anywhere from 2 to 231 items.
 
 To tell which flags are wrong without annotating anything, we add benchmark
-questions published *after* each corpus was assembled. They cannot be in the
-corpus, so a filter that flags one is wrong by construction. The two filters
+questions published *after* each corpus was assembled. They should not be in
+the corpus, so we count flags on them as false positives. The two filters
 that flag the most have false-positive rates of 20.0% and 22.9% on all of
 Dolci, and over half on competition problems. To measure what the filters
 catch, we plant some of those same questions into the corpus, in several

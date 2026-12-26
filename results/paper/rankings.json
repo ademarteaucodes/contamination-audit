@@ -141,6 +141,24 @@
      ],
      "tau_with_labelled": 0.16666666666666666
     },
+    "whole question": {
+     "recall": {
+      "s1-8gram-word": 95.07936507936508,
+      "ot3-13gram-qwen-or-fuzz75": 100.0,
+      "ot114k-fuzz95": 71.9047619047619,
+      "tulu3-8gram-50pct": 83.4920634920635,
+      "decon, no answers": 85.23809523809523,
+      "word n=13": 75.71428571428571,
+      "fuzz 65": 100.0,
+      "phrase 0.20": 86.5079365079365,
+      "cosine 0.85": 99.52380952380952
+     },
+     "best": [
+      "ot3-13gram-qwen-or-fuzz75",
+      "fuzz 65"
+     ],
+     "tau_with_labelled": 0.7606388292556648
+    },
     "formatting": {
      "recall": {
       "s1-8gram-word": 92.85714285714285,
@@ -430,6 +448,13 @@
      "mean_wrong_order_pct": 26.854032258064514
     }
    },
+   "cosine_minus_ot3": {
+    "value": 6.349206349206349,
+    "ci": [
+     -3.0,
+     14.0
+    ]
+   },
    "phrase_minus_fuzzy": {
     "planted": {
      "value": 13.492063492063485,
@@ -577,6 +602,24 @@
       "ot3-13gram-qwen-or-fuzz75"
      ],
      "tau_with_labelled": 0.14085904245475275
+    },
+    "whole question": {
+     "recall": {
+      "s1-8gram-word": 95.05617977528091,
+      "ot3-13gram-qwen-or-fuzz75": 100.0,
+      "ot114k-fuzz95": 68.08988764044943,
+      "tulu3-8gram-50pct": 80.89887640449437,
+      "decon, no answers": 86.06741573033707,
+      "word n=13": 77.30337078651687,
+      "fuzz 65": 100.0,
+      "phrase 0.20": 84.9438202247191,
+      "cosine 0.85": 99.5505617977528
+     },
+     "best": [
+      "ot3-13gram-qwen-or-fuzz75",
+      "fuzz 65"
+     ],
+     "tau_with_labelled": 0.7428571428571429
     },
     "formatting": {
      "recall": {
@@ -854,6 +897,13 @@
      },
      "mean_wrong_order_pct": 28.174137931034487
     }
+   },
+   "cosine_minus_ot3": {
+    "value": 8.98876404494382,
+    "ci": [
+     -4.615384615384615,
+     18.70616007194243
+    ]
    },
    "phrase_minus_fuzzy": {
     "planted": {
