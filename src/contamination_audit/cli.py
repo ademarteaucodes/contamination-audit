@@ -4,7 +4,6 @@
     contamination-audit run                        every experiment, in paper order
     contamination-audit run scaling tuning         just these
     contamination-audit decon --binary PATH        run Ai2's decon
-    contamination-audit judge-verify               check the frozen LLM-judge record
 
 Run from the repository root, or pass --root.
 """
@@ -13,7 +12,6 @@ from __future__ import annotations
 
 import argparse
 import dataclasses
-import json
 import logging
 import sys
 from pathlib import Path
@@ -21,7 +19,13 @@ from pathlib import Path
 from .errors import IntegrityError, MissingDataError
 from .paths import ProjectPaths
 
-DATASETS = ("benchmarks", "dolci", "tulu", "nemotron")
+DATASETS = ("benchmarks", "arxiv-dates", "code", "dolci", "tulu", "nemotron")
+
+
+def row_count(text: str) -> float:
+    from .data.download import ALL
+
+    return ALL if text == "all" else int(text)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -42,26 +46,39 @@ def build_parser() -> argparse.ArgumentParser:
         "datasets", nargs="+", metavar="DATASET", help=f"any of: {', '.join(DATASETS)}"
     )
     fetch.add_argument(
-        "--rows", type=int, help="corpus documents to download (default: what the experiments read)"
+        "--rows",
+        type=row_count,
+        help="corpus documents to download, or 'all' (default: what the experiments read)",
     )
 
     run = commands.add_parser("run", help="run experiments and save their results")
     run.add_argument("experiments", nargs="*", metavar="EXPERIMENT", help="default: all of them")
     run.add_argument("--list", action="store_true", help="list the experiments and exit")
 
-    decon = commands.add_parser("decon", help="run Ai2's decon binary over the main corpus")
+    decon = commands.add_parser("decon", help="run Ai2's decon binary over a training corpus")
     decon.add_argument("--binary", type=Path, required=True, help="path to decon's release build")
     decon.add_argument(
-        "--scaling", action="store_true", help="also run at every scaling corpus size"
+        "--corpus",
+        choices=("dolci", "tulu", "nemotron", "planted", "leaks", "code"),
+        default="dolci",
+        help="which corpus, 'planted' for recall on the planted control items, "
+        "'leaks' for the real leaks against edited copies of the same items, "
+        "or 'code' for programming problems",
+    )
+    decon.add_argument(
+        "--scaling", action="store_true", help="Dolci only: also run at every scaling size"
     )
 
-    pairs = commands.add_parser("judge-pairs", help="rebuild the LLM judge's input pairs")
-    pairs.add_argument(
-        "--output", type=Path, required=True, help="where to write the pairs (must not exist)"
+    rewrite = commands.add_parser(
+        "paraphrase-controls", help="restate the control items with an LLM (paid API calls)"
     )
-
-    verify = commands.add_parser("judge-verify", help="verify the frozen LLM-judge record")
-    verify.add_argument("--output-dir", type=Path, help="also write the rebuilt summaries here")
+    rewrite.add_argument("--model", required=True, help="OpenAI model to restate with")
+    rewrite.add_argument(
+        "--style",
+        choices=("faithful", "free"),
+        default="faithful",
+        help="'free' tells the model not to copy any formula",
+    )
     return parser
 
 
@@ -87,7 +104,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def fetch(args, paths: ProjectPaths) -> int:
-    from .data.download import CORPUS_DOWNLOADS, fetch_benchmarks
+    from .data.download import CORPUS_DOWNLOADS, fetch_arxiv_dates, fetch_benchmarks
 
     unknown = sorted(set(args.datasets) - set(DATASETS))
     if unknown:
@@ -96,6 +113,12 @@ def fetch(args, paths: ProjectPaths) -> int:
     for dataset in args.datasets:
         if dataset == "benchmarks":
             fetch_benchmarks(paths.benchmarks)
+        elif dataset == "arxiv-dates":
+            fetch_arxiv_dates(paths.benchmarks)
+        elif dataset == "code":
+            from .data.code_problems import fetch_code_problems
+
+            fetch_code_problems(paths.benchmarks)
         else:
             CORPUS_DOWNLOADS[dataset].fetch(paths.corpora, rows=args.rows)
     return 0
@@ -120,49 +143,22 @@ def run(args, paths: ProjectPaths) -> int:
 
 
 def decon(args, paths: ProjectPaths) -> int:
-    from .decon import DeconRun
+    from .decon import DECON_RUNS
     from .experiments import Study
 
-    Study(paths).run(DeconRun, binary=args.binary, scaling=args.scaling)
+    Study(paths).run(DECON_RUNS[args.corpus], binary=args.binary, scaling=args.scaling)
     return 0
 
 
-def judge_pairs(args, paths: ProjectPaths) -> int:
-    from .jsonio import read_json
-    from .judge import CandidatePairBuilder
+def paraphrase_controls(args, paths: ProjectPaths) -> int:
+    from .data import BenchmarkLibrary
+    from .experiments.planted import PARAPHRASE_FILES
+    from .paraphrase import paraphrase_controls as run
 
-    # The pairs carry decon's verdict as a fixed negative, which is only true
-    # while the saved decon run found nothing.
-    decon = read_json(paths.paper_results / "decon.json")
-    if decon["measure"] or decon["control"]:
-        raise IntegrityError(
-            "the judge snapshot assumes decon flagged nothing, but decon.json disagrees"
-        )
-
-    matches = read_json(paths.judge_record / "candidate_matches.json")
-    pairs = CandidatePairBuilder(matches).build()
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with open(args.output, "x", encoding="utf-8", newline="\n") as out:
-        for pair in pairs:
-            out.write(json.dumps(pair, ensure_ascii=False) + "\n")
-    print(f"wrote {len(pairs)} pairs to {args.output}")
-    return 0
-
-
-def judge_verify(args, paths: ProjectPaths) -> int:
-    from .judge import JudgeRecord
-
-    record = JudgeRecord(paths.judge_record)
-    record.verify()
-    summaries = record.summaries()
-    if args.output_dir:
-        args.output_dir.mkdir(parents=True, exist_ok=True)
-        for name, summary in summaries.items():
-            with open(args.output_dir / name, "x", encoding="utf-8", newline="\n") as out:
-                out.write(json.dumps(summary, indent=2) + "\n")
-    print(f"verified {len(record.labels)} judgments and {len(record.review_labels)} repeats")
-    print("labels:", json.dumps(summaries["summary.json"]["labels"]))
-    print("repeat agreement:", json.dumps(summaries["review_summary.json"]["random_sample"]))
+    form = "paraphrase_free" if args.style == "free" else "paraphrase"
+    output = paths.benchmarks / PARAPHRASE_FILES[form]
+    run(BenchmarkLibrary.load(paths.benchmarks), output, args.model, args.style)
+    print(f"wrote {output}")
     return 0
 
 
@@ -170,6 +166,5 @@ COMMANDS = {
     "fetch": fetch,
     "run": run,
     "decon": decon,
-    "judge-pairs": judge_pairs,
-    "judge-verify": judge_verify,
+    "paraphrase-controls": paraphrase_controls,
 }
