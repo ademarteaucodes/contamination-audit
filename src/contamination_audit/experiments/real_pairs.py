@@ -1,4 +1,4 @@
-"""Recall on duplicates that people found, against recall on planted copies.
+"""Recall on labelled duplicates, against recall on planted copies.
 
 Planted copies show what a filter recovers after an edit we chose. These pairs show
 what it recovers after edits nobody chose, on questions labelled as the same
@@ -144,15 +144,19 @@ class RealPairs(Experiment):
         clusters = np.array([pair.benchmark_id for pair in pairs])
         similarity = np.array([fuzz.ratio(pair.document, pair.question) for pair in pairs])
         same = labels == SAME
+        edited = same & (similarity < NEAR_VERBATIM)
+        # A few questions were duplicated by many corpora and could carry the result.
+        frequent = [q for q, _ in Counter(clusters[edited].tolist()).most_common(2)]
         groups = {
             "same": same,
             "same, near verbatim": same & (similarity >= NEAR_VERBATIM),
-            "same, edited": same & (similarity < NEAR_VERBATIM),
+            "same, edited": edited,
+            "same, edited, without the two most frequent questions": edited
+            & ~np.isin(clusters, frequent),
             "altered": labels == ALTERED,
             "distinct": np.isin(labels, DISTINCT),
             # Reviewers who had to be reconciled may have read a hard pair either way.
-            "same, edited, both reviewers": same
-            & (similarity < NEAR_VERBATIM)
+            "same, edited, both reviewers": edited
             & np.array([p.first_label == p.second_label == SAME for p in pairs]),
         }
         return {

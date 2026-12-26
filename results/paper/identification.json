@@ -68,6 +68,24 @@
       "unidentified_resamples": 0
      }
     },
+    "0.7": {
+     "prevalence": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       39.72366148531948
+      ],
+      "unidentified_resamples": 18
+     },
+     "share_of_flags": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       51.05926076919067
+      ],
+      "unidentified_resamples": 18
+     }
+    },
     "0.6": {
      "prevalence": {
       "value": 0.0,
@@ -102,6 +120,48 @@
        100.0
       ],
       "unidentified_resamples": 7483
+     }
+    }
+   },
+   "from_labelled_pairs": {
+    "same": {
+     "copies_found_pct": 55.55555555555556,
+     "recall_pct": 79.38808373590982,
+     "prevalence": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       32.14285714285714
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       44.49207653480456
+      ],
+      "unidentified_resamples": 0
+     }
+    },
+    "same, edited": {
+     "copies_found_pct": 39.325842696629216,
+     "recall_pct": 71.86126038104544,
+     "prevalence": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       45.408163265306115
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       55.52946242257626
+      ],
+      "unidentified_resamples": 0
      }
     }
    }
@@ -172,6 +232,24 @@
       "unidentified_resamples": 0
      }
     },
+    "0.7": {
+     "prevalence": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       52.215799614643544
+      ],
+      "unidentified_resamples": 49
+     },
+     "share_of_flags": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       62.62602206874658
+      ],
+      "unidentified_resamples": 49
+     }
+    },
     "0.6": {
      "prevalence": {
       "value": 0.0,
@@ -206,6 +284,48 @@
        100.0
       ],
       "unidentified_resamples": 8099
+     }
+    }
+   },
+   "from_labelled_pairs": {
+    "same": {
+     "copies_found_pct": 64.28571428571429,
+     "recall_pct": 83.9544513457557,
+     "prevalence": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       34.313725490196084
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       48.2829917295937
+      ],
+      "unidentified_resamples": 0
+     }
+    },
+    "same, edited": {
+     "copies_found_pct": 49.438202247191015,
+     "recall_pct": 77.2838299951148,
+     "prevalence": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       44.618983957219285
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       56.50001214388072
+      ],
+      "unidentified_resamples": 0
      }
     }
    }
@@ -255,6 +375,17 @@
      },
      "share_of_flags": null
     },
+    "0.7": {
+     "prevalence": {
+      "value": 4.347826086956522,
+      "ci": [
+       0.7591442374051071,
+       8.62663906142167
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": null
+    },
     "0.6": {
      "prevalence": {
       "value": 5.072463768115942,
@@ -274,6 +405,34 @@
        12.077294685990339
       ],
       "unidentified_resamples": 0
+     },
+     "share_of_flags": null
+    }
+   },
+   "from_labelled_pairs": {
+    "same": {
+     "copies_found_pct": 29.365079365079367,
+     "recall_pct": 29.365079365079367,
+     "prevalence": {
+      "value": 10.36427732079906,
+      "ci": [
+       1.809635722679201,
+       20.564042303172737
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": null
+    },
+    "same, edited": {
+     "copies_found_pct": 0.0,
+     "recall_pct": 0.0,
+     "prevalence": {
+      "value": null,
+      "ci": [
+       0.0,
+       100.0
+      ],
+      "unidentified_resamples": 10000
      },
      "share_of_flags": null
     }
@@ -345,6 +504,24 @@
       "unidentified_resamples": 9
      }
     },
+    "0.7": {
+     "prevalence": {
+      "value": 3.735024665257224,
+      "ci": [
+       0.0,
+       9.316770186335404
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": {
+      "value": 65.2054306019002,
+      "ci": [
+       0.0,
+       100.0
+      ],
+      "unidentified_resamples": 9
+     }
+    },
     "0.6": {
      "prevalence": {
       "value": 4.372937293729374,
@@ -374,6 +551,48 @@
      },
      "share_of_flags": {
       "value": 65.76155367739615,
+      "ci": [
+       0.0,
+       100.0
+      ],
+      "unidentified_resamples": 9
+     }
+    }
+   },
+   "from_labelled_pairs": {
+    "same": {
+     "copies_found_pct": 42.06349206349206,
+     "recall_pct": 42.903151598803774,
+     "prevalence": {
+      "value": 6.176470588235295,
+      "ci": [
+       0.0,
+       15.504511894995899
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": {
+      "value": 66.08788093550673,
+      "ci": [
+       0.0,
+       100.0
+      ],
+      "unidentified_resamples": 9
+     }
+    },
+    "same, edited": {
+     "copies_found_pct": 19.10112359550562,
+     "recall_pct": 20.273571079628727,
+     "prevalence": {
+      "value": 13.601499423298732,
+      "ci": [
+       0.0,
+       34.143222506393855
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": {
+      "value": 68.77162629757785,
       "ci": [
        0.0,
        100.0

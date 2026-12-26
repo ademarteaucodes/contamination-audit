@@ -146,6 +146,7 @@ class Certification(Experiment):
     def _fixed_pair(self) -> dict:
         """The pair on held-out controls, and on the controls that chose it."""
         frozen = self.study.load_result("frozen")
+        nemotron = self.study.load_result("transfer")["unseen"]["pair"]
         split = self.study.split(DOLCI)
         phrases = next(
             row for row in self.study.load_result("phrases") if row["required"] == PHRASE
@@ -162,6 +163,7 @@ class Certification(Experiment):
             "held_out": {
                 "tulu_competition": bounded(*self._count(frozen["tulu"])),
                 "dolci_research": bounded(*self._count(frozen["dolci_late"])),
+                "nemotron_research": bounded(nemotron["flagged"], nemotron["n"]),
             },
             "chose_the_pair": {
                 "tulu_competition": bounded(*self._count(frozen["competition_controls_on_tulu"])),

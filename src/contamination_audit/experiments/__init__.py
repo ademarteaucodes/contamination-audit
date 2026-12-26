@@ -1,8 +1,7 @@
 """The experiments behind every number in the paper.
 
 Each experiment writes results/paper/<name>.json. They are listed in the order
-the paper presents them, which also satisfies the two that read an earlier
-result: `agreement` and `strata` both read `flag_counts`.
+the paper presents them, except where one reads the result of another.
 """
 
 from .agreement import FilterAgreement
@@ -43,7 +42,6 @@ EXPERIMENTS: dict[str, type[Experiment]] = {
         TuluReplication,
         NemotronReplication,
         MatchedCompetitions,
-        Identification,
         Mechanism,
         Tuning,
         PhraseAgreementSweep,
@@ -56,6 +54,7 @@ EXPERIMENTS: dict[str, type[Experiment]] = {
         FrozenPair,
         NemotronTransfer,
         RealPairs,
+        Identification,
         Strata,
         Certification,
         Composition,

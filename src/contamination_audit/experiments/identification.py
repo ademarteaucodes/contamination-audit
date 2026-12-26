@@ -16,9 +16,15 @@ What this assumes:
 
 - The 2026 editions give the background rate of the earlier ones. Nothing here
   can tell a drift in wording between years from contamination.
-- r is given. These data do not identify it. Recall on planted copies is no
-  substitute, since real copies are edited in ways the planted ones are not.
+- r is given. These data do not identify it.
 - r is the same for every contaminated question, and items are independent.
+
+r is not the recall of `planted` or `real_pairs`. Those ask whether a copy sets off
+the flag, and here any document may. If a copy is found with probability d, and
+the rest of the corpus flags the question at the background rate whether or not a
+copy is there, then r = d + (1 - d) f. `from_labelled_pairs` uses that with d taken
+from the labelled duplicates of `real_pairs`, and f resampled along with p. It
+borrows d from other corpora and benchmarks and treats it as known.
 
 Series are weighted as in `matched`. The mixture holds within each series, and
 the weighted rates give an average of the series' prevalences in which each
@@ -37,14 +43,17 @@ same goes for the share when a resample has no earlier flag.
 from __future__ import annotations
 
 import random
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
 from ..data import BenchmarkItem
 from .base import Experiment
 from .matched import SERIES
 from .rates import RESAMPLES, SEED, central_interval, weighted_rate
 
-RECALLS = (1.0, 0.9, 0.8, 0.6, 0.5)
+RECALLS = (1.0, 0.9, 0.8, 0.7, 0.6, 0.5)
+
+# Groups of labelled duplicates in `real_pairs` whose recall can stand in for a copy's own.
+LABELLED = ("same", "same, edited")
 
 
 def clip(value: float) -> float:
@@ -62,6 +71,11 @@ def share_of_flags(p: float, f: float, r: float) -> float | None:
     return None if pi is None or p == 0 else clip(pi * r / p)
 
 
+def any_document_recall(d: float, f: float) -> float:
+    """The rate at which a copied question is flagged by its copy or by anything else."""
+    return d + (1 - d) * f
+
+
 def resampled_rates(
     earlier: Sequence[Sequence[int]], later: Sequence[Sequence[int]], weights: Sequence[float]
 ) -> list[tuple[float, float]]:
@@ -76,10 +90,19 @@ def resampled_rates(
     ]
 
 
-def estimate(quantity, p: float, f: float, r: float, draws: Sequence[tuple[float, float]]) -> dict:
-    """A percentage with its central 95% interval; unidentified draws widen both ends."""
-    values = [quantity(p_draw, f_draw, r) for p_draw, f_draw in draws]
-    value = quantity(p, f, r)
+def estimate(
+    quantity,
+    p: float,
+    f: float,
+    recall: Callable[[float], float],
+    draws: Sequence[tuple[float, float]],
+) -> dict:
+    """A percentage with its central 95% interval; unidentified draws widen both ends.
+
+    `recall` gives r from the background rate, which most assumptions ignore.
+    """
+    values = [quantity(p_draw, f_draw, recall(f_draw)) for p_draw, f_draw in draws]
+    value = quantity(p, f, recall(f))
     low, _ = central_interval([0.0 if v is None else v for v in values])
     _, high = central_interval([1.0 if v is None else v for v in values])
     return {
@@ -90,28 +113,43 @@ def estimate(quantity, p: float, f: float, r: float, draws: Sequence[tuple[float
 
 
 def bounds(
-    earlier: Sequence[Sequence[int]], later: Sequence[Sequence[int]], weights: Sequence[float]
+    earlier: Sequence[Sequence[int]],
+    later: Sequence[Sequence[int]],
+    weights: Sequence[float],
+    copies_found: dict[str, float] | None = None,
 ) -> dict:
-    """Both estimates for every assumed recall, from flag indicators as in `matched`."""
+    """Both estimates for every assumed recall, from flag indicators as in `matched`.
+
+    `copies_found` holds shares of copies that set off the flag themselves, by name.
+    """
     p, f = weighted_rate(earlier, weights), weighted_rate(later, weights)
     draws = resampled_rates(earlier, later, weights)
     later_flags = sum(map(sum, later))
+
+    def both(recall: Callable[[float], float]) -> dict:
+        return {
+            "prevalence": estimate(prevalence, p, f, recall, draws),
+            # With no later flag every resample has f = 0, which makes the share 1
+            # by construction. For the prevalence f = 0 is the conservative case,
+            # so its upper end still stands.
+            "share_of_flags": (
+                estimate(share_of_flags, p, f, recall, draws) if later_flags else None
+            ),
+        }
+
     return {
         "earlier": {"flagged": sum(map(sum, earlier)), "n": sum(map(len, earlier))},
         "later": {"flagged": later_flags, "n": sum(map(len, later))},
         "earlier_pct": 100 * p,
         "later_pct": 100 * f,
-        "by_recall": {
-            str(r): {
-                "prevalence": estimate(prevalence, p, f, r, draws),
-                # With no later flag every resample has f = 0, which makes the share 1
-                # by construction. For the prevalence f = 0 is the conservative case,
-                # so its upper end still stands.
-                "share_of_flags": (
-                    estimate(share_of_flags, p, f, r, draws) if later_flags else None
-                ),
+        "by_recall": {str(r): both(lambda _, r=r: r) for r in RECALLS},
+        "from_labelled_pairs": {
+            name: {
+                "copies_found_pct": 100 * d,
+                "recall_pct": 100 * any_document_recall(d, f),
+                **both(lambda f_draw, d=d: any_document_recall(d, f_draw)),
             }
-            for r in RECALLS
+            for name, d in (copies_found or {}).items()
         },
     }
 
@@ -128,6 +166,7 @@ class Identification(Experiment):
         later_sizes = [len(by_edition[later]) for _, later in SERIES.values()]
         weights = [size / sum(later_sizes) for size in later_sizes]
 
+        labelled = self.study.load_result("real_pairs")["groups"]
         filters = {}
         for published in self.study.filters:
             scan = self.study.scan(published)
@@ -142,6 +181,10 @@ class Identification(Experiment):
                 [indicator(earlier) for earlier, _ in SERIES.values()],
                 [indicator([later]) for _, later in SERIES.values()],
                 weights,
+                {
+                    group: labelled[group]["rules"][published.name]["unweighted"]["pct"] / 100
+                    for group in LABELLED
+                },
             )
         return {
             "resamples": RESAMPLES,
@@ -164,5 +207,11 @@ class Identification(Experiment):
                 lines.append(
                     f"{name:28s} {r:>4s} {cell(estimates['prevalence']):>21s} "
                     f"{cell(estimates['share_of_flags']):>21s}  {unidentified:,}"
+                )
+            for group, estimates in row["from_labelled_pairs"].items():
+                lines.append(
+                    f"{name:28s} {estimates['recall_pct'] / 100:4.2f} "
+                    f"{cell(estimates['prevalence']):>21s} "
+                    f"{cell(estimates['share_of_flags']):>21s}  from pairs labelled {group}"
                 )
         return lines

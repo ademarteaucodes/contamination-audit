@@ -1,8 +1,9 @@
-"""Training and benchmark questions that people have labelled as the same or not.
+"""Training and benchmark questions labelled as the same problem or not.
 
 The labels come from Xin (arXiv 2610.21229), who drew pairs from sixteen
 reinforcement-learning corpora and six benchmarks and reports two blind reviewers
-per pair with a third pass over disagreements. The release is under the MIT
+per pair with a third pass over disagreements. It does not describe the
+reviewers, so the paper here calls them reviewers and nothing more. The release is under the MIT
 licence at github.com/ethxin0011/rlvr_data_contamination.
 
 Up to two pairs were drawn from each cell of split, corpus, benchmark and score

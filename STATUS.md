@@ -1,7 +1,7 @@
 # Status and handoff
 
 Written for: a coding agent (Codex) or person picking this work up cold.
-Last updated: 2026-12-25, work in progress.
+Last updated: 2026-12-25, evening.
 
 ## Goal
 
@@ -37,27 +37,32 @@ Skipped on purpose for this cycle: a coding benchmark, a toolkit release, more f
 | Piece | Files | State |
 |---|---|---|
 | Validation on published labels | `data/labelled_pairs.py`, `experiments/real_pairs.py`, `tests/test_real_pairs.py` | done, `results/paper/real_pairs.json` |
-| Blind labelling set and tool | `annotation/`, `src/contamination_audit/annotation.py` | being built |
+| Blind labelling set and tool | `annotation/`, `src/contamination_audit/annotation.py`, `annotation_retrieval.py`, `tests/test_annotation.py` | built and tested, 637 pairs in 6 batches. **Waiting for the two authors to label.** Do not rebuild it once labelling starts |
 | Mixture bound | `experiments/identification.py`, `tests/test_identification.py` | done, `identification.json`, in the paper (matched section and appendix) |
 | Certification | `experiments/certification.py` | done, `certification.json`, in the paper (sections on combining and on the fixed rule, and appendix) |
-| Fixed pair on Nemotron | `experiments/transfer.py` | running, needs CPU embedding, about an hour |
-| Paper edits | `results/paper/acl_latex_arr.tex` | labelled duplicates, mixture bound, certification, abstract, intro, related work and limitations done. Runs over 8 pages on purpose. The user said to leave it over and will decide the cuts, so do not trim. Missing the Nemotron sentence (section on the fixed rule) and a final number audit |
-| Register new experiments | `experiments/__init__.py`, `README.md` | done, except the annotation tool |
+| Fixed pair on Nemotron | `experiments/transfer.py`, `tests/test_transfer.py` | done, `transfer.json`, in the paper. 0 of 149 unseen controls, against 11 for s1 and 31 for OT3. The questions are a subset of the 159 tested on Dolci |
+| Paper edits | `results/paper/acl_latex_arr.tex` | all results so far are in, revised after a simulated review and an audit of about 850 numbers. Runs over 8 pages on purpose. The user will decide the cuts, so do not trim. |
+| Register new experiments | `experiments/__init__.py`, `README.md` | done |
 
 ## Facts established so far
 
-- **External labels.** Xin, arXiv 2610.21229, repo `ethxin0011/rlvr_data_contamination` at commit `1136a49ac2b6214a977be1ce1b5095d83c87bda8`, MIT licence. 594 pairs, described in the paper as blind human labels from two reviewers with a third adjudication pass. 126 are `equivalent`.
+- **External labels.** Xin, arXiv 2610.21229, repo `ethxin0011/rlvr_data_contamination` at commit `1136a49ac2b6214a977be1ce1b5095d83c87bda8`, MIT licence. 594 pairs, 126 `equivalent`. The study does not describe its reviewers. Call them reviewers, never people or human, until the author confirms how the labels were made.
 - **Its sampling design is recovered.** Strata are split x corpus x benchmark x stratum with up to two pairs each. Weight is stratum size over pairs drawn.
 - **Its limits.** Recall is only over pairs its own retrieval proposed. That retrieval used Qwen3-Embedding-0.6B, which favours embedding filters. Benchmarks are mostly MATH-500 and AMC23.
 - **Main new finding.** On the same questions, planted mechanical copies overstate recall on real edited duplicates (89 pairs, 46 questions, unweighted). s1 94% to 39%, OT3 98% to 49%, Tulu 3 77% to 19%, phrase 0.20 90% to 17%, fuzzy 65 74% to 56%, cosine 0.85 64% to 58%, the fixed pair 97% to 62%. The ranking of the string rules reverses, phrase 0.20 beats fuzzy 65 on planted copies and loses on real ones.
-- **Planted forms bracket real recall.** For each rule, real recall falls between its mechanical and its paraphrase recall. Report both ends.
+- **Planted forms as a range.** Labelled recall lies between the mechanical average and the rewritten-paraphrase rate for every rule in the paper's table, but this depends on the forms averaged and fails for cosine when weighted. Do not present it as a general result.
+- **The phrase rule adds little on real duplicates.** The pair finds 3 more of the 89 than cosine alone and flags 50 more of the 435 different pairs. Its case rests on truncated copies and long prompts.
+- **The pair on Dolci competitions** flags 3 of 69 controls (4.3%, upper bound 10.9%), worse than the 2 of 242 on Tulu 3.
 - **Altered problems.** The pair also flags 72 of 141 pairs whose numbers or conditions changed (51% of the sample, 14% weighted).
-- **Contamination allowed by the matched comparison.** Upper limits on the contaminated share of flags are 33% (s1) and 39% (OT3) at recall 1.0, and 41% and 49% at 0.8. At 0.6 the data rule nothing out. The older "at most a fifth" claim is wrong.
+- **Contamination allowed by the matched comparison.** With recall taken from the labelled edited duplicates (72% for s1, 77% for OT3, counting background flags), up to 56% and 57% of flags could fall on contaminated questions. At an assumed 80% it is 41% and 49%. The older "at most a fifth" claim is wrong.
 - **The fixed pair does not certify 2% on competitions.** 2 of 242 gives a one-sided 95% upper bound of 2.6%. 0 of 159 research controls gives 1.9%. With 69 clean tuning items even zero flags only certify 4.2%, so the 2% tuning budget could never be certified. Requiring the bound to stay within 10% works for cosine (2.6% test FP).
 
 ## Needs a human
 
-- Label the blind set, both authors separately, without looking at the key.
+- Label the blind set, both authors separately, without looking at the key. Then run `python -m contamination_audit.annotation analyse` as `annotation/README.md` says and put the results in the paper.
+- Ask Esther Xin how the 594 labels were made.
+- Decide whether to paraphrase the 46 labelled questions with `gpt-6-astra` (about 92 paid calls), which would put both ends of planted recall on the same questions.
+- Fix Figure 1 (`Abbildung_Corpus_Cutoff.jpg`). It draws the cutoff around September 2025 and says every flag is a false positive, while the text uses November 2025 and calls that an assumption.
 - Check whether the October 2026 ARR submission counts as a previous submission that must be linked.
 - Check whether either author is a "qualified service contributor", since ARR caps reviews.
 - Complete OpenReview profiles, including ORCID.

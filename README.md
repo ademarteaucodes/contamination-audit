@@ -78,7 +78,7 @@ Each experiment writes one file, `results/paper/<name>.json`.
 | Both tuned filters over 200 random tuning and test splits | `stability` |
 | The recommended pair, fixed in advance, on items that did not choose it | `frozen` |
 | The same pair on Nemotron | `transfer` |
-| Recall on duplicates labelled by people, against planted copies of the same questions | `real_pairs` |
+| Recall on published labelled duplicates, against planted copies of the same questions | `real_pairs` |
 | Upper bounds on false positives, and settings chosen by them | `certification` |
 | Corpus composition, and the sources the flags come from | `composition` |
 
@@ -234,13 +234,17 @@ tests/
 ## Labelled duplicates
 
 `real_pairs` scores every filter on 594 pairs of training and benchmark
-questions labelled by two reviewers, released with Xin (arXiv 2610.21229) under
+questions labelled by two reviewers, whom the release does not describe, released with Xin (arXiv 2610.21229) under
 the MIT licence at
 [ethxin0011/rlvr_data_contamination](https://github.com/ethxin0011/rlvr_data_contamination),
 commit `1136a49`. `data/benchmarks/xin_labelled_pairs.jsonl` joins its labels to
 their texts and adds the sampling weight of each pair, computed from its
 candidate list by `data/labelled_pairs.py`. The experiment expects decon built
 at `../decon`.
+
+`annotation/` holds a second set, 637 pairs drawn for this project, for its authors
+to label blind. `annotation/README.md` explains how to label and how to analyse
+the labels. Do not open `annotation/key.jsonl` until labelling is over.
 
 ## Reproducibility
 

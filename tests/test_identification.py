@@ -14,6 +14,7 @@ from contamination_audit.experiments.combined import STRING_RULES, best_under_bu
 from contamination_audit.experiments.embedding import THRESHOLDS
 from contamination_audit.experiments.flag_counts import FlagCounts
 from contamination_audit.experiments.identification import (
+    any_document_recall,
     bounds,
     estimate,
     prevalence,
@@ -44,9 +45,24 @@ def test_the_mixture_is_unidentified_when_contamination_is_flagged_no_more_than_
     assert share_of_flags(0.0, 0.0, 0.5) is None  # no flags to be a share of
 
 
+def test_a_copy_found_with_certainty_or_never_gives_the_limits_of_recall():
+    assert any_document_recall(1.0, 0.3) == 1.0
+    assert any_document_recall(0.0, 0.3) == pytest.approx(0.3)
+    assert any_document_recall(0.5, 0.4) == pytest.approx(0.7)
+
+
+def test_recall_from_labelled_pairs_matches_the_same_recall_assumed():
+    # Without any background flags in either period, r is the copies' own recall.
+    earlier, later = [[1] * 20 + [0] * 80], [[0] * 100]
+    result = bounds(earlier, later, [1.0], {"pairs": 0.8})
+    labelled = result["from_labelled_pairs"]["pairs"]
+    assert labelled["recall_pct"] == pytest.approx(80.0)
+    assert labelled["prevalence"] == result["by_recall"]["0.8"]["prevalence"]
+
+
 def test_unidentified_resamples_widen_the_interval_and_are_counted():
     draws = [(0.5, 0.5)] * 90 + [(0.5, 0.95)] * 10
-    result = estimate(prevalence, 0.5, 0.5, 0.9, draws)
+    result = estimate(prevalence, 0.5, 0.5, lambda _: 0.9, draws)
     assert result == {"value": 0.0, "ci": [0.0, 100.0], "unidentified_resamples": 10}
 
 

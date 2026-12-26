@@ -14,7 +14,7 @@ A Label-Free Evaluation of Decontamination Filters}
 \begin{document}
 \maketitle
 \begin{abstract}
-How much does filtering training data protect a benchmark from contamination? We measure both kinds of filter error without labels. Questions published after a corpus was collected serve as negative controls, and planted copies of them measure recall. On 2.25 million Dolci documents, five published filters flag between 0 and 231 of 502 mathematics questions. The two most permissive filters flag 20.0\% and 22.9\% of controls, with no detectable excess on older editions of the same competitions. We then test planted recall against duplicates that people labeled in concurrent work. On the same questions, these two filters recover 94\% and 98\% of mechanical copies but only 39\% and 49\% of edited duplicates, and the ranking of string rules changes. For every rule we compare, recall on labeled duplicates lies between recall on mechanical copies and on paraphrases with rewritten formulas. A fixed combination of phrase and embedding similarity flags 2 of 242 held-out competition controls and finds 62\% of the edited duplicates. We recommend reporting control flag rates and both ends of the recall range alongside each decontamination claim.
+How much does filtering training data protect a benchmark from contamination? We measure both kinds of filter error without labels. Questions published after a corpus was collected serve as negative controls, and planted copies of them measure recall. On 2.25 million Dolci documents, five published filters flag between 0 and 231 of 502 mathematics questions. The two most permissive filters flag more than half of the 2026 competition problems, about as often as problems from earlier editions, although an excess of up to 12 points remains possible. We then compare planted recall with duplicates labeled in concurrent work. On the same questions, these two filters recover 94\% and 98\% of mechanical copies on average but only 39\% and 49\% of edited duplicates. The choice of planted edits even decides which string rule looks best. A fixed combination of phrase and embedding similarity flags 2 of 242 held-out competition controls on a smaller corpus. It finds 62\% of the edited duplicates and also flags half of the altered problems in that sample. We recommend reporting control flag rates by question type and recall for each kind of edit alongside each decontamination claim.
 \end{abstract}
 
 \section{Introduction}
@@ -23,7 +23,7 @@ Two mathematics problems begin with \emph{What is the smallest positive integer 
 
 Benchmark exposure can inflate model scores \citep{sainz2023,chen-etal-2025-benchmarking-large}. Open model projects describe how they search for that exposure \citep{s1,tulu3,openthoughts,olmo2025olmo3}, but a count of matches leaves two quantities unknown. How often would the filter flag an unrelated question? Which copies would it miss?
 
-We exploit a feature of competition mathematics. Contests publish fresh problems on known dates while reusing conventions across years. We can therefore test a filter on questions that postdate a corpus, then insert copies and test it again. Both tests use the same underlying questions and require no judgments about naturally occurring matches. We then compare planted recall with recall on duplicates labeled by people.
+We exploit a feature of competition mathematics. Contests publish fresh problems on known dates while reusing conventions across years. We can therefore test a filter on questions that postdate a corpus, then insert copies and test it again. Both tests use the same underlying questions and require no judgments about naturally occurring matches. Dates and planted copies need no labels, and they suffice to measure false positives. They do not suffice to rank filters on real edits. We therefore also compare planted recall with recall on labeled duplicates.
 
 We apply this design to five filters on three post-training corpora. Three findings matter for interpreting their results. First, common mathematical phrasing accounts for substantial overlap even on questions published after training. Second, mechanical copies flatter a filter. For most string rules, recall on real edited duplicates is about half of what mechanical copies suggest or less, and a different string rule comes out ahead. Third, controls can guide the choice of a filter, but a small tuning set gives limited assurance about its future error rate. We quantify that uncertainty with upper bounds, repeated splits and a fixed rule tested on questions excluded from tuning.
 
@@ -37,9 +37,9 @@ An early large-scale application of $n$-gram matching was the GPT-3 analysis of 
 \paragraph{Contamination beyond literal copies.}
 \citet{yang2023rephrase} show that rephrased and translated questions can evade string matching while still benefiting a model trained on them. Their LLM Decontaminator retrieves candidates by embedding similarity and uses a language model to assess equivalence. We isolate the retrieval step to examine how much a cosine threshold alone can recover. In mathematics a restatement can preserve a long formula even when every surrounding word changes. We therefore vary whether the paraphraser may reuse the original notation.
 
-Especially close to our setting, \citet{spiesberger2026soft} search Olmo~3's post-training data for semantic duplicates and fine-tune models on naturally occurring and constructed duplicates. They find that gains can extend to other questions from the same benchmark. Their experiments address the consequences of exposure. Our controls address the preceding decision of whether to filter a document. We include both a search for naturally occurring matches and a comparison in which we know which copies were added. The latter lets us evaluate retrieval without using the retriever itself to define the set of positives.
+Especially close to our setting, \citet{spiesberger2026soft} search Olmo~3's post-training data for semantic duplicates and fine-tune models on naturally occurring and constructed duplicates. They find that gains can extend to other questions from the same benchmark. They also run published decontamination pipelines on the duplicates they find for two code benchmarks, and no single method removes more than 6.5\% of them. They do not measure how often those pipelines flag questions that are absent. We measure both errors on the same mathematics questions and use publication dates to supply the absent ones. We include both a search for naturally occurring matches and a comparison in which we know which copies were added. The latter lets us evaluate retrieval without using the retriever itself to define the set of positives.
 
-In concurrent work, \citet{xin2026remove} has reviewers label pairs of training and benchmark questions and compares eight removal policies on them. We ask how much can be learned without labels and use that release to check our planted recall.
+In concurrent work, \citet{xin2026remove} has reviewers label pairs of training and benchmark questions and compares eight removal policies on them. None of the cosine cutoffs in that study reaches its 90\% precision target on the calibration data, so a similarity flag alone is weak evidence. We ask how much can be learned without labels and use that release to check our planted recall.
 
 \paragraph{Using publication dates.}
 When training data are unavailable, auditors can look for evidence of exposure in token probabilities \citep{shi2024detectingpretrainingdatalarge} or in a model's preference for the original ordering of benchmark examples over shuffled alternatives \citep{oren2024}. Another approach compares performance on problems released before and after a model's training cutoff. \citet{ICLR2024_2d04d975} study this comparison on programming problems from Codeforces and Project Euler. \citet{zhang-etal-2026-test} show that questions constructed from the same source documents can exhibit different temporal patterns depending on how they are written.
@@ -162,7 +162,7 @@ s1 flags 20.0\% of controls (95\% interval 15.4--25.0\%) and OT3 flags 22.9\% (1
 
 We supplement the measurement set with 69 earlier problems from AIME and HMMT February 2023 and USAMO 2024--25. This yields 189 earlier problems across the three series for comparison with 69 from 2026. Within each series we pool earlier editions, subtract the 2026 flag rate and weight the difference by the series' share of the 69 controls. Bootstrap draws resample items separately within each series and period.
 
-For s1 and OT3 we find no detectable excess on earlier editions (Table~\ref{tab:matched}). The upper endpoints of the 95\% intervals are 9.9 and 12.1 percentage points, respectively. Even if the 2026 rate were the exact background rate, the excess would count only additional flags. For example, a copied problem whose opening already triggers s1 adds no flag. The excess alone therefore cannot bound the share of flags that fall on copied questions. A bound needs an assumed recall. If each filter flags at least 80\% of contaminated questions and the background rate has not changed, the 95\% interval for that share reaches 41\% for s1 and 49\% for OT3. At 60\% recall the data rule nothing out (Appendix~\ref{app:mixture}). OT-114K shows a positive excess of 3.0 points. Its five earlier flags are near-verbatim matches, two in the main measurement set and three among the additional problems.
+For s1 and OT3 we find no detectable excess on earlier editions (Table~\ref{tab:matched}). The upper endpoints of the 95\% intervals are 9.9 and 12.1 percentage points, respectively. Even if the 2026 rate were the exact background rate, the excess would count only additional flags. For example, a copied problem whose opening already triggers s1 adds no flag. The excess alone therefore cannot bound the share of flags that fall on copied questions. A bound needs an assumption about how often contaminated questions are flagged by any document, including through stock wording. Suppose a copy triggers s1 as often as the edited duplicates in Section~\ref{sec:labeled} do, and independently of the background. Then s1 would flag 72\% of contaminated questions and OT3 77\%. The 95\% intervals for the contaminated share of flags reach 56\% and 57\% (Appendix~\ref{app:mixture}). The comparison therefore leaves room for substantial contamination among the flags. OT-114K shows a positive excess of 3.0 points. Its five earlier flags are near-verbatim matches, two in the main measurement set and three among the additional problems.
 
 \subsection{Corpus size and composition}
 \label{sec:replication}
@@ -176,7 +176,7 @@ For s1 and OT3 we find no detectable excess on earlier editions (Table~\ref{tab:
 
 As we extend nested Dolci prefixes from 12,500 documents to the full corpus, the control rate rises from 6.8\% to 20.0\% for s1 and from 5.4\% to 22.9\% for OT3 (Figure~\ref{fig:scaling} and Appendix~\ref{app:scaling}). A larger prefix offers more chances to match and may also change the mix of sources. In T\"ulu~3 the first 100,000 math documents all come from one synthetic source. On these documents s1 flags 3.3\% of measurement items, rising to 28.3\% on the full corpus.
 
-Across all T\"ulu~3 math documents, s1 and OT3 flag 19.2\% and 17.6\% of controls. On Nemotron they flag 7.1\% and 19.9\%, respectively (Table~\ref{tab:corpora}). Nemotron's controls are entirely research-derived. Comparing these percentages across corpora therefore changes both the documents searched and the questions used to test them.
+Across all T\"ulu~3 math documents, s1 and OT3 flag 19.2\% and 17.6\% of controls. On Nemotron they flag 7.1\% and 19.9\%, respectively (Table~\ref{tab:corpora}). Nemotron's controls are entirely research-derived, and its documents hold only 95,170 distinct questions. Comparing these percentages across corpora therefore changes both the documents searched and the questions used to test them.
 
 \paragraph{Why common phrases matter.}
 In the first 100,000 Dolci documents, just 73 distinct word 8-grams account for all 36 s1 control flags. The phrase \emph{find the sum of all possible values of} occurs in 166 documents (Appendix~\ref{app:mechanism}). On the full corpus s1 would remove 19,767 documents for measurement matches. Searching the controls alone would remove 9,742 documents, including 3,804 that match no measurement item. For OT3 the corresponding counts are 21,800, 11,938 and 3,149.
@@ -213,7 +213,7 @@ Our five mechanical trials use a verbatim copy, a copy followed by its answer wh
 All four reimplementations recover every verbatim copy (Table~\ref{tab:planted}). OT-114K recovers 26\% after retypesetting and none after truncation or insertion into a longer prompt. T\"ulu~3 retains all copies inside longer prompts because it measures coverage of the benchmark question. OT3 recovers 30\% of paraphrases when notation is kept and 3\% when it changes. Neither prompt produces high recall for any published filter.
 
 \paragraph{Why a verbatim copy can score too low.}
-When a benchmark item has a reference answer, \texttt{decon} assigns the question 0.75 of the total score. Even a perfect question match with zero answer credit falls below 0.8. Among 139 verbatim copies, the default finds 58 of 59 questions without reference answers and none of 80 with answers. Appending available answers raises overall recall to 99\%. This failure depends on the fields we search. A pipeline that includes assistant responses could behave differently.
+When a benchmark item has a reference answer, \texttt{decon} assigns the question at most 0.75 of the total score. Even a perfect question match with zero answer credit falls below 0.8. Among 139 verbatim copies, the default finds 58 of 59 questions without reference answers and none of 80 with answers. Appending available answers raises overall recall to 99\%. This failure depends on the fields we search. A pipeline that includes assistant responses could behave differently.
 
 Disabling answer indexing also raises verbatim recall to 99\%, yet the same setting flags just one of the 502 measurement items (Table~\ref{tab:decon}). We next examine why.
 
@@ -245,7 +245,7 @@ We isolate the 12 retrieved documents and run \texttt{decon} without answer inde
 
 The same spacing and contest transformations on the 139 planted controls give 99\% and 98\% recall. Even these edits preserve a median 88\% and 85\% of the controls' 5-grams, respectively. Both the choice of questions and the edits therefore matter. We designed these edits after seeing the retrieved pairs. The comparison illustrates a failure mode on selected examples and cannot estimate recall on naturally occurring contamination.
 
-\subsection{Duplicates labeled by people}
+\subsection{Duplicates labeled by reviewers}
 \label{sec:labeled}
 
 \begin{table}[t]
@@ -265,7 +265,7 @@ The same spacing and contest transformations on the 139 planted controls give 99
     \midrule
     Fuzzy 65         & 74 & 56 {\footnotesize [42, 72]} & 58 \\
     Phrase 0.20      & 90 & 17 {\footnotesize [7, 31]}  & 34 \\
-    Cosine 0.85      & 64 & 58 {\footnotesize [43, 75]} & 36 \\
+    Cosine 0.85      & 64 & 58 {\footnotesize [43, 74]} & 36 \\
     Phrase or cosine & 97 & 62 {\footnotesize [47, 78]} & 51 \\
     \bottomrule
   \end{tabular}
@@ -273,13 +273,17 @@ The same spacing and contest transformations on the 139 planted controls give 99
   \label{tab:labeled}
 \end{table}
 
-Planted copies test edits that we chose. To see how filters handle edits nobody chose, we use the 594 pairs of training and benchmark questions released by \citet{xin2026remove}. Two blinded reviewers labeled every pair and a third pass settled their disagreements. They judged 126 pairs to be the same problem. In 89 of these the wording differs enough to bring \texttt{fuzz.ratio} below 95. The pairs come from other corpora and mostly from MATH-500, so a gap could reflect the questions as much as the edits. We therefore plant our mechanical forms of the same benchmark questions and score both sets one pair at a time.
+Planted copies test edits that we chose. To see how filters handle edits nobody chose, we use the 594 pairs of training and benchmark questions released by \citet{xin2026remove}. Two blinded reviewers labeled every pair with 89.4\% raw agreement, and a third pass settled their disagreements. The study does not describe the reviewers and reports no independent check of their labels. They judged 126 pairs to be the same problem. In 89 of these the wording differs enough to bring \texttt{fuzz.ratio} below 95. The pairs come from other corpora and mostly from MATH-500, so a gap could reflect the questions as much as the edits. We therefore plant our mechanical forms of the same benchmark questions and score both sets one pair at a time.
 
-Every rule finds fewer of the labeled duplicates than of the planted ones (Table~\ref{tab:labeled}). s1 falls from 94\% to 39\% and OT3 from 98\% to 49\%. The labeled edits rename a function, reword the request or restate a formula, often in the same question. They also change which string rule looks best. Phrase agreement at 0.20 beats fuzzy matching at 65 on planted copies, 90\% to 74\%. On labeled duplicates it loses, 17\% to 56\%. Tuning on mechanical copies alone would have picked the weaker rule for these pairs.
+Every string rule finds fewer of the labeled duplicates than of the planted ones (Table~\ref{tab:labeled}). s1 falls from 94\% to 39\% and OT3 from 98\% to 49\%. The labeled edits rename a function, reword the request or restate a formula, often in the same question. The cutoff at 95 leaves out 37 near-verbatim duplicates, which most rules find. On all 126 pairs s1 recovers 56\% and OT3 64\%. Verbatim copies alone do not explain the gap, since s1 still finds 89\% of retypeset copies of the same questions.
 
-The paraphrase trials err in the other direction. s1 finds 4\% of them. For every rule in Table~\ref{tab:labeled}, the labeled rate falls between its average on mechanical forms and its rate on our paraphrases with rewritten formulas. We read the two as the ends of a range and suggest reporting both.
+The planted average also points to a different string rule. Phrase agreement at 0.20 beats fuzzy matching at 65 on planted copies, 90\% to 74\%. On labeled duplicates it loses, 17\% to 56\%. The average hides why. Fuzzy matching already wins on retypeset copies, 100\% to 70\%, and loses on truncated copies and long prompts. Which rule looks best depends on the edits one expects.
 
-Cosine similarity loses the least. Its advantage may be inflated, since another embedding model helped collect the candidates. Flagging on phrases or cosine finds 55 of the 89 pairs, three more than cosine alone. It also flags half of the altered problems in this sample, which favors close matches (Appendix~\ref{app:labeled}). A flag from any of these rules still needs someone to check that the two problems are the same.
+The paraphrase trials err in the other direction for string rules. s1 finds 4\% of them. Those paraphrases restate our Dolci controls and not the labeled questions, so the comparison is loose. For every rule in Table~\ref{tab:labeled}, the labeled rate falls between its average on mechanical forms and its rate on paraphrases with rewritten formulas. That ordering depends on the forms we chose and carries no guarantee for other data. We suggest reporting each form separately.
+
+The sample also shows how weak a flag can be. s1 flags 39\% of the edited duplicates and 40\% of the pairs that reviewers called different problems. The sample favors close matches. Weighted to the candidates it was drawn from, the two rates are 30\% and 12\% (Appendix~\ref{app:labeled}). Two questions supply 26 of the 89 pairs. Without them s1 finds 40\%, fuzzy matching 59\% and phrase agreement 24\%.
+
+Cosine similarity shows no detectable loss. Its recall is 5.6 points lower on labeled duplicates, with a 95\% interval from $-10.2$ to 21.4 points for the drop. The candidates were collected by n-gram overlap and by another embedding model, so both families may look better here than on duplicates that neither would propose. Flagging on phrases or cosine finds 55 of the 89 pairs, three more than cosine alone. It also flags 148 of the 435 pairs with different problems, against 98 for cosine, and half of the altered ones. These pairs offer little reason to add the phrase rule. The case for it rests on truncated copies and long prompts, which cosine misses. A flag from any of these rules still needs someone to check that the two problems are the same.
 
 \section{Choosing a Filter with Controls}
 \label{sec:improve}
@@ -361,12 +365,12 @@ On the same Dolci splits, this fixed rule averages 1.0\% clean flags and 60\% an
 
 The pair flags 2 of 242 (0.8\%, exact 95\% interval 0.1--3.0\%), compared with 59 for s1. Both flags come from phrase agreement alone. One match begins with a conventional description of two uniformly sampled real numbers. The other asks for the sum of positive integers satisfying a condition. Neither match reproduces the question. The pair recovers 227 of 242 truncated copies and at least 235 in each other mechanical form. Table~\ref{tab:transfer} gives the breakdown. We have no paraphrases for these items.
 
-T\"ulu~3 is about one seventh the size of Dolci. On Dolci the same pair flags 0 of 159 additional research controls (95\% interval 0--2.3\%). The one-sided 95\% upper bounds are 2.6\% and 1.9\%. Neither test establishes a 2\% ceiling for new competition questions on a corpus the size of Dolci.
+T\"ulu~3 is about one seventh the size of Dolci. On Dolci the same pair flags 0 of 159 additional research controls (exact 95\% interval 0--2.3\%). The one-sided 95\% upper bounds are 2.6\% and 1.9\%. The T\"ulu~3 test may be the easier one, since s1 flags 24\% of its competition questions against 54\% on Dolci. On the 69 Dolci competition controls, which helped choose the rule, the pair flags three (4.3\%, upper bound 10.9\%). On Nemotron the pair flags none of the 149 controls that postdate that corpus and played no part in choosing the rule (upper bound 2.0\%), while s1 flags 11 and OT3 flags 31. These 149 questions are among the 159 tested on Dolci, so they add a corpus and no new questions. None of these tests establishes a 2\% ceiling for new competition questions on a corpus the size of Dolci.
 
 \section{What a Decontamination Claim Should Report}
 \label{sec:practice}
 
-A useful report should let readers reconstruct the search and judge its errors. State the corpus size, fields searched, benchmark versions, tokenizer, retrieval limits and thresholds. Report the number of controls flagged and tested by question type, with an upper bound on the rate. Report recall for each transformation, including both mechanical edits and rewordings. Identify which questions selected the settings and which evaluated them.
+A useful report should let readers reconstruct the search and judge its errors. State the corpus size, fields searched, benchmark versions, tokenizer, retrieval limits and thresholds. Report the number of controls flagged and tested by question type, with an upper bound on the rate. Report recall for each transformation, including both mechanical edits and rewordings, and avoid a single average. Identify which questions selected the settings and which evaluated them.
 
 For example, consider a project deciding whether to remove an entire document when it contains part of a contest problem. On Dolci the cosine threshold of 0.85 looks attractive on pooled controls, with one flag in 280. Yet it misses 93\% of questions embedded in longer prompts. Reporting the transformation-specific result tells this project why it might add a lexical rule. The project would still need to check the pair on its own corpus because adding a second rule creates more opportunities for false positives.
 
@@ -374,9 +378,9 @@ These details change the interpretation of a result. Zero flags can follow from 
 
 \section*{Limitations}
 
-Our benchmarks cover mathematics, where publication dates are unusually accessible. Problem reuse can invalidate temporal controls, and matching contest series cannot eliminate changes in difficulty or phrasing over time. Item resampling also misses dependence within an edition. The 502 measurement items contain 494 distinct texts. Deduplicating changes the s1 and OT3 rates to 42.3\% and 46.2\%. The 242 held-out competition items contain 234 distinct texts. Exact binomial intervals treat items as independent.
+Our benchmarks cover mathematics, where publication dates are unusually accessible. OlymMATH has no later edition, so its flag rates have no matched control. Problem reuse can invalidate temporal controls, and matching contest series cannot eliminate changes in difficulty or phrasing over time. Item resampling also misses dependence within an edition. The 502 measurement items contain 494 distinct texts. Deduplicating changes the s1 and OT3 rates to 42.3\% and 46.2\%. The 242 held-out competition items contain 234 distinct texts. Exact binomial intervals treat items as independent.
 
-The primary tests use dates and constructed copies. The labeled pairs come from another study, cover mostly MATH-500 and include only duplicates that some retriever proposed. Recall over a whole corpus may be lower. The supplementary assessment of retrieved pairs is exploratory, with no independent human adjudication established. Retrieval selects the cases and can miss more distant copies. One model produced both paraphrase styles. A changed condition could make a missed paraphrase appropriate. Truncated copies measure fragment detection, and we do not cover translations or solutions without the question.
+The primary tests use dates and constructed copies. The labeled pairs come from another study that does not say who its reviewers were, cover mostly MATH-500 and include only duplicates that some retriever proposed. Recall over a whole corpus may be lower. The supplementary assessment of retrieved pairs is exploratory, with no independent human adjudication established. Retrieval selects the cases and can miss more distant copies. One model produced both paraphrase styles. A changed condition could make a missed paraphrase appropriate. Truncated copies measure fragment detection, and we do not cover translations or solutions without the question.
 
 We adapt the T\"ulu~3 retrieval step and evaluate only the retrieval stage of the LLM Decontaminator. Our comparisons do not cover LLM verdicts. Small changes to tokenization, indexed fields or the candidate pool may change a match.
 
@@ -474,7 +478,7 @@ We use revisions \texttt{7668c638} (Dolci), \texttt{b14afda6} (T\"ulu~3) and \te
   \label{tab:decon}
 \end{table}
 
-Table~\ref{tab:decon} varies the final score threshold. Candidate retrieval alone is a poor approximation. On the first 100,000 documents a 5-gram candidate rule flags 199 of 200 OlymMATH items. The released binary at its default flags none. In one HMMT February 2024 problem, dropping two spacing commands and line breaks leaves the question overlap at 0.79. Lowering the score threshold to 0.4 recovers five of the 12 likely matches in the main measurement set. At 0.2 the filter also flags 44 controls.
+Table~\ref{tab:decon} varies the final score threshold. Candidate retrieval alone is a poor approximation. On the first 100,000 documents a 5-gram candidate rule flags 199 of 200 OlymMATH items. The released binary at its default flags none. In one HMMT February 2024 problem, the retrieved document drops two spacing commands and line breaks. Without answer indexing, \texttt{decon} scores it 0.18. Lowering the score threshold to 0.4 recovers five of the 12 likely matches in the main measurement set. At 0.2 the filter also flags 44 controls.
 
 \paragraph{Reproducing the edited copies.}
 Spacing edits remove spacing commands, collapse whitespace, join spaced capital letters in formulas and normalize braces and operator spacing. Contest formatting adds a numbered header, substitutes stock expressions and turns selected requests into fill-in prompts. We measure text change as the fraction of distinct \texttt{cl100k\_base} 5-grams retained, independently of the cluster score. On the 139 planted controls the median fractions are 88\% and 85\%, respectively, versus 67\% and 59\% on the 12 selected items.
@@ -482,7 +486,7 @@ Spacing edits remove spacing commands, collapse whitespace, join spaced capital 
 \section{Contamination compatible with the matched comparison}
 \label{app:mixture}
 
-Suppose a share $\pi$ of the earlier questions is contaminated, a filter flags contaminated questions at rate $r$ and all others at the background rate $f$. The earlier editions are then flagged at $p=(1-\pi)f+\pi r$, which gives $\pi=(p-f)/(r-f)$. Contaminated questions make up $\pi r/p$ of the flags. We take $f$ from the 2026 editions and must assume $r$. The flag on a contaminated question counts whatever triggered it.
+Suppose a share $\pi$ of the earlier questions is contaminated, a filter flags contaminated questions at rate $r$ and all others at the background rate $f$. The earlier editions are then flagged at $p=(1-\pi)f+\pi r$, which gives $\pi=(p-f)/(r-f)$. Contaminated questions make up $\pi r/p$ of the flags. We take $f$ from the 2026 editions and must assume $r$. The flag on a contaminated question counts whatever triggered it, so $r$ exceeds the pair-level recall in Section~\ref{sec:labeled}. If a copy triggers the filter with probability $d$ and stock wording does so independently at the background rate, then $r=d+(1-d)f$. The 56\% and 39\% that s1 recovers of all and of edited duplicates give $r$ of 79\% and 72\%. For OT3 the values are 84\% and 77\%. Those duplicates come from other corpora and benchmarks.
 
 \begin{table}[!t]
 \centering\small
@@ -495,10 +499,14 @@ Assumed $r$ & Items & Flags & Items & Flags \\
 100\% & 18 & 33 & 22 & 39 \\
 90\% & 22 & 36 & 27 & 43 \\
 80\% & 28 & 41 & 35 & 49 \\
+70\% & 40 & 51 & 52 & 63 \\
 60\% & 100 & 100 & 100 & 100 \\
+\midrule
+All labeled & 32 & 44 & 34 & 48 \\
+Edited only & 45 & 56 & 45 & 57 \\
 \bottomrule
 \end{tabular}
-\caption{Upper end of the 95\% bootstrap interval, in percent, for the contaminated share of the 189 earlier items and of the flags on them. A resample with $r\leq f$ counts as 100\%.}
+\caption{Upper end of the 95\% bootstrap interval, in percent, for the contaminated share of the 189 earlier items and of the flags on them. A resample with $r\leq f$ counts as 100\%. The last two rows derive $r$ from recall on labeled duplicates.}
 \label{tab:mixture}
 \end{table}
 
@@ -523,9 +531,11 @@ OT-114K, decon & Dolci, competition & 0/69 & 4.2 \\
 \midrule
 Fixed pair & T\"ulu~3, competition & 2/242 & 2.6 \\
 Fixed pair & Dolci, research & 0/159 & 1.9 \\
+Fixed pair & Nemotron, research & 0/149 & 2.0 \\
+Fixed pair & Dolci, competition$^{*}$ & 3/69 & 10.9 \\
 \bottomrule
 \end{tabular}
-\caption{One-sided 95\% upper bounds on the false-positive rate. The fixed pair is scored on controls that played no part in choosing it.}
+\caption{One-sided 95\% upper bounds on the false-positive rate. The starred controls helped choose the fixed pair, so their bound may be too low.}
 \label{tab:bounds}
 \end{table}
 
@@ -691,7 +701,7 @@ to 502 measurement items and 280 controls.}
 \label{tab:phrase-agreement}
 \end{table}
 
-Table~\ref{tab:rare-ngrams} reports the rare-$n$-gram filter at every cutoff on the test half of the controls, on all of Dolci. False positives rise steadily with the cutoff. Recall on the five-copy form jumps from zero to full at $k=5$. Elsewhere the cutoff barely moves recall, which changes by under three points on retypeset copies and stays close to the false-positive rate on paraphrases.
+Table~\ref{tab:rare-ngrams} reports the rare-$n$-gram filter at every cutoff on the test half of the controls, on all of Dolci. False positives rise steadily with the cutoff. Recall on the five-copy form jumps from zero to full at $k=5$. Recall changes by under three points on retypeset copies. On paraphrases it rises with the cutoff but stays close to the false-positive rate.
 
 \begin{table}[!t]
 \centering
