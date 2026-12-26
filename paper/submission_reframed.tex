@@ -30,7 +30,7 @@ We test filters in both directions. To measure false alarms, we use questions pu
 
 \paragraph{False confidence.} On mechanical copies the same two filters look nearly perfect. They find 95\% and 100\% of copies that keep the whole question. On labeled duplicates of the same questions they find 56\% and 64\% (Sections~\ref{sec:planted} and~\ref{sec:blind}).
 
-\paragraph{A blind spot.} Edit size explains most of this drop. Of the 126 labeled duplicates, 55 are edited more heavily than all but 4 of the 630 mechanical copies. At equal edit size the gap for s1 falls from 40 points to 9. Among the 41 most heavily edited duplicates s1 finds one, and the best rule we test at a low false-alarm rate finds nine. Mechanical copies can even reverse a comparison. When some of them are cut short or placed in a longer prompt, phrase matching beats fuzzy matching by 13 points, yet it loses by 30 on labeled duplicates (Section~\ref{sec:rankings}).
+\paragraph{A blind spot.} Of the 56 labeled duplicates that s1 misses, 46 are edited more heavily than 626 of our 630 mechanical copies. Tests on mechanical copies almost never reach the duplicates that filters miss. Among the 41 most heavily edited duplicates s1 finds one, and the best rule we test at a low false-alarm rate finds nine. Mechanical copies can even reverse a comparison. When some of them are cut short or placed in a longer prompt, phrase matching beats fuzzy matching by 13 points, yet it loses by 30 on labeled duplicates (Section~\ref{sec:rankings}).
 
 \paragraph{No easy way out.} A looser threshold reaches more of the rewritten duplicates and brings the false alarms back. Embedding similarity can find 73\% of the heaviest edits, but at that threshold it flags 58\% of new contest problems and almost no research questions (Section~\ref{sec:loosening}). The right setting depends on the kind of question a benchmark contains.
 
@@ -104,7 +104,7 @@ An old problem can resurface in a new contest. We found one such case, an AIME 2
   \label{tab:filter-flags}
 \end{table}
 
-s1 flags 75.3\% of LeetCode problems published after Dolci was released (95\% interval 69.9--80.2\%). It also flags 53.6\% of new contest mathematics problems, and OT3 flags 55.1\% (Table~\ref{tab:filter-flags}). The other three filters flag at most one problem in any set. The published filters disagree just as much on earlier questions, where they flag between 0 and 231 of 502.
+s1 flags 75.3\% of LeetCode problems published after Dolci was released (95\% interval 69.9--80.2\%). It also flags 53.6\% of new contest mathematics problems, and OT3 flags 55.1\% (Table~\ref{tab:filter-flags}). The other three filters flag at most one problem in any newer set. The published filters disagree just as much on earlier questions, where they flag between 0 and 231 of 502.
 
 Dolci is not a special case. T\"ulu~3 and Nemotron have their own release dates and therefore their own controls. s1 flags 19.2\% of them on T\"ulu~3 and 7.1\% on Nemotron, where every control is a research question. OT3 flags 17.6\% and 19.9\% (Appendix~\ref{app:replication}).
 
@@ -202,9 +202,9 @@ The labeled duplicates answer the question. On the same 62 questions, s1 finds 9
 \subsection{Real edits go further}
 \label{sec:labeled}
 
-Mechanical copies barely change a question. Their median edit distance is at most 0.09 for each form, against 0.23 for the labeled duplicates. Of the 126 duplicates, 55 (44\%) have a distance of at least 0.3, which only 4 of 630 mechanical copies reach. The word measure gives almost the same split, with 54 duplicates beyond the range that mechanical copies cover.
+Of the 56 labeled duplicates that s1 misses, 46 are edited more heavily than 626 of our 630 mechanical copies. Mechanical copies barely change a question. Their median edit distance is at most 0.09 for each form, against 0.23 for the labeled duplicates. Of the 126 duplicates, 55 (44\%) have a distance of at least 0.3, which only 4 of 630 mechanical copies reach. The word measure gives almost the same split, with 54 duplicates and again 4 mechanical copies beyond the range the two share.
 
-Inside the shared range the filters behave much as the mechanical test promises. At equal edit size s1's gap shrinks from 40 points to 9 (95\% interval 0 to 19), and OT3's to 0 by characters and 3 by words. The phrase rule and \texttt{decon} keep a clearer gap. For every rule in Table~\ref{tab:matchedgap}, most of the missed duplicates lie beyond the shared range.
+Inside the shared range, which holds 71 of the 126 duplicates, the filters behave much as the mechanical test promises. Across all duplicates s1's gap is 40 points. On these 71, at equal edit size, it is 9 (95\% interval 0 to 19). OT3's falls from 36 to 0 by characters and 3 by words. The phrase rule and \texttt{decon} keep a clearer gap. For every rule in Table~\ref{tab:matchedgap}, most of the missed duplicates lie beyond the shared range.
 
 Beyond that range recall collapses (Figure~\ref{fig:editsize}). Of the 41 duplicates with a distance of at least 0.5, s1 finds one and OT3 two. T\"ulu~3, fuzzy matching and phrase agreement find at most two. Cosine similarity does best and still finds only nine. Table~\ref{tab:examples} shows three of these pairs. A model trained on the right-hand text has met the benchmark problem in other words, and none of our rules connects the two.
 
@@ -249,7 +249,7 @@ Copies that only change formatting come closer to the right order, with a Kendal
 
 Could a developer simply loosen the threshold? With string rules the price is prohibitive (Figure~\ref{fig:loosening}). Word n-grams find 46\% of the most heavily edited duplicates once $n$ falls to 5, and at that length they flag 99\% of new contest problems. Fuzzy matching at 60 finds 29\% and flags 29\%. The two errors are two ends of one setting.
 
-Cosine similarity offers a far better trade. At 0.70 it flags about as many new contest problems as s1 (58\% against 54\%) but finds 73\% of the heaviest edits, against 2\%. On new LeetCode problems it flags 60\%, against 75\% for s1. The better trade still has a price. At 0.85 the same rule flags 1.4\% of contest problems and 1.0\% of LeetCode problems and finds 22\% of the heaviest edits. Research questions barely react, with one of 211 flagged at 0.70. The setting that suits one kind of question therefore fails on another, and only controls of each kind reveal it. The looser threshold also accepts 74\% of training problems that reviewers called altered versions of the benchmark question, against 36\% at 0.85 (Appendix~\ref{app:loosening}). That sample favors close matches, so both rates would be lower in a whole corpus.
+Cosine similarity offers a far better trade. At 0.70 it flags about as many new contest problems as s1 (58\% against 54\%) but finds 73\% of the heaviest edits, against 2\%. On new LeetCode problems it flags 60\%, against 75\% for s1. The better trade still has a price. At 0.80 the rule finds 46\% of the heaviest edits and flags 12\% of new contest problems and 9\% of LeetCode problems. At 0.85 it finds 22\% and flags 1.4\% and 1.0\%. Research questions barely react, with one of 211 flagged at 0.70. The setting that suits one kind of question therefore fails on another, and only controls of each kind reveal it. The looser threshold also accepts 74\% of training problems that reviewers called altered versions of the benchmark question, against 36\% at 0.85 (Appendix~\ref{app:loosening}). That sample favors close matches, so both rates would be lower in a whole corpus.
 
 \section{What a Decontamination Claim Should Report}
 \label{sec:practice}
