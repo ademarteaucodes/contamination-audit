@@ -2,3 +2,6 @@
 # regenerating them and comparing files byte for byte, and core.autocrlf would
 # rewrite line endings on checkout. Disable end-of-line conversion for everything.
 * -text
+
+# Leave the labeling page template and KaTeX out of the language statistics.
+annotation/tool/** linguist-vendored
