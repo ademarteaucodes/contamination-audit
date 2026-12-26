@@ -4,7 +4,7 @@ import json
 import subprocess
 from pathlib import Path
 
-from contamination_audit.decon import DeconBinary, DolciDecon, PlantedDecon
+from contamination_audit.decon import DeconBinary, DolciDecon, LeakDecon, PlantedDecon
 from contamination_audit.experiments.scaling import CORPUS_SIZES
 
 SUMMARY = "│ Contaminated documents                  2 │\n"
@@ -66,7 +66,7 @@ def test_the_threshold_sweep_covers_the_controls_without_rerunning_the_default(
 def test_planted_recall_counts_only_planted_items(tiny_study, monkeypatch):
     from contamination_audit.experiments.planted import planted_documents
 
-    control, planted, forms = planted_documents(tiny_study)
+    control, planted, forms = planted_documents(tiny_study, realistic=True)
     clean = next(i for i in range(len(control)) if i not in planted)
     seen = []
     # A planted document matching a clean item is not recall of anything planted.
@@ -79,3 +79,28 @@ def test_planted_recall_counts_only_planted_items(tiny_study, monkeypatch):
     monkeypatch.setattr(subprocess, "run", fake_decon([(0, planted[0])], seen))
     result = tiny_study.run(PlantedDecon, binary=Path("decon"))
     assert result["forms"]["verbatim"]["default"]["pct"] == 100
+
+
+def test_leak_scores_keep_only_the_best_score_of_the_leak_items(tiny_study, monkeypatch):
+    from contamination_audit import experiments
+
+    leak = "olym_en_hard_0000"
+    monkeypatch.setattr(experiments.realistic, "READ_AS_LEAKS", (leak, "not_in_measurement"))
+    monkeypatch.setattr(experiments.realistic, "kept_ngrams", lambda item, document: 1.0)
+    tiny_study.result_path("embedding").write_text(
+        json.dumps({"nearest": {leak: [1.0, 0]}}), encoding="utf-8"
+    )
+    rows = [(0, 0.5), (0, 0.9), (1, 1.0)]  # item 0 is the leak; item 1 is not
+
+    def run(command, **_):
+        report = Path(command[command.index("--report-output-dir") + 1])
+        report.mkdir(parents=True, exist_ok=True)
+        lines = [json.dumps({"eval_instance_index": i, "contamination_score": s}) for i, s in rows]
+        (report / "results.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        return subprocess.CompletedProcess(command, 0, stdout=SUMMARY, stderr="")
+
+    monkeypatch.setattr(subprocess, "run", run)
+    result = tiny_study.run(LeakDecon, binary=Path("decon"))
+    assert result["items"] == [leak]
+    assert result["scores"]["real"] == {leak: 0.9}
+    assert result["found"]["real"] == 1

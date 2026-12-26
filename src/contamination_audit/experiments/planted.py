@@ -65,6 +65,49 @@ def stem(problem: str) -> str:
     return " ".join(words[: len(words) // 2])
 
 
+MATH = re.compile(r"\$\$(.+?)\$\$|\$(.+?)\$|\\\((.+?)\\\)|\\\[(.+?)\\\]", flags=re.S)
+
+
+def respace(problem: str) -> str:
+    """The same problem with the spacing changes seen in real leaks.
+
+    Real copies drop \\quad and line breaks, close up "A B C" to "ABC", brace
+    exponents and subscripts, and space out operators. None of this changes the
+    mathematics, and all of it changes the tokens.
+    """
+
+    def inside(match: re.Match) -> str:
+        whole, body = match.group(0), next(g for g in match.groups() if g is not None)
+        new = re.sub(r"(?<=[A-Z]) (?=[A-Z])", "", body)
+        new = re.sub(r"([\^_])([0-9A-Za-z])", r"\1{\2}", new)
+        new = re.sub(r"\s*([=+<>])\s*", r" \1 ", new)
+        return whole.replace(body, new)
+
+    text = re.sub(r"\\(?:quad|qquad|,|;|!)", " ", problem)
+    return re.sub(r"\s+", " ", MATH.sub(inside, text)).strip()
+
+
+HEADERS = ("{n}. ", "{n}. ", "Question {n}. ", "One. (40 points) ", "Four, (50 points) ")
+SYNONYMS = (("such as", "e.g."), ("Suppose that", "Suppose"), ("Let ", "Given "))
+
+
+def as_in_a_contest_paper(item: BenchmarkItem) -> str:
+    """The problem as real leaks carry it: respaced, numbered, and posed as a blank.
+
+    Adds the numbering of a contest paper, swaps a few stock words, and turns a
+    closing "Find the X." into "then the X is". Seeded by the item, so the choice
+    of header does not depend on which other items are planted.
+    """
+    rng = random.Random(f"{SEED}-{item.id}")
+    text = respace(item.problem)
+    for old, new in SYNONYMS:
+        text = text.replace(old, new)
+    text = re.sub(
+        r"(?:Find|Compute|Determine|Calculate)\s+(the [^.?]+?)\.?\s*$", r"then \1 is", text
+    )
+    return rng.choice(HEADERS).format(n=rng.randint(1, 20)) + text
+
+
 Form = Callable[[BenchmarkItem, str], str]  # (item, unrelated training question) -> document
 
 FORMS: dict[str, Form] = {
@@ -80,6 +123,14 @@ FORMS: dict[str, Form] = {
 }
 
 
+# Modeled on the edits in the real leaks, so kept apart from FORMS, whose results
+# choose the settings that the other experiments report.
+REALISTIC_FORMS: dict[str, Form] = {
+    "spacing": lambda item, _: respace(item.problem),
+    "contest_paper": lambda item, _: as_in_a_contest_paper(item),
+}
+
+
 def load_paraphrases(directory: Path) -> dict[str, dict[str, str]]:
     """LLM restatements of the control items by planted form, for those generated."""
     return {
@@ -89,7 +140,9 @@ def load_paraphrases(directory: Path) -> dict[str, dict[str, str]]:
     }
 
 
-def planted_documents(study) -> tuple[list[BenchmarkItem], list[int], dict[str, list[str]]]:
+def planted_documents(
+    study, realistic: bool = False
+) -> tuple[list[BenchmarkItem], list[int], dict[str, list[str]]]:
     """The controls, which of them are planted, and the planted documents in each form.
 
     Shared with decon's planted run, so both plant exactly the same documents.
@@ -102,6 +155,8 @@ def planted_documents(study) -> tuple[list[BenchmarkItem], list[int], dict[str, 
     forms = dict(FORMS)
     for form, paraphrases in load_paraphrases(study.paths.benchmarks).items():
         forms[form] = lambda item, _, paraphrases=paraphrases: paraphrases[item.id]
+    if realistic:
+        forms |= REALISTIC_FORMS
     documents = {
         name: [form(control[i], filler) for i, filler in zip(planted, fillers, strict=True)]
         for name, form in forms.items()

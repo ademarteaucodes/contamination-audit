@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from contamination_audit.data import DOLCI
+from contamination_audit.data import DOLCI, BenchmarkItem
 from contamination_audit.errors import MissingDataError
 from contamination_audit.experiments import EXPERIMENTS
 from contamination_audit.experiments.agreement import FilterAgreement
@@ -13,6 +13,7 @@ from contamination_audit.experiments.combined import best_under_budget
 from contamination_audit.experiments.flag_counts import FlagCounts
 from contamination_audit.experiments.mechanism import Mechanism
 from contamination_audit.experiments.phrases import REQUIRED_FRACTIONS, PhraseAgreementSweep
+from contamination_audit.experiments.planted import as_in_a_contest_paper, respace
 from contamination_audit.experiments.provenance import ControlProvenance
 from contamination_audit.experiments.replication import TuluReplication
 from contamination_audit.experiments.strata import Strata
@@ -88,6 +89,22 @@ def test_agreement(tiny_study):
     assert result["filters"] == ["words-8gram", "fuzzy-95", "decon"]
 
 
+def test_respacing_changes_the_tokens_and_not_the_mathematics():
+    problem = "Let $A B C$ have $x^2+y_1=5$.\nThen\\quad compute $n$."
+    assert respace(problem) == "Let $ABC$ have $x^{2} + y_{1} = 5$. Then compute $n$."
+    assert respace("\\( P Q \\) and \\[ a=b \\]") == "\\( PQ \\) and \\[ a = b \\]"
+
+
+def test_a_contest_paper_copy_is_numbered_and_posed_as_a_blank():
+    item = BenchmarkItem(
+        "x_0001", "aime_2026", "Let $A B$ be a side. Find the area of $A B C$.", "1"
+    )
+    copy = as_in_a_contest_paper(item)
+    assert copy.endswith("Given $AB$ be a side. then the area of $ABC$ is")
+    assert copy != "Given $AB$ be a side. then the area of $ABC$ is"
+    assert as_in_a_contest_paper(item) == copy
+
+
 def test_the_combined_filter_takes_the_most_recall_within_budget():
     scores = {
         "over budget": {"fp": 3.0, "recall": 99.0},
@@ -161,3 +178,23 @@ def test_reading_a_prefix_off_a_scan_equals_filtering_that_prefix(tiny_study):
 def test_scans_are_cached_on_disk(tiny_study, tiny_root):
     tiny_study.scan(tiny_study.filters[0])
     assert len(list((tiny_root / "work" / "scans").glob("*.json"))) == 1
+
+
+def test_exact_interval_matches_known_values_and_is_not_empty_at_zero():
+    from contamination_audit.experiments.rates import exact_interval
+
+    low, high = exact_interval(4, 73)
+    assert round(100 * low, 1) == 1.5
+    assert round(100 * high, 1) == 13.4
+    low, high = exact_interval(0, 73)
+    assert low == 0.0
+    assert round(100 * high, 1) == 4.9
+    assert exact_interval(69, 69)[1] == 1.0
+    assert round(100 * exact_interval(69, 69)[0], 1) == 94.8
+
+
+def test_the_frozen_test_leaves_out_the_controls_that_chose_the_pair(tiny_study):
+    from contamination_audit.experiments.frozen import held_out_on_dolci, held_out_on_tulu
+
+    assert {i.id for i in held_out_on_tulu(tiny_study)} == {"aime_2025_0000", "hmmt_feb_2025_0000"}
+    assert {i.id for i in held_out_on_dolci(tiny_study)} == {"arxivmath-0826_0000"}

@@ -66,12 +66,16 @@ Each experiment writes one file, `results/paper/<name>.json`.
 | False positives against corpus size, up to all of Dolci | `scaling` |
 | Replication on Tülu 3 and Nemotron | `tulu`, `nemotron`, plus `decon_tulu`, `decon_nemotron` |
 | Recall on planted contamination | `planted`, plus `decon_planted` |
+| Recall on planted copies edited the way real leaks are | `realistic`, plus `decon_planted` |
+| decon on the real leaks and on edited copies of the same items | `decon_leaks` (`decon --corpus leaks`) |
 | Phrases behind s1's false positives | `mechanism` |
 | Parameter sweeps | `tuning` |
 | Phrase-agreement filtering | `phrases` |
 | Filtering on rare n-grams, tuned and tested on separate items | `rare_ngrams` |
 | Embedding retrieval, swept over a cosine threshold, on all of Dolci | `embedding` |
 | A string rule and the embedding filter together, tuned and tested on separate items | `combined` |
+| Both tuned filters over 200 random tuning and test splits | `stability` |
+| The recommended pair, fixed in advance, on items that did not choose it | `frozen` |
 | Corpus composition, and the sources the flags come from | `composition` |
 
 Almost everything reads the whole corpus: all of Dolci, or all of the other two

@@ -10,6 +10,7 @@ from __future__ import annotations
 import random
 from collections.abc import Sequence
 from dataclasses import dataclass
+from math import comb
 
 SEED = 42
 RESAMPLES = 10_000
@@ -47,6 +48,28 @@ def false_discovery_share(control: Rate, measurement: Rate) -> float | None:
 
 def format_share(share: float | None) -> str:
     return "-" if share is None else f"{share:.2f}"
+
+
+def exact_interval(count: int, total: int, alpha: float = 0.05) -> tuple[float, float]:
+    """The Clopper-Pearson interval, which unlike a bootstrap is not empty at zero flags."""
+
+    def at_least(least: int, p: float) -> float:
+        return sum(comb(total, k) * p**k * (1 - p) ** (total - k) for k in range(least, total + 1))
+
+    def solve(least: int, target: float) -> float:
+        """The p at which seeing `least` or more has the target probability."""
+        low, high = 0.0, 1.0
+        for _ in range(60):
+            middle = (low + high) / 2
+            if at_least(least, middle) < target:
+                low = middle
+            else:
+                high = middle
+        return (low + high) / 2
+
+    lower = 0.0 if count == 0 else solve(count, alpha / 2)
+    upper = 1.0 if count == total else solve(count + 1, 1 - alpha / 2)
+    return lower, upper
 
 
 def central_interval(draws: Sequence[float]) -> tuple[float, float]:

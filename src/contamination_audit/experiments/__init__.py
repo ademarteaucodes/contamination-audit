@@ -12,14 +12,17 @@ from .combined import CombinedFilter
 from .composition import Composition
 from .embedding import EmbeddingFilter
 from .flag_counts import FlagCounts
+from .frozen import FrozenPair
 from .matched import MatchedCompetitions
 from .mechanism import Mechanism
 from .phrases import PhraseAgreementSweep
 from .planted import PlantedRecall
 from .provenance import ControlProvenance
 from .rare_ngrams import RareNgramEvaluation
+from .realistic import RealisticRecall
 from .replication import NemotronReplication, Replication, TuluReplication
 from .scaling import Scaling
+from .stability import Stability
 from .strata import Strata
 from .tuning import Tuning
 from .validation import ControlValidation
@@ -43,6 +46,9 @@ EXPERIMENTS: dict[str, type[Experiment]] = {
         RareNgramEvaluation,
         EmbeddingFilter,
         CombinedFilter,
+        RealisticRecall,
+        Stability,
+        FrozenPair,
         Strata,
         Composition,
     )

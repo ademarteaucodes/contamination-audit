@@ -59,9 +59,10 @@ def build_parser() -> argparse.ArgumentParser:
     decon.add_argument("--binary", type=Path, required=True, help="path to decon's release build")
     decon.add_argument(
         "--corpus",
-        choices=("dolci", "tulu", "nemotron", "planted"),
+        choices=("dolci", "tulu", "nemotron", "planted", "leaks"),
         default="dolci",
-        help="which corpus, or 'planted' for recall on the planted control items",
+        help="which corpus, 'planted' for recall on the planted control items, "
+        "or 'leaks' for the real leaks against edited copies of the same items",
     )
     decon.add_argument(
         "--scaling", action="store_true", help="Dolci only: also run at every scaling size"

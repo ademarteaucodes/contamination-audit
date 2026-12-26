@@ -19,9 +19,10 @@ import logging
 import re
 import shutil
 import subprocess
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
+from statistics import median
 from typing import ClassVar
 
 from .data import DOLCI, NEMOTRON, TULU, BenchmarkItem, TrainingCorpus, TrainingDocument
@@ -85,13 +86,15 @@ class DeconBinary:
             raise RuntimeError(f"decon's report did not parse:\n{finished.stdout[-800:]}")
         # The report holds one line per contaminated (document, item) pair, above
         # the threshold only; eval_instance_index is the item's line in the eval file.
-        items = {
-            json.loads(line)["eval_instance_index"]
-            for path in sorted(report.rglob("*.jsonl"))
-            for line in path.read_text(encoding="utf-8").splitlines()
-            if line.strip()
-        }
+        items = {row["eval_instance_index"] for row in report_rows(report)}
         return DeconFindings(int(reported.group(1).replace(",", "")), sorted(items))
+
+
+def report_rows(report: Path) -> Iterator[dict]:
+    for path in sorted(report.rglob("*.jsonl")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                yield json.loads(line)
 
 
 def write_training_set(documents: Iterable[TrainingDocument], directory: Path) -> int:
@@ -270,7 +273,7 @@ class PlantedDecon(DeconRun):
         from .experiments.planted import planted_documents
         from .experiments.rates import bootstrap_rate
 
-        control, planted, forms = planted_documents(self.study)
+        control, planted, forms = planted_documents(self.study, realistic=True)
         evals = self.work / "evals_control"
         write_eval_set(control, "control", evals)
         result = {"planted": len(planted), "forms": {}}
@@ -300,9 +303,87 @@ class PlantedDecon(DeconRun):
         return lines
 
 
+class LeakDecon(DeconRun):
+    """Why decon recovers nearly every planted copy and few real leaks.
+
+    Without indexed answers, scores the real leak documents alone, which tests whether
+    the rest of the corpus matters, and copies of the same items edited as in
+    `realistic`, which tests whether those edits explain the gap. The share of each
+    item's 5-grams that survive shows how much each kind of copy changes the text,
+    on the leak items and on the planted controls.
+    """
+
+    name = "decon_leaks"
+    title = "Ai2 decon on real leaks and on edited copies of the same items"
+    corpus = DOLCI
+
+    def run(self):
+        from .experiments.planted import REALISTIC_FORMS, planted_documents
+        from .experiments.realistic import READ_AS_LEAKS, kept_ngrams
+
+        measurement = list(self.study.split(DOLCI).measurement)
+        position = {item.id: i for i, item in enumerate(measurement)}
+        leaks = [key for key in READ_AS_LEAKS if key in position]
+        nearest = self.study.load_result("embedding")["nearest"]
+        corpus = self.study.full_documents(DOLCI)
+        evals = self.work / "evals"
+        write_eval_set(measurement, "measure", evals)
+
+        copies = {
+            "real": {key: corpus[nearest[key][1]].problem for key in leaks},
+            "verbatim": {key: measurement[position[key]].problem for key in leaks},
+        }
+        for name, form in REALISTIC_FORMS.items():
+            copies[name] = {key: form(measurement[position[key]], "") for key in leaks}
+
+        result = {"items": leaks, "scores": {}, "kept_5grams": {}, "found": {}}
+        for condition, documents in copies.items():
+            training = self.work / condition / "training"
+            write_training_set(
+                (TrainingDocument(key, text, "leak") for key, text in documents.items()), training
+            )
+            # A threshold near zero, so the report holds the score of every near miss.
+            report = self.work / condition / "report"
+            self.decon.detect(training, evals, report, threshold=0.01, index_answers=False)
+            best = dict.fromkeys(leaks, 0.0)
+            for row in report_rows(report):
+                key = measurement[row["eval_instance_index"]].id
+                if key in best:
+                    best[key] = max(best[key], row["contamination_score"])
+            result["scores"][condition] = best
+            result["found"][condition] = sum(s >= DEFAULT_THRESHOLD for s in best.values())
+            result["kept_5grams"][condition] = {
+                key: kept_ngrams(measurement[position[key]].problem, text)
+                for key, text in documents.items()
+            }
+
+        control, planted, forms = planted_documents(self.study, realistic=True)
+        result["kept_5grams_controls"] = {
+            form: median(
+                kept_ngrams(control[i].problem, text)
+                for i, text in zip(planted, forms[form], strict=True)
+            )
+            for form in REALISTIC_FORMS
+        }
+        return result
+
+    def report(self, result):
+        lines = [f"{len(result['items'])} leaks in the measurement set, without indexed answers"]
+        for condition, found in result["found"].items():
+            kept = median(result["kept_5grams"][condition].values())
+            lines.append(
+                f"{condition:14s} {found} at or above {DEFAULT_THRESHOLD}; "
+                f"median 5-grams kept {kept:.2f}"
+            )
+        for form, kept in result["kept_5grams_controls"].items():
+            lines.append(f"{form:14s} on planted controls: median 5-grams kept {kept:.2f}")
+        return lines
+
+
 DECON_RUNS: dict[str, type[DeconRun]] = {
     "dolci": DolciDecon,
     "tulu": TuluDecon,
     "nemotron": NemotronDecon,
     "planted": PlantedDecon,
+    "leaks": LeakDecon,
 }
