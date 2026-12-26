@@ -10,6 +10,9 @@ how they move as the benchmark grows.
 from __future__ import annotations
 
 import random
+from collections import Counter
+from collections.abc import Collection, Sequence
+from math import comb
 
 import numpy as np
 
@@ -22,6 +25,18 @@ KINDS = ("competition", "research")
 SIZES = (10, 25, 50, 100, 200)
 DRAWS = 200
 TOP = 5
+
+
+def expected_documents(matched: Sequence[Collection], size: int) -> float:
+    """How many documents a benchmark of `size` questions drawn from these removes on average.
+
+    Exact, because a few questions match most of the documents and the mean of a few
+    hundred draws depends on how often they come up. A document that k questions match
+    stays only if none of the k is drawn.
+    """
+    n = len(matched)
+    matching = Counter(Counter(d for documents in matched for d in documents).values())
+    return sum(m * (1 - comb(n - k, size) / comb(n, size)) for k, m in matching.items())
 
 
 class Denominators(Experiment):
@@ -67,6 +82,9 @@ class Denominators(Experiment):
     @staticmethod
     def _sizes(items, by_item, corpus_n) -> dict:
         rng = random.Random(SEED)
+        matched = [by_item[item.id] for item in items]
+        # Every question is equally likely to be drawn, so its expected share is the full one.
+        flagged = 100 * sum(bool(m) for m in matched) / len(matched)
         result = {}
         for size in SIZES:
             if size > len(items):
@@ -78,12 +96,16 @@ class Denominators(Experiment):
                 documents.append(100 * len(set().union(*chosen)) / corpus_n)
             result[str(size)] = {
                 name: {
-                    "mean": float(np.mean(values)),
+                    "mean": mean,
                     "central_95": [float(v) for v in np.quantile(values, [0.025, 0.975])],
                 }
-                for name, values in (
-                    ("questions_flagged_pct", questions),
-                    ("documents_removed_pct", documents),
+                for name, mean, values in (
+                    ("questions_flagged_pct", flagged, questions),
+                    (
+                        "documents_removed_pct",
+                        100 * expected_documents(matched, size) / corpus_n,
+                        documents,
+                    ),
                 )
             }
         return result
