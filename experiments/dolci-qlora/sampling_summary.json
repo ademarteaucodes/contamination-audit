@@ -1,0 +1,539 @@
+{
+  "common_source_length_strata": [
+    {
+      "source": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2",
+      "response_character_band": 0,
+      "count": 1
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2",
+      "response_character_band": 1,
+      "count": 6
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2",
+      "response_character_band": 2,
+      "count": 15
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2",
+      "response_character_band": 3,
+      "count": 26
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2",
+      "response_character_band": 4,
+      "count": 57
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2",
+      "response_character_band": 5,
+      "count": 92
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2",
+      "response_character_band": 6,
+      "count": 75
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2",
+      "response_character_band": 7,
+      "count": 40
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2",
+      "response_character_band": 8,
+      "count": 32
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2",
+      "response_character_band": 9,
+      "count": 23
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2",
+      "response_character_band": 10,
+      "count": 19
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2",
+      "response_character_band": 11,
+      "count": 9
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2",
+      "response_character_band": 12,
+      "count": 7
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-math-decontam-v2",
+      "response_character_band": 0,
+      "count": 2
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-math-decontam-v2",
+      "response_character_band": 1,
+      "count": 27
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-math-decontam-v2",
+      "response_character_band": 2,
+      "count": 111
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-math-decontam-v2",
+      "response_character_band": 3,
+      "count": 316
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-math-decontam-v2",
+      "response_character_band": 4,
+      "count": 594
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-math-decontam-v2",
+      "response_character_band": 5,
+      "count": 650
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-math-decontam-v2",
+      "response_character_band": 6,
+      "count": 613
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-math-decontam-v2",
+      "response_character_band": 7,
+      "count": 557
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-math-decontam-v2",
+      "response_character_band": 8,
+      "count": 338
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-math-decontam-v2",
+      "response_character_band": 9,
+      "count": 144
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-math-decontam-v2",
+      "response_character_band": 10,
+      "count": 55
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-math-decontam-v2",
+      "response_character_band": 11,
+      "count": 15
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-math-decontam-v2",
+      "response_character_band": 12,
+      "count": 3
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-science-decontam-v2",
+      "response_character_band": 0,
+      "count": 52
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-science-decontam-v2",
+      "response_character_band": 1,
+      "count": 105
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-science-decontam-v2",
+      "response_character_band": 2,
+      "count": 88
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-science-decontam-v2",
+      "response_character_band": 3,
+      "count": 73
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-science-decontam-v2",
+      "response_character_band": 4,
+      "count": 61
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-science-decontam-v2",
+      "response_character_band": 5,
+      "count": 42
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-science-decontam-v2",
+      "response_character_band": 6,
+      "count": 21
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-science-decontam-v2",
+      "response_character_band": 7,
+      "count": 9
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-science-decontam-v2",
+      "response_character_band": 8,
+      "count": 6
+    },
+    {
+      "source": "OpenThoughts3-full-filtered-science-decontam-v2",
+      "response_character_band": 9,
+      "count": 2
+    },
+    {
+      "source": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered",
+      "response_character_band": 0,
+      "count": 138
+    },
+    {
+      "source": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered",
+      "response_character_band": 1,
+      "count": 130
+    },
+    {
+      "source": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered",
+      "response_character_band": 2,
+      "count": 93
+    },
+    {
+      "source": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered",
+      "response_character_band": 3,
+      "count": 56
+    },
+    {
+      "source": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered",
+      "response_character_band": 4,
+      "count": 27
+    },
+    {
+      "source": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered",
+      "response_character_band": 5,
+      "count": 15
+    },
+    {
+      "source": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered",
+      "response_character_band": 6,
+      "count": 9
+    },
+    {
+      "source": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered",
+      "response_character_band": 7,
+      "count": 7
+    },
+    {
+      "source": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered",
+      "response_character_band": 8,
+      "count": 3
+    },
+    {
+      "source": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered",
+      "response_character_band": 9,
+      "count": 3
+    },
+    {
+      "source": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered",
+      "response_character_band": 10,
+      "count": 2
+    },
+    {
+      "source": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered",
+      "response_character_band": 11,
+      "count": 2
+    },
+    {
+      "source": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered",
+      "response_character_band": 12,
+      "count": 1
+    },
+    {
+      "source": "aya-100k-r1-format-filtered-keyword-filtered-filter-datecutoff-ngram-filtered",
+      "response_character_band": 0,
+      "count": 442
+    },
+    {
+      "source": "aya-100k-r1-format-filtered-keyword-filtered-filter-datecutoff-ngram-filtered",
+      "response_character_band": 1,
+      "count": 6
+    },
+    {
+      "source": "aya-100k-r1-format-filtered-keyword-filtered-filter-datecutoff-ngram-filtered",
+      "response_character_band": 2,
+      "count": 1
+    },
+    {
+      "source": "coconot-r1-format-domain-filtered-keyword-filtered-filter-datecutoff-chinese-filtered",
+      "response_character_band": 0,
+      "count": 43
+    },
+    {
+      "source": "coconot-r1-format-domain-filtered-keyword-filtered-filter-datecutoff-chinese-filtered",
+      "response_character_band": 1,
+      "count": 1
+    },
+    {
+      "source": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2",
+      "response_character_band": 0,
+      "count": 945
+    },
+    {
+      "source": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2",
+      "response_character_band": 1,
+      "count": 539
+    },
+    {
+      "source": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2",
+      "response_character_band": 2,
+      "count": 288
+    },
+    {
+      "source": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2",
+      "response_character_band": 3,
+      "count": 156
+    },
+    {
+      "source": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2",
+      "response_character_band": 4,
+      "count": 79
+    },
+    {
+      "source": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2",
+      "response_character_band": 5,
+      "count": 42
+    },
+    {
+      "source": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2",
+      "response_character_band": 6,
+      "count": 23
+    },
+    {
+      "source": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2",
+      "response_character_band": 7,
+      "count": 14
+    },
+    {
+      "source": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2",
+      "response_character_band": 8,
+      "count": 7
+    },
+    {
+      "source": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2",
+      "response_character_band": 9,
+      "count": 4
+    },
+    {
+      "source": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2",
+      "response_character_band": 10,
+      "count": 2
+    },
+    {
+      "source": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2",
+      "response_character_band": 11,
+      "count": 1
+    },
+    {
+      "source": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2",
+      "response_character_band": 12,
+      "count": 1
+    },
+    {
+      "source": "if_qwq_reasoning_verified_filtered_decontam_v2",
+      "response_character_band": 0,
+      "count": 410
+    },
+    {
+      "source": "if_qwq_reasoning_verified_filtered_decontam_v2",
+      "response_character_band": 1,
+      "count": 102
+    },
+    {
+      "source": "if_qwq_reasoning_verified_filtered_decontam_v2",
+      "response_character_band": 2,
+      "count": 47
+    },
+    {
+      "source": "if_qwq_reasoning_verified_filtered_decontam_v2",
+      "response_character_band": 3,
+      "count": 25
+    },
+    {
+      "source": "if_qwq_reasoning_verified_filtered_decontam_v2",
+      "response_character_band": 4,
+      "count": 15
+    },
+    {
+      "source": "if_qwq_reasoning_verified_filtered_decontam_v2",
+      "response_character_band": 5,
+      "count": 8
+    },
+    {
+      "source": "if_qwq_reasoning_verified_filtered_decontam_v2",
+      "response_character_band": 6,
+      "count": 4
+    },
+    {
+      "source": "if_qwq_reasoning_verified_filtered_decontam_v2",
+      "response_character_band": 7,
+      "count": 1
+    },
+    {
+      "source": "if_qwq_reasoning_verified_filtered_decontam_v2",
+      "response_character_band": 8,
+      "count": 1
+    },
+    {
+      "source": "if_qwq_reasoning_verified_filtered_decontam_v2",
+      "response_character_band": 9,
+      "count": 1
+    },
+    {
+      "source": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls",
+      "response_character_band": 0,
+      "count": 69
+    },
+    {
+      "source": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls",
+      "response_character_band": 1,
+      "count": 59
+    },
+    {
+      "source": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls",
+      "response_character_band": 2,
+      "count": 63
+    },
+    {
+      "source": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls",
+      "response_character_band": 3,
+      "count": 54
+    },
+    {
+      "source": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls",
+      "response_character_band": 4,
+      "count": 52
+    },
+    {
+      "source": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls",
+      "response_character_band": 5,
+      "count": 41
+    },
+    {
+      "source": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls",
+      "response_character_band": 6,
+      "count": 45
+    },
+    {
+      "source": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls",
+      "response_character_band": 7,
+      "count": 38
+    },
+    {
+      "source": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls",
+      "response_character_band": 8,
+      "count": 34
+    },
+    {
+      "source": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls",
+      "response_character_band": 9,
+      "count": 27
+    },
+    {
+      "source": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls",
+      "response_character_band": 10,
+      "count": 17
+    },
+    {
+      "source": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls",
+      "response_character_band": 11,
+      "count": 13
+    },
+    {
+      "source": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls",
+      "response_character_band": 12,
+      "count": 8
+    },
+    {
+      "source": "oasst1-r1-format-filtered-keyword-filtered-filter-datecutoff-chinese-filtered_oasst1",
+      "response_character_band": 0,
+      "count": 20
+    },
+    {
+      "source": "oasst1-r1-format-filtered-keyword-filtered-filter-datecutoff-chinese-filtered_oasst1",
+      "response_character_band": 1,
+      "count": 1
+    },
+    {
+      "source": "persona-precise-if-r1-final-content-filtered-chinese-filtered",
+      "response_character_band": 0,
+      "count": 883
+    },
+    {
+      "source": "persona-precise-if-r1-final-content-filtered-chinese-filtered",
+      "response_character_band": 1,
+      "count": 94
+    },
+    {
+      "source": "persona-precise-if-r1-final-content-filtered-chinese-filtered",
+      "response_character_band": 2,
+      "count": 22
+    },
+    {
+      "source": "persona-precise-if-r1-final-content-filtered-chinese-filtered",
+      "response_character_band": 3,
+      "count": 5
+    },
+    {
+      "source": "persona-precise-if-r1-final-content-filtered-chinese-filtered",
+      "response_character_band": 4,
+      "count": 1
+    },
+    {
+      "source": "tablegpt_r1-format-filtered-keyword-filtered-filter-datecutoff",
+      "response_character_band": 0,
+      "count": 21
+    },
+    {
+      "source": "tablegpt_r1-format-filtered-keyword-filtered-filter-datecutoff",
+      "response_character_band": 1,
+      "count": 2
+    },
+    {
+      "source": "tablegpt_r1-format-filtered-keyword-filtered-filter-datecutoff",
+      "response_character_band": 2,
+      "count": 1
+    },
+    {
+      "source": "wildguardmix-r1-v2-all-filtered-ngram-filtered-chinese-filtered",
+      "response_character_band": 0,
+      "count": 165
+    },
+    {
+      "source": "wildguardmix-r1-v2-all-filtered-ngram-filtered-chinese-filtered",
+      "response_character_band": 1,
+      "count": 1
+    },
+    {
+      "source": "wildjailbreak-r1-v2-format-filtered-keyword-filtered-filter-datecutoff-final-content-filtered",
+      "response_character_band": 0,
+      "count": 184
+    }
+  ],
+  "selected_benchmark_counts": {
+    "hmmt_feb_2026_0003": 2,
+    "usamo_2026_0004": 2,
+    "aime_2026_0002": 3,
+    "aime_2026_0005": 1,
+    "hmmt_feb_2026_0023": 6,
+    "aime_2026_0024": 2,
+    "usamo_2026_0003": 1,
+    "aime_2026_0013": 6,
+    "aime_2026_0011": 1,
+    "hmmt_feb_2026_0006": 1,
+    "aime_2026_0003": 3,
+    "hmmt_feb_2026_0032": 3,
+    "hmmt_feb_2026_0002": 1,
+    "hmmt_feb_2026_0026": 3,
+    "hmmt_feb_2026_0031": 5,
+    "usamo_2026_0005": 5,
+    "aime_2026_0001": 3,
+    "aime_2026_0020": 2
+  }
+}
