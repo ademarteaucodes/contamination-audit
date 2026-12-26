@@ -7,6 +7,7 @@ the paper presents them, except where one reads the result of another.
 from .agreement import FilterAgreement
 from .base import Experiment, Study
 from .certification import Certification
+from .code_domain import CodeDomain
 from .collateral import CollateralLoss
 from .combined import CombinedFilter
 from .composition import Composition
@@ -58,6 +59,7 @@ EXPERIMENTS: dict[str, type[Experiment]] = {
         Strata,
         Certification,
         Composition,
+        CodeDomain,
     )
 }
 

@@ -19,7 +19,7 @@ import logging
 import re
 import shutil
 import subprocess
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from statistics import median
@@ -380,10 +380,71 @@ class LeakDecon(DeconRun):
         return lines
 
 
+def with_identical_texts(items: Iterable[int], texts: Sequence[str]) -> list[int]:
+    """decon reports the first of several identical questions; this adds the others."""
+    flagged = {texts[i] for i in items}
+    return [i for i, text in enumerate(texts) if text in flagged]
+
+
+class CodeDecon(DeconRun):
+    """decon on the programming problems of `code_domain`, over all of Dolci.
+
+    These problems have no short answer to index, so decon scores the question alone
+    and the ceiling that hides verbatim copies in `decon` does not apply.
+    """
+
+    name = "decon_code"
+    title = "Ai2 decon on programming problems, over all of Dolci"
+    corpus = DOLCI
+
+    def run(self):
+        from .experiments.code_domain import CodeDomain, planted_forms, text_items
+        from .experiments.frozen import rate_with_interval
+
+        domain = CodeDomain(self.study)
+        groups = domain._groups()
+        # The Dolci run writes the same documents.
+        training = self.study.paths.work / DolciDecon.name / "training"
+        if not (training / "dolci.jsonl").exists():
+            write_training_set(self.training_documents(), training)
+        result = {"rates": {}, "documents": {}, "flagged": {}, "recall": {}}
+        for group, problems in groups.items():
+            texts = [p.description for p in problems]
+            evals = self.work / f"evals_{group}"
+            write_eval_set(text_items(problems), group, evals)
+            findings = self.decon.detect(training, evals, self.work / f"report_{group}")
+            items = with_identical_texts(findings.items, texts)
+            result["rates"][group] = rate_with_interval(len(items), len(problems))
+            result["documents"][group] = findings.documents
+            result["flagged"][group] = [problems[i].id for i in items]
+            if group == "leetcode_2025":
+                continue
+            result["recall"][group] = {}
+            for form, copies in planted_forms(problems, domain._fillers(len(problems))).items():
+                planted = self.work / group / form / "training"
+                write_training_set(
+                    (TrainingDocument(str(i), text, "planted") for i, text in enumerate(copies)),
+                    planted,
+                )
+                found = self.decon.detect(planted, evals, self.work / group / form / "report")
+                result["recall"][group][form] = rate_with_interval(
+                    len(with_identical_texts(found.items, texts)), len(problems)
+                )
+        return result
+
+    def report(self, result):
+        lines = [f"{g}: {r['flagged']}/{r['n']} flagged" for g, r in result["rates"].items()]
+        for group, forms in result["recall"].items():
+            cells = [f"{form} {rate['pct']:.0f}%" for form, rate in forms.items()]
+            lines.append(f"planted {group} " + "  ".join(cells))
+        return lines
+
+
 DECON_RUNS: dict[str, type[DeconRun]] = {
     "dolci": DolciDecon,
     "tulu": TuluDecon,
     "nemotron": NemotronDecon,
     "planted": PlantedDecon,
     "leaks": LeakDecon,
+    "code": CodeDecon,
 }

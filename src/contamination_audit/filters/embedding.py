@@ -60,16 +60,24 @@ class Encoder:
         )
         return vectors.astype(np.float32)
 
+    def digest(self):
+        """The start of the hash that names a cache: this model at this revision."""
+        return hashlib.sha256(f"{self.model}@{self.revision}\n".encode())
+
+    @staticmethod
+    def add_to(digest, texts: Sequence[str]) -> None:
+        for text in texts:
+            digest.update(text.encode())
+            digest.update(b"\0")
+
     def encode_cached(self, texts: Sequence[str], directory: Path, name: str) -> np.ndarray:
         """`encode`, saved shard by shard under a name tied to the model and the texts.
 
         All of Dolci takes hours, so a crash must not cost the shards already
         done: running again picks up at the first shard that is missing.
         """
-        digest = hashlib.sha256(f"{self.model}@{self.revision}\n".encode())
-        for text in texts:
-            digest.update(text.encode())
-            digest.update(b"\0")
+        digest = self.digest()
+        self.add_to(digest, texts)
         shards = directory / f"{name}-{digest.hexdigest()[:16]}"
         shards.mkdir(parents=True, exist_ok=True)
 

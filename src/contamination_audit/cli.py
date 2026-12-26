@@ -19,7 +19,7 @@ from pathlib import Path
 from .errors import IntegrityError, MissingDataError
 from .paths import ProjectPaths
 
-DATASETS = ("benchmarks", "arxiv-dates", "dolci", "tulu", "nemotron")
+DATASETS = ("benchmarks", "arxiv-dates", "code", "dolci", "tulu", "nemotron")
 
 
 def row_count(text: str) -> float:
@@ -59,10 +59,11 @@ def build_parser() -> argparse.ArgumentParser:
     decon.add_argument("--binary", type=Path, required=True, help="path to decon's release build")
     decon.add_argument(
         "--corpus",
-        choices=("dolci", "tulu", "nemotron", "planted", "leaks"),
+        choices=("dolci", "tulu", "nemotron", "planted", "leaks", "code"),
         default="dolci",
         help="which corpus, 'planted' for recall on the planted control items, "
-        "or 'leaks' for the real leaks against edited copies of the same items",
+        "'leaks' for the real leaks against edited copies of the same items, "
+        "or 'code' for programming problems",
     )
     decon.add_argument(
         "--scaling", action="store_true", help="Dolci only: also run at every scaling size"
@@ -114,6 +115,10 @@ def fetch(args, paths: ProjectPaths) -> int:
             fetch_benchmarks(paths.benchmarks)
         elif dataset == "arxiv-dates":
             fetch_arxiv_dates(paths.benchmarks)
+        elif dataset == "code":
+            from .data.code_problems import fetch_code_problems
+
+            fetch_code_problems(paths.benchmarks)
         else:
             CORPUS_DOWNLOADS[dataset].fetch(paths.corpora, rows=args.rows)
     return 0

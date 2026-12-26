@@ -71,3 +71,45 @@ Skipped on purpose for this cycle: a coding benchmark, a toolkit release, more f
 
 A CPU-only environment was built in the session scratchpad and may be gone. To rebuild it, use Python 3.12, `torch` from the CPU index, `sentence-transformers` 5.x, `huggingface-hub<2`, `spacy` 3.8 with `en_core_web_lg` 3.8.0, `rapidfuzz` 3.14, `pandas`, `pyarrow`, `tiktoken`, `pytest`, `ruff`. The repo's own `.venv` has no torch and no spaCy model.
 Run from the repo root with `PYTHONPATH=src`. The decon binary is expected at `../decon/target/release/decon.exe`.
+
+## Code domain (branch `code-domain`, from `real-validation` at a45237c)
+
+If this makes the paper better, this branch goes to main by pull request. Otherwise `real-validation` does. The user decides.
+
+### Plan, written 2026-12-25 before any filter except s1 was run on these items
+
+- **Corpus.** All of Dolci, unchanged. About 670,000 of its prompts are code.
+- **Controls.** 288 free LeetCode Algorithms problems from contests held in 2026 (`whiskwhite/leetcode-complete` at `54892fb1`), and 47 ICPC-style problems from four contests held from September to November 2026 (`xiaoyuanwang/fresh-contest-problems-2026` at `c1fc77b9`, CC BY-SA). The two sites are reported separately. LeetCode dates were checked against contest numbers in `doocs/leetcode` at `3b20ff82`.
+- **Earlier problems.** LeetCode problems from contests held January to September 2025, the same margin before Dolci's release as the maths items.
+- **Text.** The description without examples, constraints or input and output sections is primary. The full statement is secondary.
+- **Filters.** s1, OT3, OT-114K, Tulu 3, decon with and without indexed answers, and the fixed pair at phrase 0.20 or cosine 0.85. No threshold is tuned on these items.
+- **Primary question.** How many of the 288 LeetCode controls does the fixed pair flag? Reported whatever the answer is.
+- **Secondary questions.** Do s1 and OT3 flag 2026 problems about as often as 2025 ones? How much do the filters recover of planted copies (verbatim, markdown, full page, first half, inside a longer prompt)?
+- **Check by reading.** Every control the fixed pair flags is read against its match, since a new contest can reuse an old problem. Such cases are described, never dropped from the count.
+- **Already seen.** The s1 pilot below. It is why this experiment exists, so s1 on LeetCode is not a blind test.
+- **No labelled real duplicates exist for code**, so the gap between planted and real recall stays a maths result.
+
+### Results (`results/paper/code_domain.json`)
+
+Flags on descriptions, over all of Dolci. The paper text does not use any of this yet.
+
+| Filter | LeetCode 2026 (288) | ICPC 2026 (47) | LeetCode Jan to Sep 2025 (236) |
+|---|---|---|---|
+| s1 | 217 (75.3%) | 10 (21.3%) | 180 (76.3%) |
+| OT3 | 58 (20.1%) | 4 (8.5%) | 44 (18.6%) |
+| OT-114K | 0 | 0 | 0 |
+| Tulu 3 | 1 | 0 | 0 |
+| Cosine 0.85 alone | 3 | 0 | 4 |
+| decon | 0 | 0 | 0 |
+| Fixed pair | 7 (2.4%, exact 95% interval 1.0 to 4.9) | 0 | 5 (2.1%) |
+
+- 2025 minus 2026: s1 +0.9 points [-6.5, 8.2], OT3 -1.5 [-8.2, 5.4].
+- With the full statement, s1 flags 256 of 288 and 46 of 47, OT3 164 and 46, the pair 4 and 0.
+- The pair finds every planted copy in all five forms. Cosine alone finds none inside a longer LeetCode prompt and 69% of first halves, so the phrase rule is what covers those.
+- All 7 LeetCode flags were read. Each is a different problem with a shared theme or opening, such as House Robber V against House Robber.
+- 10 of the 288 LeetCode controls repeat another control's description, which leaves 278 distinct texts.
+- LeetCode contest dates agree with the mirror's approximate dates to the day for 1,220 of 1,240 problems, and all 288 controls are from 2026 contests.
+- The full-statement fuzzy pass ran on a GPU with a kernel kept outside the repo. It matched rapidfuzz on 3,858 altered copies, and its pass over the descriptions gave the same answer as the CPU code (no match at 75 or above).
+- decon (`contamination-audit decon --corpus code`, `decon_code.json`) recovers these shares of planted copies: leetcode_2026 verbatim 100%, markdown 100%, full_page 100%, first_half 0%, in_prompt 100%; icpc_2026 verbatim 100%, markdown 100%, full_page 100%, first_half 0%, in_prompt 100%.
+
+LeetCode's text has no stated licence, so it is fetched with `contamination-audit fetch code`, ignored by git, and results hold ids only.
