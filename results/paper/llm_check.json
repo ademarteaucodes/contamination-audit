@@ -1,0 +1,516 @@
+{
+ "model": [
+  "gpt-6-astra"
+ ],
+ "threshold": 0.7,
+ "calls": 479,
+ "unusable_answers": 0,
+ "input_tokens": 167463,
+ "output_tokens": 9514,
+ "dollars": 2.15,
+ "pairs": {
+  "groups": {
+   "same": {
+    "n": 126,
+    "questions": 62,
+    "retrieved": {
+     "found": 115,
+     "pct": 91.26984126984127,
+     "ci": [
+      81.48148148148148,
+      98.07692307692308
+     ]
+    },
+    "accepted": {
+     "found": 125,
+     "pct": 99.2063492063492,
+     "ci": [
+      97.19626168224299,
+      100.0
+     ]
+    },
+    "flagged": {
+     "found": 115,
+     "pct": 91.26984126984127,
+     "ci": [
+      81.48148148148148,
+      98.07692307692308
+     ]
+    }
+   },
+   "heaviest": {
+    "n": 41,
+    "questions": 20,
+    "retrieved": {
+     "found": 30,
+     "pct": 73.17073170731707,
+     "ci": [
+      45.945945945945944,
+      93.10344827586206
+     ]
+    },
+    "accepted": {
+     "found": 40,
+     "pct": 97.5609756097561,
+     "ci": [
+      90.47235023041476,
+      100.0
+     ]
+    },
+    "flagged": {
+     "found": 30,
+     "pct": 73.17073170731707,
+     "ci": [
+      45.945945945945944,
+      93.10344827586206
+     ]
+    }
+   },
+   "heaviest, without the most frequent question": {
+    "n": 31,
+    "questions": 19,
+    "retrieved": {
+     "found": 20,
+     "pct": 64.51612903225806,
+     "ci": [
+      38.46153846153846,
+      90.0
+     ]
+    },
+    "accepted": {
+     "found": 30,
+     "pct": 96.7741935483871,
+     "ci": [
+      88.46153846153847,
+      100.0
+     ]
+    },
+    "flagged": {
+     "found": 20,
+     "pct": 64.51612903225806,
+     "ci": [
+      38.46153846153846,
+      90.0
+     ]
+    }
+   },
+   "altered": {
+    "n": 141,
+    "questions": 75,
+    "retrieved": {
+     "found": 104,
+     "pct": 73.75886524822695,
+     "ci": [
+      63.716635740793606,
+      83.56188845401174
+     ]
+    },
+    "accepted": {
+     "found": 8,
+     "pct": 5.673758865248227,
+     "ci": [
+      1.5267175572519085,
+      11.290322580645162
+     ]
+    },
+    "flagged": {
+     "found": 6,
+     "pct": 4.25531914893617,
+     "ci": [
+      0.7751937984496124,
+      8.849557522123893
+     ]
+    }
+   },
+   "same, characters 0 to 0.05": {
+    "n": 33,
+    "questions": 18,
+    "retrieved": {
+     "found": 33,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    },
+    "accepted": {
+     "found": 33,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    },
+    "flagged": {
+     "found": 33,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    }
+   },
+   "same, characters 0.05 to 0.15": {
+    "n": 17,
+    "questions": 9,
+    "retrieved": {
+     "found": 17,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    },
+    "accepted": {
+     "found": 17,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    },
+    "flagged": {
+     "found": 17,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    }
+   },
+   "same, characters 0.15 to 0.3": {
+    "n": 21,
+    "questions": 14,
+    "retrieved": {
+     "found": 21,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    },
+    "accepted": {
+     "found": 21,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    },
+    "flagged": {
+     "found": 21,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    }
+   },
+   "same, characters 0.3 to 0.5": {
+    "n": 14,
+    "questions": 10,
+    "retrieved": {
+     "found": 14,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    },
+    "accepted": {
+     "found": 14,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    },
+    "flagged": {
+     "found": 14,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    }
+   },
+   "same, characters 0.5 to 1": {
+    "n": 41,
+    "questions": 20,
+    "retrieved": {
+     "found": 30,
+     "pct": 73.17073170731707,
+     "ci": [
+      45.945945945945944,
+      93.10344827586206
+     ]
+    },
+    "accepted": {
+     "found": 40,
+     "pct": 97.5609756097561,
+     "ci": [
+      90.47235023041476,
+      100.0
+     ]
+    },
+    "flagged": {
+     "found": 30,
+     "pct": 73.17073170731707,
+     "ci": [
+      45.945945945945944,
+      93.10344827586206
+     ]
+    }
+   },
+   "same, words 0 to 0.05": {
+    "n": 54,
+    "questions": 27,
+    "retrieved": {
+     "found": 54,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    },
+    "accepted": {
+     "found": 54,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    },
+    "flagged": {
+     "found": 54,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    }
+   },
+   "same, words 0.05 to 0.15": {
+    "n": 18,
+    "questions": 12,
+    "retrieved": {
+     "found": 18,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    },
+    "accepted": {
+     "found": 18,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    },
+    "flagged": {
+     "found": 18,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    }
+   },
+   "same, words 0.15 to 0.3": {
+    "n": 30,
+    "questions": 16,
+    "retrieved": {
+     "found": 30,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    },
+    "accepted": {
+     "found": 30,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    },
+    "flagged": {
+     "found": 30,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    }
+   },
+   "same, words 0.3 to 0.5": {
+    "n": 12,
+    "questions": 7,
+    "retrieved": {
+     "found": 8,
+     "pct": 66.66666666666667,
+     "ci": [
+      28.571428571428573,
+      100.0
+     ]
+    },
+    "accepted": {
+     "found": 12,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ]
+    },
+    "flagged": {
+     "found": 8,
+     "pct": 66.66666666666667,
+     "ci": [
+      28.571428571428573,
+      100.0
+     ]
+    }
+   },
+   "same, words 0.5 to 1": {
+    "n": 12,
+    "questions": 9,
+    "retrieved": {
+     "found": 5,
+     "pct": 41.666666666666664,
+     "ci": [
+      13.333333333333334,
+      88.88888888888889
+     ]
+    },
+    "accepted": {
+     "found": 11,
+     "pct": 91.66666666666667,
+     "ci": [
+      66.66666666666667,
+      100.0
+     ]
+    },
+    "flagged": {
+     "found": 5,
+     "pct": 41.666666666666664,
+     "ci": [
+      13.333333333333334,
+      88.88888888888889
+     ]
+    }
+   }
+  },
+  "duplicates_missed": [
+   {
+    "id": "151d3f8acd150822032d72e898646ef8219b95b96e090e5f1ff683f0b95de40c",
+    "retrieved": false,
+    "accepted": true
+   },
+   {
+    "id": "35208f4258e34fea0139c98af1ffc441f0db5829065201ef2dd696b9f0bde625",
+    "retrieved": false,
+    "accepted": false
+   },
+   {
+    "id": "4c22218ddfb6f524b3f97f9adf316a8db6b1ac622c9acf6a086a66a1e6a1abf8",
+    "retrieved": false,
+    "accepted": true
+   },
+   {
+    "id": "67ad183a4fa7fc125b4f81cfdb4c3331d6a9caa5901baaafcb16c5bf91ce5f95",
+    "retrieved": false,
+    "accepted": true
+   },
+   {
+    "id": "92737d159ba331221ab272d5e57e53874c5620d52bb65dce51973c994160d2f2",
+    "retrieved": false,
+    "accepted": true
+   },
+   {
+    "id": "ab288b6bf1bc6d980aa447a63c10a9d7b45a70f7ccbaa78f0894f35b0b5e1346",
+    "retrieved": false,
+    "accepted": true
+   },
+   {
+    "id": "bd4478acf420a59a59d81dd3eb6c496fcadc9a4fbd75ceb075d47f342d51671e",
+    "retrieved": false,
+    "accepted": true
+   },
+   {
+    "id": "d1090f2447a14b5e645dc9880680a779f6244b77a7f9c86c111aaace45ae134a",
+    "retrieved": false,
+    "accepted": true
+   },
+   {
+    "id": "d60e1fe7e0db66e9671df88fe0672a113c27eb0a3a0a55b51e370ab30c52c114",
+    "retrieved": false,
+    "accepted": true
+   },
+   {
+    "id": "e3e7cbef56501b0e8c3ce42def991a616ffe9c65b42615a955d9b31eb871216e",
+    "retrieved": false,
+    "accepted": true
+   },
+   {
+    "id": "e5e16ab3abb3fba80823854d44e63bc60fa64688d62261fe53ad588ebfecc47d",
+    "retrieved": false,
+    "accepted": true
+   }
+  ],
+  "altered_flagged": [
+   "0a28a058e3de76c460dd36dfdf15ddb530ccbae26daae10cf5d56b49b7169f49",
+   "3516686fe419f754a7bef4e3b93d75530c7fc23cf32a1811a41ea8d84774797c",
+   "5ecf36b92259b7f2edce7ee3d4c6b0216bff4caeeea9443f1c5f450331b3b716",
+   "6c5246554c52301a34b6a17dd86bc8d5e5ae58d47feb01cd629199c11222cd9d",
+   "a1c680d55981dbe2d8938b49e315d58c723cf2473b484947485f1ca192fce590",
+   "e10575b429e4dc1ccf11f53d7c7fad06ac7786398b2172f8a329f1023af05dc6"
+  ]
+ },
+ "new_questions": {
+  "contest": {
+   "retrieved": {
+    "flagged": 40,
+    "n": 69,
+    "pct": 57.971014492753625,
+    "ci": [
+     45.475363896930475,
+     69.7601973816484
+    ]
+   },
+   "flagged": {
+    "flagged": 0,
+    "n": 69,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     5.20580578630796
+    ]
+   },
+   "accepted": []
+  },
+  "leetcode": {
+   "retrieved": {
+    "flagged": 172,
+    "n": 288,
+    "pct": 59.72222222222222,
+    "ci": [
+     53.808111294179994,
+     65.43414090567315
+    ]
+   },
+   "flagged": {
+    "flagged": 0,
+    "n": 288,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     1.2726928093101724
+    ]
+   },
+   "accepted": []
+  }
+ }
+}

@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 
 HERE = Path(__file__).parent
 RESULT = json.loads((HERE.parents[1] / "results/paper/edit_size.json").read_text("utf-8"))
-ROW = RESULT["measures"]["characters"]
+ROW = RESULT["measures"]["words"]
 LABELLED, PLANTED, PARAPHRASED = "#257de0", "#f47230", "#00b894"
 INK, MUTED, GRID = "#191919", "#666666", "#e3e3e3"
 MIN_SHOWN = 20  # planted copies or paraphrases a point needs
@@ -129,6 +129,6 @@ figure.legend(
     fontsize=7.8,
     bbox_to_anchor=(0.5, -0.02),
 )
-figure.supxlabel("Edit size (character edit distance over the longer text)", fontsize=8, y=0.105)
+figure.supxlabel("Edit size (one minus the overlap in words)", fontsize=8, y=0.105)
 figure.tight_layout(rect=(0, 0.1, 1, 1), w_pad=0.5)
 figure.savefig(HERE / "edit_size_figure.pdf", metadata={"CreationDate": None})

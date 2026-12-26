@@ -86,6 +86,9 @@ Each experiment writes one file, `results/paper/<name>.json`.
 | How the ranking of filters depends on the planted copies | `rankings` |
 | Questions flagged against documents removed | `denominators` |
 | Heavily edited duplicates found against controls flagged, as each setting loosens | `loosening` |
+| Cosine 0.70 with a language model reading each match | `llm_check` |
+| What each of s1's false alarms on all of Dolci comes from | `flag_causes` |
+| False alarms of the rules the paper adds, by type of question | `own_rules` |
 
 Almost everything reads the whole corpus: all of Dolci, or all of the other two
 corpora for the replications. Only `mechanism`, `validation` and `composition`
@@ -159,6 +162,12 @@ swept rather than chosen, so this is not the complete tool. Each threshold gets
 the same tests as the string filters, and `nearest` in the result records every
 item's closest document.
 
+`llm_check` adds the second stage. `python -m contamination_audit.llm_check` puts
+the tool's published prompt to `gpt-6-astra` for 479 pairs that
+`data/benchmarks/llm_check_protocol.json` fixed before the first call. The answers
+are committed in `llm_check_verdicts.jsonl`, with ids and no text, so the experiment
+reads them and makes no call. Asking again needs `OPENAI_API_KEY` and cost $2.15.
+
 Encoding all of Dolci takes about 1.5 hours on a laptop RTX 4060, and we estimate
 about 14 hours on CPU. Finished shards are saved under
 `work/embeddings/`, so a run that stops picks up where it left off when run
@@ -230,6 +239,7 @@ src/contamination_audit/
     experiments/    one class per result in the paper
     decon.py        running Ai2's decon binary
     paraphrase.py   LLM restatements of the control items
+    llm_check.py    asks a language model about each retrieved match
     cli.py          the contamination-audit command
 data/benchmarks/    measurement and control questions
 results/paper/      one JSON file per experiment, and nothing else

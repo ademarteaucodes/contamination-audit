@@ -1,0 +1,2594 @@
+{
+ "groups": {
+  "contest": {
+   "n": 69,
+   "flagged": 37,
+   "causes": {
+    "5": {
+     "rarer phrase": 3,
+     "stock phrase": 34
+    },
+    "10": {
+     "rarer phrase": 6,
+     "stock phrase": 31
+    },
+    "50": {
+     "rarer phrase": 17,
+     "stock phrase": 20
+    }
+   }
+  },
+  "research": {
+   "n": 211,
+   "flagged": 19,
+   "causes": {
+    "5": {
+     "rarer phrase": 5,
+     "stock phrase": 14
+    },
+    "10": {
+     "rarer phrase": 7,
+     "stock phrase": 12
+    },
+    "50": {
+     "rarer phrase": 15,
+     "stock phrase": 4
+    }
+   }
+  },
+  "leetcode": {
+   "n": 288,
+   "flagged": 217,
+   "causes": {
+    "5": {
+     "rarer phrase": 7,
+     "stock phrase": 210
+    },
+    "10": {
+     "rarer phrase": 31,
+     "stock phrase": 186
+    },
+    "50": {
+     "rarer phrase": 117,
+     "stock phrase": 100
+    }
+   }
+  }
+ },
+ "most_common_math_phrases": [
+  {
+   "ngram": "where $m$ and $n$ are relatively prime positive",
+   "docs": 270,
+   "questions": 6
+  },
+  {
+   "ngram": "the greatest integer less than or equal to",
+   "docs": 94,
+   "questions": 2
+  },
+  {
+   "ngram": "$\\alpha$ and $\\beta$ be complex numbers such that",
+   "docs": 156,
+   "questions": 1
+  },
+  {
+   "ngram": "$a$ and $b$ be positive integers such that",
+   "docs": 1419,
+   "questions": 1
+  },
+  {
+   "ngram": "$a$ and $b$ such that $a + b",
+   "docs": 9,
+   "questions": 1
+  },
+  {
+   "ngram": "$d$ lie on the same side of line",
+   "docs": 16,
+   "questions": 1
+  },
+  {
+   "ngram": "$g$. the spectral gap of $g$ is the",
+   "docs": 4,
+   "questions": 1
+  },
+  {
+   "ngram": "$n \\ge 4$ be an integer and let",
+   "docs": 108,
+   "questions": 1
+  },
+  {
+   "ngram": "$p$ is a prime and $n$ is a",
+   "docs": 1,
+   "questions": 1
+  },
+  {
+   "ngram": "+ b$, where $a$ and $b$ are real",
+   "docs": 132,
+   "questions": 1
+  },
+  {
+   "ngram": "\\( a, b, \\) and \\( c \\)",
+   "docs": 119,
+   "questions": 1
+  },
+  {
+   "ngram": "\\( p \\) and \\( q \\) are",
+   "docs": 54,
+   "questions": 1
+  },
+  {
+   "ngram": "\\( x \\) and \\( y \\) are",
+   "docs": 164,
+   "questions": 1
+  },
+  {
+   "ngram": "\\( x, y, \\) and \\( z \\)",
+   "docs": 47,
+   "questions": 1
+  },
+  {
+   "ngram": "a set of $n$ points in the plane",
+   "docs": 32,
+   "questions": 1
+  }
+ ],
+ "flags": [
+  {
+   "group": "contest",
+   "id": "aime_2026_0000",
+   "ngrams": 104,
+   "shared_ngrams": 6,
+   "most_documents": 270,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_19213",
+   "held_by_closest": 0.0577
+  },
+  {
+   "group": "contest",
+   "id": "aime_2026_0001",
+   "ngrams": 42,
+   "shared_ngrams": 5,
+   "most_documents": 23,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_21178",
+   "held_by_closest": 0.119
+  },
+  {
+   "group": "contest",
+   "id": "aime_2026_0002",
+   "ngrams": 79,
+   "shared_ngrams": 5,
+   "most_documents": 69,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_27838",
+   "held_by_closest": 0.0506
+  },
+  {
+   "group": "contest",
+   "id": "aime_2026_0003",
+   "ngrams": 19,
+   "shared_ngrams": 4,
+   "most_documents": 61,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_561758",
+   "held_by_closest": 0.1053
+  },
+  {
+   "group": "contest",
+   "id": "aime_2026_0004",
+   "ngrams": 69,
+   "shared_ngrams": 12,
+   "most_documents": 270,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_18203",
+   "held_by_closest": 0.1739
+  },
+  {
+   "group": "contest",
+   "id": "aime_2026_0005",
+   "ngrams": 16,
+   "shared_ngrams": 1,
+   "most_documents": 16,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_103735",
+   "held_by_closest": 0.0625
+  },
+  {
+   "group": "contest",
+   "id": "aime_2026_0007",
+   "ngrams": 23,
+   "shared_ngrams": 3,
+   "most_documents": 265,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_122709",
+   "held_by_closest": 0.087
+  },
+  {
+   "group": "contest",
+   "id": "aime_2026_0008",
+   "ngrams": 135,
+   "shared_ngrams": 7,
+   "most_documents": 270,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_52966",
+   "held_by_closest": 0.0444
+  },
+  {
+   "group": "contest",
+   "id": "aime_2026_0009",
+   "ngrams": 49,
+   "shared_ngrams": 1,
+   "most_documents": 1,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_57003",
+   "held_by_closest": 0.0204
+  },
+  {
+   "group": "contest",
+   "id": "aime_2026_0010",
+   "ngrams": 75,
+   "shared_ngrams": 3,
+   "most_documents": 30,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_743914",
+   "held_by_closest": 0.0133
+  },
+  {
+   "group": "contest",
+   "id": "aime_2026_0011",
+   "ngrams": 102,
+   "shared_ngrams": 5,
+   "most_documents": 270,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_103106",
+   "held_by_closest": 0.049
+  },
+  {
+   "group": "contest",
+   "id": "aime_2026_0013",
+   "ngrams": 57,
+   "shared_ngrams": 17,
+   "most_documents": 1567,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_14519",
+   "held_by_closest": 0.2456
+  },
+  {
+   "group": "contest",
+   "id": "aime_2026_0014",
+   "ngrams": 161,
+   "shared_ngrams": 1,
+   "most_documents": 24,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_253487",
+   "held_by_closest": 0.0062
+  },
+  {
+   "group": "contest",
+   "id": "aime_2026_0017",
+   "ngrams": 72,
+   "shared_ngrams": 2,
+   "most_documents": 16,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_663285",
+   "held_by_closest": 0.0278
+  },
+  {
+   "group": "contest",
+   "id": "aime_2026_0018",
+   "ngrams": 57,
+   "shared_ngrams": 2,
+   "most_documents": 160,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_611236",
+   "held_by_closest": 0.0351
+  },
+  {
+   "group": "contest",
+   "id": "aime_2026_0020",
+   "ngrams": 33,
+   "shared_ngrams": 3,
+   "most_documents": 17,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_695782",
+   "held_by_closest": 0.0303
+  },
+  {
+   "group": "contest",
+   "id": "aime_2026_0021",
+   "ngrams": 69,
+   "shared_ngrams": 8,
+   "most_documents": 270,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_41572",
+   "held_by_closest": 0.1159
+  },
+  {
+   "group": "contest",
+   "id": "aime_2026_0023",
+   "ngrams": 31,
+   "shared_ngrams": 1,
+   "most_documents": 94,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_31452",
+   "held_by_closest": 0.0323
+  },
+  {
+   "group": "contest",
+   "id": "aime_2026_0024",
+   "ngrams": 73,
+   "shared_ngrams": 10,
+   "most_documents": 3333,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_687138",
+   "held_by_closest": 0.0548
+  },
+  {
+   "group": "contest",
+   "id": "aime_2026_0025",
+   "ngrams": 42,
+   "shared_ngrams": 1,
+   "most_documents": 16,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_177334",
+   "held_by_closest": 0.0238
+  },
+  {
+   "group": "contest",
+   "id": "aime_2026_0026",
+   "ngrams": 66,
+   "shared_ngrams": 11,
+   "most_documents": 270,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_41572",
+   "held_by_closest": 0.1212
+  },
+  {
+   "group": "contest",
+   "id": "hmmt_feb_2026_0001",
+   "ngrams": 31,
+   "shared_ngrams": 1,
+   "most_documents": 14,
+   "closest_document": "if_qwq_reasoning_verified_filtered_decontam_v2_40498",
+   "held_by_closest": 0.0323
+  },
+  {
+   "group": "contest",
+   "id": "hmmt_feb_2026_0002",
+   "ngrams": 26,
+   "shared_ngrams": 8,
+   "most_documents": 4,
+   "closest_document": "if_qwq_reasoning_verified_filtered_decontam_v2_16662",
+   "held_by_closest": 0.2308
+  },
+  {
+   "group": "contest",
+   "id": "hmmt_feb_2026_0003",
+   "ngrams": 48,
+   "shared_ngrams": 1,
+   "most_documents": 119,
+   "closest_document": "if_qwq_reasoning_verified_filtered_decontam_v2_5814",
+   "held_by_closest": 0.0208
+  },
+  {
+   "group": "contest",
+   "id": "hmmt_feb_2026_0004",
+   "ngrams": 14,
+   "shared_ngrams": 3,
+   "most_documents": 6,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_54234",
+   "held_by_closest": 0.1429
+  },
+  {
+   "group": "contest",
+   "id": "hmmt_feb_2026_0006",
+   "ngrams": 58,
+   "shared_ngrams": 3,
+   "most_documents": 47,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_17621",
+   "held_by_closest": 0.0517
+  },
+  {
+   "group": "contest",
+   "id": "hmmt_feb_2026_0012",
+   "ngrams": 52,
+   "shared_ngrams": 1,
+   "most_documents": 7,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_38276",
+   "held_by_closest": 0.0192
+  },
+  {
+   "group": "contest",
+   "id": "hmmt_feb_2026_0014",
+   "ngrams": 47,
+   "shared_ngrams": 3,
+   "most_documents": 19,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_54843",
+   "held_by_closest": 0.0638
+  },
+  {
+   "group": "contest",
+   "id": "hmmt_feb_2026_0023",
+   "ngrams": 83,
+   "shared_ngrams": 6,
+   "most_documents": 164,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_25565",
+   "held_by_closest": 0.0361
+  },
+  {
+   "group": "contest",
+   "id": "hmmt_feb_2026_0026",
+   "ngrams": 62,
+   "shared_ngrams": 5,
+   "most_documents": 54,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_103265",
+   "held_by_closest": 0.0484
+  },
+  {
+   "group": "contest",
+   "id": "hmmt_feb_2026_0027",
+   "ngrams": 62,
+   "shared_ngrams": 1,
+   "most_documents": 2,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_48097",
+   "held_by_closest": 0.0161
+  },
+  {
+   "group": "contest",
+   "id": "hmmt_feb_2026_0031",
+   "ngrams": 62,
+   "shared_ngrams": 2,
+   "most_documents": 156,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_11577",
+   "held_by_closest": 0.0323
+  },
+  {
+   "group": "contest",
+   "id": "hmmt_feb_2026_0032",
+   "ngrams": 46,
+   "shared_ngrams": 4,
+   "most_documents": 55,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_102789",
+   "held_by_closest": 0.0435
+  },
+  {
+   "group": "contest",
+   "id": "usamo_2026_0000",
+   "ngrams": 43,
+   "shared_ngrams": 7,
+   "most_documents": 94,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_101153",
+   "held_by_closest": 0.1163
+  },
+  {
+   "group": "contest",
+   "id": "usamo_2026_0003",
+   "ngrams": 34,
+   "shared_ngrams": 3,
+   "most_documents": 9,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_80409",
+   "held_by_closest": 0.0882
+  },
+  {
+   "group": "contest",
+   "id": "usamo_2026_0004",
+   "ngrams": 60,
+   "shared_ngrams": 1,
+   "most_documents": 32,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_608604",
+   "held_by_closest": 0.0167
+  },
+  {
+   "group": "contest",
+   "id": "usamo_2026_0005",
+   "ngrams": 17,
+   "shared_ngrams": 2,
+   "most_documents": 1419,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_729603",
+   "held_by_closest": 0.1176
+  },
+  {
+   "group": "research",
+   "id": "arxivmath-0126_0005",
+   "ngrams": 77,
+   "shared_ngrams": 3,
+   "most_documents": 46,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_159513",
+   "held_by_closest": 0.039
+  },
+  {
+   "group": "research",
+   "id": "arxivmath-0126_0015",
+   "ngrams": 73,
+   "shared_ngrams": 1,
+   "most_documents": 5,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_35826",
+   "held_by_closest": 0.0137
+  },
+  {
+   "group": "research",
+   "id": "arxivmath-0326_0022",
+   "ngrams": 14,
+   "shared_ngrams": 2,
+   "most_documents": 7,
+   "closest_document": "if_qwq_reasoning_verified_filtered_decontam_v2_128900",
+   "held_by_closest": 0.0714
+  },
+  {
+   "group": "research",
+   "id": "arxivmath-0626_0001",
+   "ngrams": 75,
+   "shared_ngrams": 1,
+   "most_documents": 132,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_629124",
+   "held_by_closest": 0.0133
+  },
+  {
+   "group": "research",
+   "id": "arxivmath-0626_0003",
+   "ngrams": 85,
+   "shared_ngrams": 1,
+   "most_documents": 2,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_89742",
+   "held_by_closest": 0.0118
+  },
+  {
+   "group": "research",
+   "id": "arxivmath-0626_0011",
+   "ngrams": 48,
+   "shared_ngrams": 1,
+   "most_documents": 32,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_456531",
+   "held_by_closest": 0.0208
+  },
+  {
+   "group": "research",
+   "id": "arxivmath-0626_0016",
+   "ngrams": 68,
+   "shared_ngrams": 4,
+   "most_documents": 17,
+   "closest_document": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2_15068",
+   "held_by_closest": 0.0294
+  },
+  {
+   "group": "research",
+   "id": "arxivmath-0626_0017",
+   "ngrams": 38,
+   "shared_ngrams": 1,
+   "most_documents": 2,
+   "closest_document": "if_qwq_reasoning_verified_filtered_decontam_v2_91282",
+   "held_by_closest": 0.0263
+  },
+  {
+   "group": "research",
+   "id": "arxivmath-0626_0018",
+   "ngrams": 91,
+   "shared_ngrams": 6,
+   "most_documents": 4,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_78938",
+   "held_by_closest": 0.0549
+  },
+  {
+   "group": "research",
+   "id": "arxivmath-0626_0022",
+   "ngrams": 96,
+   "shared_ngrams": 1,
+   "most_documents": 26,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_142439",
+   "held_by_closest": 0.0104
+  },
+  {
+   "group": "research",
+   "id": "arxivmath-0626_0031",
+   "ngrams": 101,
+   "shared_ngrams": 1,
+   "most_documents": 16,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_442060",
+   "held_by_closest": 0.0099
+  },
+  {
+   "group": "research",
+   "id": "arxivmath-0626_0033",
+   "ngrams": 90,
+   "shared_ngrams": 4,
+   "most_documents": 60,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_619061",
+   "held_by_closest": 0.0222
+  },
+  {
+   "group": "research",
+   "id": "arxivmath-0626_0034",
+   "ngrams": 59,
+   "shared_ngrams": 1,
+   "most_documents": 3,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_83139",
+   "held_by_closest": 0.0169
+  },
+  {
+   "group": "research",
+   "id": "arxivmath-0626_0035",
+   "ngrams": 64,
+   "shared_ngrams": 1,
+   "most_documents": 16,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_31709",
+   "held_by_closest": 0.0156
+  },
+  {
+   "group": "research",
+   "id": "arxivmath-0626_0045",
+   "ngrams": 157,
+   "shared_ngrams": 1,
+   "most_documents": 16,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_220782",
+   "held_by_closest": 0.0064
+  },
+  {
+   "group": "research",
+   "id": "brokenarxiv-0326_0005",
+   "ngrams": 39,
+   "shared_ngrams": 2,
+   "most_documents": 108,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_425374",
+   "held_by_closest": 0.0513
+  },
+  {
+   "group": "research",
+   "id": "brokenarxiv-0626_0031",
+   "ngrams": 68,
+   "shared_ngrams": 2,
+   "most_documents": 1,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_17713",
+   "held_by_closest": 0.0294
+  },
+  {
+   "group": "research",
+   "id": "brokenarxiv-0626_0034",
+   "ngrams": 29,
+   "shared_ngrams": 1,
+   "most_documents": 120,
+   "closest_document": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2_30437",
+   "held_by_closest": 0.0345
+  },
+  {
+   "group": "research",
+   "id": "brokenarxiv-0626_0040",
+   "ngrams": 31,
+   "shared_ngrams": 1,
+   "most_documents": 16,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_437218",
+   "held_by_closest": 0.0323
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3794",
+   "ngrams": 15,
+   "shared_ngrams": 3,
+   "most_documents": 53,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_3d83a532-7be8-4c00-8f74-23c091f22817",
+   "held_by_closest": 0.2
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3795",
+   "ngrams": 36,
+   "shared_ngrams": 4,
+   "most_documents": 52,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_2bf2b7d5-02a8-40c6-82a8-1001125d26b0",
+   "held_by_closest": 0.1111
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3797",
+   "ngrams": 203,
+   "shared_ngrams": 6,
+   "most_documents": 23,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_60132",
+   "held_by_closest": 0.0296
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3798",
+   "ngrams": 46,
+   "shared_ngrams": 8,
+   "most_documents": 188,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_103147",
+   "held_by_closest": 0.087
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3800",
+   "ngrams": 116,
+   "shared_ngrams": 3,
+   "most_documents": 15,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_12004",
+   "held_by_closest": 0.0086
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3801",
+   "ngrams": 138,
+   "shared_ngrams": 9,
+   "most_documents": 157,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_178e5ab1-25c1-4c2c-bbdc-8f3b1e9d22ec",
+   "held_by_closest": 0.0435
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3803",
+   "ngrams": 60,
+   "shared_ngrams": 6,
+   "most_documents": 93,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_995352ca-dc3f-4582-8b23-ae2e5b62d0ca",
+   "held_by_closest": 0.0667
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3804",
+   "ngrams": 32,
+   "shared_ngrams": 1,
+   "most_documents": 7,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_59517",
+   "held_by_closest": 0.0312
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3805",
+   "ngrams": 96,
+   "shared_ngrams": 6,
+   "most_documents": 236,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_111713",
+   "held_by_closest": 0.0312
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3806",
+   "ngrams": 49,
+   "shared_ngrams": 4,
+   "most_documents": 16,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_41829fa1-85f9-4c6a-be2f-a51ec40b2900",
+   "held_by_closest": 0.0408
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3809",
+   "ngrams": 139,
+   "shared_ngrams": 6,
+   "most_documents": 8,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_99969",
+   "held_by_closest": 0.0432
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3810",
+   "ngrams": 106,
+   "shared_ngrams": 10,
+   "most_documents": 324,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_19681",
+   "held_by_closest": 0.066
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3811",
+   "ngrams": 92,
+   "shared_ngrams": 1,
+   "most_documents": 16,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_db1b1cb4-dbd5-433f-9b7b-2e9ba1506e5b",
+   "held_by_closest": 0.0109
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3812",
+   "ngrams": 160,
+   "shared_ngrams": 3,
+   "most_documents": 33,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_62219",
+   "held_by_closest": 0.0125
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3813",
+   "ngrams": 93,
+   "shared_ngrams": 6,
+   "most_documents": 323,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_966d965f-0a85-4b1e-9ea1-00afd1e32f7b",
+   "held_by_closest": 0.0323
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3816",
+   "ngrams": 48,
+   "shared_ngrams": 14,
+   "most_documents": 292,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_12059",
+   "held_by_closest": 0.0833
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3819",
+   "ngrams": 67,
+   "shared_ngrams": 4,
+   "most_documents": 52,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_2bf2b7d5-02a8-40c6-82a8-1001125d26b0",
+   "held_by_closest": 0.0597
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3820",
+   "ngrams": 157,
+   "shared_ngrams": 8,
+   "most_documents": 52,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_87cc7cdb-0fc6-4e19-b573-6d780b5724bd",
+   "held_by_closest": 0.0318
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3821",
+   "ngrams": 31,
+   "shared_ngrams": 2,
+   "most_documents": 141,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_348106f3-5a74-406f-bccb-938c5beec4de",
+   "held_by_closest": 0.0645
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3823",
+   "ngrams": 51,
+   "shared_ngrams": 6,
+   "most_documents": 323,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_12025",
+   "held_by_closest": 0.098
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3824",
+   "ngrams": 52,
+   "shared_ngrams": 6,
+   "most_documents": 208,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_b0f15eb8-510a-4ca0-86a0-1d23fe2917b2",
+   "held_by_closest": 0.0769
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3825",
+   "ngrams": 23,
+   "shared_ngrams": 2,
+   "most_documents": 94,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_88636be9-d494-4382-8c4a-073477dbc6ba",
+   "held_by_closest": 0.087
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3826",
+   "ngrams": 65,
+   "shared_ngrams": 9,
+   "most_documents": 138,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_2bf2b7d5-02a8-40c6-82a8-1001125d26b0",
+   "held_by_closest": 0.1231
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3828",
+   "ngrams": 91,
+   "shared_ngrams": 1,
+   "most_documents": 61,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_570150",
+   "held_by_closest": 0.011
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3830",
+   "ngrams": 101,
+   "shared_ngrams": 1,
+   "most_documents": 9,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_63415",
+   "held_by_closest": 0.0099
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3833",
+   "ngrams": 74,
+   "shared_ngrams": 3,
+   "most_documents": 415,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5a740f90-6e97-46dc-92d4-52b85f911e6a",
+   "held_by_closest": 0.027
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3836",
+   "ngrams": 87,
+   "shared_ngrams": 5,
+   "most_documents": 38,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_68361",
+   "held_by_closest": 0.023
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3838",
+   "ngrams": 94,
+   "shared_ngrams": 5,
+   "most_documents": 30,
+   "closest_document": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2_20247",
+   "held_by_closest": 0.0213
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3840",
+   "ngrams": 80,
+   "shared_ngrams": 13,
+   "most_documents": 14,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_64593",
+   "held_by_closest": 0.1625
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3841",
+   "ngrams": 141,
+   "shared_ngrams": 10,
+   "most_documents": 322,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_3974",
+   "held_by_closest": 0.0355
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3843",
+   "ngrams": 39,
+   "shared_ngrams": 1,
+   "most_documents": 6,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_31486",
+   "held_by_closest": 0.0256
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3844",
+   "ngrams": 33,
+   "shared_ngrams": 5,
+   "most_documents": 323,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_966d965f-0a85-4b1e-9ea1-00afd1e32f7b",
+   "held_by_closest": 0.1212
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3845",
+   "ngrams": 53,
+   "shared_ngrams": 2,
+   "most_documents": 7,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_23551",
+   "held_by_closest": 0.0189
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3848",
+   "ngrams": 96,
+   "shared_ngrams": 7,
+   "most_documents": 1627,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_2edf1132-3cab-454f-a2c1-e1043f310fd5",
+   "held_by_closest": 0.0521
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3849",
+   "ngrams": 44,
+   "shared_ngrams": 1,
+   "most_documents": 15,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_12004",
+   "held_by_closest": 0.0227
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3850",
+   "ngrams": 93,
+   "shared_ngrams": 1,
+   "most_documents": 10,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_e715d5bb-1d58-420d-a5a3-3a6ba60f6813",
+   "held_by_closest": 0.0108
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3853",
+   "ngrams": 100,
+   "shared_ngrams": 8,
+   "most_documents": 323,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_12025",
+   "held_by_closest": 0.08
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3854",
+   "ngrams": 114,
+   "shared_ngrams": 4,
+   "most_documents": 324,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_93470",
+   "held_by_closest": 0.0263
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3855",
+   "ngrams": 58,
+   "shared_ngrams": 7,
+   "most_documents": 53,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_60132",
+   "held_by_closest": 0.1034
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3856",
+   "ngrams": 28,
+   "shared_ngrams": 5,
+   "most_documents": 30,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_8dc11014-e9e5-46cf-9230-118ad4947fa1",
+   "held_by_closest": 0.0714
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3857",
+   "ngrams": 48,
+   "shared_ngrams": 6,
+   "most_documents": 19,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_43814",
+   "held_by_closest": 0.0833
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3858",
+   "ngrams": 34,
+   "shared_ngrams": 2,
+   "most_documents": 8,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_92646",
+   "held_by_closest": 0.0588
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3859",
+   "ngrams": 36,
+   "shared_ngrams": 1,
+   "most_documents": 16,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_db1b1cb4-dbd5-433f-9b7b-2e9ba1506e5b",
+   "held_by_closest": 0.0278
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3863",
+   "ngrams": 48,
+   "shared_ngrams": 9,
+   "most_documents": 324,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_966d965f-0a85-4b1e-9ea1-00afd1e32f7b",
+   "held_by_closest": 0.0833
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3864",
+   "ngrams": 119,
+   "shared_ngrams": 2,
+   "most_documents": 7,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_60769",
+   "held_by_closest": 0.0084
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3866",
+   "ngrams": 37,
+   "shared_ngrams": 2,
+   "most_documents": 27,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_c63ac17d-a414-4563-a24b-c5d7c422539b",
+   "held_by_closest": 0.0541
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3867",
+   "ngrams": 109,
+   "shared_ngrams": 6,
+   "most_documents": 148,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_99059",
+   "held_by_closest": 0.0275
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3868",
+   "ngrams": 89,
+   "shared_ngrams": 6,
+   "most_documents": 21,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_70847",
+   "held_by_closest": 0.0337
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3869",
+   "ngrams": 102,
+   "shared_ngrams": 2,
+   "most_documents": 63,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_80200",
+   "held_by_closest": 0.0098
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3873",
+   "ngrams": 90,
+   "shared_ngrams": 3,
+   "most_documents": 48,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_2056",
+   "held_by_closest": 0.0222
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3875",
+   "ngrams": 69,
+   "shared_ngrams": 1,
+   "most_documents": 6,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_26369",
+   "held_by_closest": 0.0145
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3876",
+   "ngrams": 76,
+   "shared_ngrams": 1,
+   "most_documents": 6,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_26369",
+   "held_by_closest": 0.0132
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3877",
+   "ngrams": 51,
+   "shared_ngrams": 5,
+   "most_documents": 52,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_db1b1cb4-dbd5-433f-9b7b-2e9ba1506e5b",
+   "held_by_closest": 0.0784
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3878",
+   "ngrams": 48,
+   "shared_ngrams": 5,
+   "most_documents": 5,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_aa74549a-1061-4ff0-af76-2b9c9b8156e6",
+   "held_by_closest": 0.1042
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3881",
+   "ngrams": 104,
+   "shared_ngrams": 4,
+   "most_documents": 6,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_51282",
+   "held_by_closest": 0.0192
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3882",
+   "ngrams": 84,
+   "shared_ngrams": 7,
+   "most_documents": 11,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5fd8b809-da34-4e24-86f1-4a0c7dd874fa",
+   "held_by_closest": 0.0476
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3883",
+   "ngrams": 74,
+   "shared_ngrams": 6,
+   "most_documents": 44,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_d9d105e1-996b-4c17-aecc-7ea28a6467cb",
+   "held_by_closest": 0.0541
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3884",
+   "ngrams": 28,
+   "shared_ngrams": 7,
+   "most_documents": 402,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_13178",
+   "held_by_closest": 0.25
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3886",
+   "ngrams": 63,
+   "shared_ngrams": 2,
+   "most_documents": 11,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5a740f90-6e97-46dc-92d4-52b85f911e6a",
+   "held_by_closest": 0.0317
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3887",
+   "ngrams": 109,
+   "shared_ngrams": 5,
+   "most_documents": 44,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_35d47195-b89e-441c-acc0-c7cb0675cc90",
+   "held_by_closest": 0.0183
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3889",
+   "ngrams": 171,
+   "shared_ngrams": 5,
+   "most_documents": 323,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_12025",
+   "held_by_closest": 0.0292
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3891",
+   "ngrams": 74,
+   "shared_ngrams": 2,
+   "most_documents": 11,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5a740f90-6e97-46dc-92d4-52b85f911e6a",
+   "held_by_closest": 0.027
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3892",
+   "ngrams": 99,
+   "shared_ngrams": 11,
+   "most_documents": 324,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_31599",
+   "held_by_closest": 0.0606
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3894",
+   "ngrams": 57,
+   "shared_ngrams": 2,
+   "most_documents": 81,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_557dbcf6-ebde-4323-b81f-76f653981c3b",
+   "held_by_closest": 0.0351
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3895",
+   "ngrams": 21,
+   "shared_ngrams": 3,
+   "most_documents": 52,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_db1b1cb4-dbd5-433f-9b7b-2e9ba1506e5b",
+   "held_by_closest": 0.1429
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3896",
+   "ngrams": 64,
+   "shared_ngrams": 5,
+   "most_documents": 601,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_317ac582-8468-4bdd-ab91-b550dd026fe8",
+   "held_by_closest": 0.0469
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3897",
+   "ngrams": 93,
+   "shared_ngrams": 5,
+   "most_documents": 36,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_11727",
+   "held_by_closest": 0.043
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3898",
+   "ngrams": 81,
+   "shared_ngrams": 12,
+   "most_documents": 144,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_20776",
+   "held_by_closest": 0.0741
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3899",
+   "ngrams": 61,
+   "shared_ngrams": 1,
+   "most_documents": 5,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_104670",
+   "held_by_closest": 0.0164
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3900",
+   "ngrams": 56,
+   "shared_ngrams": 5,
+   "most_documents": 19,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_1452b3a6-de8c-4e1a-ab2f-e36f08876836",
+   "held_by_closest": 0.0536
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3901",
+   "ngrams": 98,
+   "shared_ngrams": 10,
+   "most_documents": 148,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_bddfffad-2b9f-439e-8648-fbea9e83dc0b",
+   "held_by_closest": 0.0408
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3903",
+   "ngrams": 85,
+   "shared_ngrams": 6,
+   "most_documents": 12,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_bddfffad-2b9f-439e-8648-fbea9e83dc0b",
+   "held_by_closest": 0.0471
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3904",
+   "ngrams": 85,
+   "shared_ngrams": 6,
+   "most_documents": 12,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_bddfffad-2b9f-439e-8648-fbea9e83dc0b",
+   "held_by_closest": 0.0471
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3905",
+   "ngrams": 128,
+   "shared_ngrams": 12,
+   "most_documents": 257,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_63a04d9f-2dc6-44c6-9225-6484bf75b06b",
+   "held_by_closest": 0.0469
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3906",
+   "ngrams": 161,
+   "shared_ngrams": 1,
+   "most_documents": 13,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_55148",
+   "held_by_closest": 0.0062
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3908",
+   "ngrams": 35,
+   "shared_ngrams": 2,
+   "most_documents": 51,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_47587",
+   "held_by_closest": 0.0571
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3909",
+   "ngrams": 126,
+   "shared_ngrams": 1,
+   "most_documents": 4,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_fe41186d-efd4-4665-94c2-7ef33e2b6684",
+   "held_by_closest": 0.0079
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3910",
+   "ngrams": 120,
+   "shared_ngrams": 5,
+   "most_documents": 73,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_35d47195-b89e-441c-acc0-c7cb0675cc90",
+   "held_by_closest": 0.0167
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3912",
+   "ngrams": 58,
+   "shared_ngrams": 2,
+   "most_documents": 685,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_de4f089f-5915-45d5-873f-a4d094f2fbf9",
+   "held_by_closest": 0.0345
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3913",
+   "ngrams": 66,
+   "shared_ngrams": 10,
+   "most_documents": 323,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_966d965f-0a85-4b1e-9ea1-00afd1e32f7b",
+   "held_by_closest": 0.0455
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3914",
+   "ngrams": 65,
+   "shared_ngrams": 3,
+   "most_documents": 11,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5a740f90-6e97-46dc-92d4-52b85f911e6a",
+   "held_by_closest": 0.0308
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3915",
+   "ngrams": 99,
+   "shared_ngrams": 6,
+   "most_documents": 12,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_bddfffad-2b9f-439e-8648-fbea9e83dc0b",
+   "held_by_closest": 0.0404
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3917",
+   "ngrams": 55,
+   "shared_ngrams": 2,
+   "most_documents": 11,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5a740f90-6e97-46dc-92d4-52b85f911e6a",
+   "held_by_closest": 0.0364
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3922",
+   "ngrams": 46,
+   "shared_ngrams": 3,
+   "most_documents": 324,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_79356",
+   "held_by_closest": 0.0435
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3924",
+   "ngrams": 128,
+   "shared_ngrams": 4,
+   "most_documents": 22,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_53944",
+   "held_by_closest": 0.0156
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3925",
+   "ngrams": 63,
+   "shared_ngrams": 2,
+   "most_documents": 11,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5a740f90-6e97-46dc-92d4-52b85f911e6a",
+   "held_by_closest": 0.0317
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3926",
+   "ngrams": 96,
+   "shared_ngrams": 1,
+   "most_documents": 9,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_1e1054e3-e02d-4503-b102-8bb3c20c1646",
+   "held_by_closest": 0.0104
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3927",
+   "ngrams": 41,
+   "shared_ngrams": 7,
+   "most_documents": 292,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_27994",
+   "held_by_closest": 0.122
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3928",
+   "ngrams": 155,
+   "shared_ngrams": 3,
+   "most_documents": 52,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_10027",
+   "held_by_closest": 0.0129
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3931",
+   "ngrams": 34,
+   "shared_ngrams": 1,
+   "most_documents": 323,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_23104",
+   "held_by_closest": 0.0294
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3932",
+   "ngrams": 41,
+   "shared_ngrams": 1,
+   "most_documents": 15,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_104490",
+   "held_by_closest": 0.0244
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3934",
+   "ngrams": 47,
+   "shared_ngrams": 2,
+   "most_documents": 36,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_ab54cab9-e37a-4135-b3d9-918f4e590419",
+   "held_by_closest": 0.0213
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3936",
+   "ngrams": 38,
+   "shared_ngrams": 4,
+   "most_documents": 35,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_cd969f31-f873-4745-af5e-3870185236cc",
+   "held_by_closest": 0.0263
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3937",
+   "ngrams": 73,
+   "shared_ngrams": 9,
+   "most_documents": 324,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_2bf2b7d5-02a8-40c6-82a8-1001125d26b0",
+   "held_by_closest": 0.0548
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3938",
+   "ngrams": 106,
+   "shared_ngrams": 6,
+   "most_documents": 17,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5fd8b809-da34-4e24-86f1-4a0c7dd874fa",
+   "held_by_closest": 0.0283
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3939",
+   "ngrams": 122,
+   "shared_ngrams": 2,
+   "most_documents": 91,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_58692840-f25d-4db5-8eb3-3ca7f6ecdc0e",
+   "held_by_closest": 0.0164
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3942",
+   "ngrams": 83,
+   "shared_ngrams": 12,
+   "most_documents": 50,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_45221",
+   "held_by_closest": 0.0964
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3943",
+   "ngrams": 64,
+   "shared_ngrams": 1,
+   "most_documents": 3,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_68361",
+   "held_by_closest": 0.0156
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3948",
+   "ngrams": 131,
+   "shared_ngrams": 7,
+   "most_documents": 65,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_99091",
+   "held_by_closest": 0.0305
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3951",
+   "ngrams": 152,
+   "shared_ngrams": 1,
+   "most_documents": 7,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_81290",
+   "held_by_closest": 0.0066
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3952",
+   "ngrams": 104,
+   "shared_ngrams": 11,
+   "most_documents": 286,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_15701",
+   "held_by_closest": 0.0481
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3953",
+   "ngrams": 93,
+   "shared_ngrams": 7,
+   "most_documents": 32,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_bddfffad-2b9f-439e-8648-fbea9e83dc0b",
+   "held_by_closest": 0.043
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3954",
+   "ngrams": 56,
+   "shared_ngrams": 3,
+   "most_documents": 93,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_6924b244-8437-45d5-a667-85a7f6451ad3",
+   "held_by_closest": 0.0357
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3955",
+   "ngrams": 61,
+   "shared_ngrams": 1,
+   "most_documents": 93,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_a458eb92-4c1f-488c-bf13-7a9e087b8872",
+   "held_by_closest": 0.0164
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3956",
+   "ngrams": 55,
+   "shared_ngrams": 2,
+   "most_documents": 11,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5a740f90-6e97-46dc-92d4-52b85f911e6a",
+   "held_by_closest": 0.0364
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3957",
+   "ngrams": 55,
+   "shared_ngrams": 2,
+   "most_documents": 11,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5a740f90-6e97-46dc-92d4-52b85f911e6a",
+   "held_by_closest": 0.0364
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3959",
+   "ngrams": 44,
+   "shared_ngrams": 5,
+   "most_documents": 493,
+   "closest_document": "OpenThoughts3-full-filtered-math-decontam-v2_344737",
+   "held_by_closest": 0.0909
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3960",
+   "ngrams": 63,
+   "shared_ngrams": 1,
+   "most_documents": 22,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_fb10a181-a857-4304-bf3e-ea151089dccd",
+   "held_by_closest": 0.0159
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3961",
+   "ngrams": 132,
+   "shared_ngrams": 7,
+   "most_documents": 280,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_70085",
+   "held_by_closest": 0.0455
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3962",
+   "ngrams": 48,
+   "shared_ngrams": 7,
+   "most_documents": 52,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_2bf2b7d5-02a8-40c6-82a8-1001125d26b0",
+   "held_by_closest": 0.0833
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3963",
+   "ngrams": 104,
+   "shared_ngrams": 14,
+   "most_documents": 257,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_31d5fc26-20e8-404b-a331-8342e7dffadd",
+   "held_by_closest": 0.0769
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3965",
+   "ngrams": 139,
+   "shared_ngrams": 3,
+   "most_documents": 113,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_c9f550bb-781e-4e6e-9553-1dfe4a661887",
+   "held_by_closest": 0.0216
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3969",
+   "ngrams": 48,
+   "shared_ngrams": 3,
+   "most_documents": 52,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_db1b1cb4-dbd5-433f-9b7b-2e9ba1506e5b",
+   "held_by_closest": 0.0625
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3970",
+   "ngrams": 118,
+   "shared_ngrams": 5,
+   "most_documents": 113,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_c9f550bb-781e-4e6e-9553-1dfe4a661887",
+   "held_by_closest": 0.0254
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3971",
+   "ngrams": 90,
+   "shared_ngrams": 2,
+   "most_documents": 6,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_51282",
+   "held_by_closest": 0.0222
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3974",
+   "ngrams": 93,
+   "shared_ngrams": 1,
+   "most_documents": 16,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_db1b1cb4-dbd5-433f-9b7b-2e9ba1506e5b",
+   "held_by_closest": 0.0108
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3976",
+   "ngrams": 99,
+   "shared_ngrams": 3,
+   "most_documents": 16,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_19399",
+   "held_by_closest": 0.0101
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3977",
+   "ngrams": 221,
+   "shared_ngrams": 6,
+   "most_documents": 22,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_95991",
+   "held_by_closest": 0.0136
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3978",
+   "ngrams": 21,
+   "shared_ngrams": 1,
+   "most_documents": 11,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5e9a43d8-1d87-45a3-9cce-57d76d139450",
+   "held_by_closest": 0.0476
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3979",
+   "ngrams": 41,
+   "shared_ngrams": 6,
+   "most_documents": 12,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_bddfffad-2b9f-439e-8648-fbea9e83dc0b",
+   "held_by_closest": 0.0976
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3980",
+   "ngrams": 82,
+   "shared_ngrams": 7,
+   "most_documents": 324,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_106397",
+   "held_by_closest": 0.0244
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3981",
+   "ngrams": 112,
+   "shared_ngrams": 11,
+   "most_documents": 415,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_60132",
+   "held_by_closest": 0.0536
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3982",
+   "ngrams": 55,
+   "shared_ngrams": 2,
+   "most_documents": 5,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_42e2beee-4fec-4948-9830-45c94e81c339",
+   "held_by_closest": 0.0182
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3983",
+   "ngrams": 43,
+   "shared_ngrams": 8,
+   "most_documents": 61,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_100172",
+   "held_by_closest": 0.1163
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3984",
+   "ngrams": 130,
+   "shared_ngrams": 4,
+   "most_documents": 39,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5a740f90-6e97-46dc-92d4-52b85f911e6a",
+   "held_by_closest": 0.0154
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3985",
+   "ngrams": 14,
+   "shared_ngrams": 1,
+   "most_documents": 1,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_37816",
+   "held_by_closest": 0.0714
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3986",
+   "ngrams": 23,
+   "shared_ngrams": 2,
+   "most_documents": 3,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_14665",
+   "held_by_closest": 0.0435
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3987",
+   "ngrams": 120,
+   "shared_ngrams": 10,
+   "most_documents": 52,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_60132",
+   "held_by_closest": 0.05
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3988",
+   "ngrams": 104,
+   "shared_ngrams": 5,
+   "most_documents": 11,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_38785",
+   "held_by_closest": 0.0288
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3992",
+   "ngrams": 44,
+   "shared_ngrams": 1,
+   "most_documents": 2,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_14635",
+   "held_by_closest": 0.0227
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3994",
+   "ngrams": 108,
+   "shared_ngrams": 10,
+   "most_documents": 23,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_60132",
+   "held_by_closest": 0.0556
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3996",
+   "ngrams": 71,
+   "shared_ngrams": 1,
+   "most_documents": 9,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_8c0ebab9-5347-4908-9454-3fbd86c56c47",
+   "held_by_closest": 0.0141
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3997",
+   "ngrams": 36,
+   "shared_ngrams": 3,
+   "most_documents": 5,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_107821",
+   "held_by_closest": 0.0833
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3998",
+   "ngrams": 111,
+   "shared_ngrams": 9,
+   "most_documents": 280,
+   "closest_document": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2_74049",
+   "held_by_closest": 0.0631
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_3999",
+   "ngrams": 124,
+   "shared_ngrams": 4,
+   "most_documents": 108,
+   "closest_document": "if_qwq_reasoning_verified_filtered_decontam_v2_18026",
+   "held_by_closest": 0.0242
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4000",
+   "ngrams": 26,
+   "shared_ngrams": 1,
+   "most_documents": 20,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_b692a965-7ece-4ac7-ad9e-eb55a78ea4f5",
+   "held_by_closest": 0.0385
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4002",
+   "ngrams": 79,
+   "shared_ngrams": 9,
+   "most_documents": 141,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_60132",
+   "held_by_closest": 0.0759
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4003",
+   "ngrams": 216,
+   "shared_ngrams": 7,
+   "most_documents": 257,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_f673ae35-b5c6-4771-9696-dde70473f436",
+   "held_by_closest": 0.0139
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4006",
+   "ngrams": 38,
+   "shared_ngrams": 2,
+   "most_documents": 18,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_71896",
+   "held_by_closest": 0.0263
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4008",
+   "ngrams": 164,
+   "shared_ngrams": 1,
+   "most_documents": 12,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_daf35728-967a-4f29-813c-0b08218e6451",
+   "held_by_closest": 0.0061
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4010",
+   "ngrams": 32,
+   "shared_ngrams": 1,
+   "most_documents": 8,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_d98b275d-debc-49b0-af28-297cf93a1a5f",
+   "held_by_closest": 0.0312
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4011",
+   "ngrams": 74,
+   "shared_ngrams": 1,
+   "most_documents": 16,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_db1b1cb4-dbd5-433f-9b7b-2e9ba1506e5b",
+   "held_by_closest": 0.0135
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4013",
+   "ngrams": 74,
+   "shared_ngrams": 1,
+   "most_documents": 16,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_db1b1cb4-dbd5-433f-9b7b-2e9ba1506e5b",
+   "held_by_closest": 0.0135
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4015",
+   "ngrams": 143,
+   "shared_ngrams": 11,
+   "most_documents": 23,
+   "closest_document": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2_34484",
+   "held_by_closest": 0.035
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4016",
+   "ngrams": 93,
+   "shared_ngrams": 2,
+   "most_documents": 9,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_83817",
+   "held_by_closest": 0.0108
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4017",
+   "ngrams": 103,
+   "shared_ngrams": 7,
+   "most_documents": 12,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5a740f90-6e97-46dc-92d4-52b85f911e6a",
+   "held_by_closest": 0.0291
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4020",
+   "ngrams": 96,
+   "shared_ngrams": 4,
+   "most_documents": 57,
+   "closest_document": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2_72065",
+   "held_by_closest": 0.0104
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4021",
+   "ngrams": 64,
+   "shared_ngrams": 14,
+   "most_documents": 324,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_94beb857-0888-4040-8c29-98a0a67137cb",
+   "held_by_closest": 0.0781
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4023",
+   "ngrams": 147,
+   "shared_ngrams": 4,
+   "most_documents": 57,
+   "closest_document": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2_72065",
+   "held_by_closest": 0.0068
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4024",
+   "ngrams": 94,
+   "shared_ngrams": 1,
+   "most_documents": 8,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_816ba6ff-7e67-43ec-9c2b-b08da2afd715",
+   "held_by_closest": 0.0106
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4026",
+   "ngrams": 144,
+   "shared_ngrams": 1,
+   "most_documents": 27,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_66743280-566c-4691-9136-cdbebdef379f",
+   "held_by_closest": 0.0069
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4027",
+   "ngrams": 119,
+   "shared_ngrams": 4,
+   "most_documents": 57,
+   "closest_document": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2_72065",
+   "held_by_closest": 0.0084
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4030",
+   "ngrams": 47,
+   "shared_ngrams": 5,
+   "most_documents": 323,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_966d965f-0a85-4b1e-9ea1-00afd1e32f7b",
+   "held_by_closest": 0.0851
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4031",
+   "ngrams": 72,
+   "shared_ngrams": 3,
+   "most_documents": 16,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_df7fe46a-06d7-4428-804c-85012882b61d",
+   "held_by_closest": 0.0278
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4033",
+   "ngrams": 65,
+   "shared_ngrams": 4,
+   "most_documents": 52,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_2bf2b7d5-02a8-40c6-82a8-1001125d26b0",
+   "held_by_closest": 0.0615
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4036",
+   "ngrams": 139,
+   "shared_ngrams": 22,
+   "most_documents": 280,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_44956",
+   "held_by_closest": 0.0576
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4040",
+   "ngrams": 82,
+   "shared_ngrams": 4,
+   "most_documents": 52,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_db1b1cb4-dbd5-433f-9b7b-2e9ba1506e5b",
+   "held_by_closest": 0.0366
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4041",
+   "ngrams": 77,
+   "shared_ngrams": 4,
+   "most_documents": 52,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_db1b1cb4-dbd5-433f-9b7b-2e9ba1506e5b",
+   "held_by_closest": 0.039
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4043",
+   "ngrams": 93,
+   "shared_ngrams": 6,
+   "most_documents": 402,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_6effa269-86f1-4c81-b91e-0b06a12e84a4",
+   "held_by_closest": 0.0645
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4044",
+   "ngrams": 82,
+   "shared_ngrams": 1,
+   "most_documents": 11,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5e9a43d8-1d87-45a3-9cce-57d76d139450",
+   "held_by_closest": 0.0122
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4046",
+   "ngrams": 154,
+   "shared_ngrams": 13,
+   "most_documents": 16,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5fd8b809-da34-4e24-86f1-4a0c7dd874fa",
+   "held_by_closest": 0.026
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4049",
+   "ngrams": 65,
+   "shared_ngrams": 3,
+   "most_documents": 6,
+   "closest_document": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_6808",
+   "held_by_closest": 0.0462
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4051",
+   "ngrams": 31,
+   "shared_ngrams": 1,
+   "most_documents": 16,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_db1b1cb4-dbd5-433f-9b7b-2e9ba1506e5b",
+   "held_by_closest": 0.0323
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4053",
+   "ngrams": 42,
+   "shared_ngrams": 2,
+   "most_documents": 324,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_64946",
+   "held_by_closest": 0.0476
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4054",
+   "ngrams": 59,
+   "shared_ngrams": 5,
+   "most_documents": 43,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5a740f90-6e97-46dc-92d4-52b85f911e6a",
+   "held_by_closest": 0.0339
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4055",
+   "ngrams": 59,
+   "shared_ngrams": 5,
+   "most_documents": 43,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5a740f90-6e97-46dc-92d4-52b85f911e6a",
+   "held_by_closest": 0.0339
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4056",
+   "ngrams": 59,
+   "shared_ngrams": 4,
+   "most_documents": 36,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_111713",
+   "held_by_closest": 0.0508
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4057",
+   "ngrams": 72,
+   "shared_ngrams": 4,
+   "most_documents": 36,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_111713",
+   "held_by_closest": 0.0417
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4058",
+   "ngrams": 90,
+   "shared_ngrams": 4,
+   "most_documents": 12,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5a740f90-6e97-46dc-92d4-52b85f911e6a",
+   "held_by_closest": 0.0222
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4059",
+   "ngrams": 75,
+   "shared_ngrams": 2,
+   "most_documents": 11,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5a740f90-6e97-46dc-92d4-52b85f911e6a",
+   "held_by_closest": 0.0267
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4063",
+   "ngrams": 53,
+   "shared_ngrams": 4,
+   "most_documents": 52,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_2bf2b7d5-02a8-40c6-82a8-1001125d26b0",
+   "held_by_closest": 0.0755
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4064",
+   "ngrams": 53,
+   "shared_ngrams": 4,
+   "most_documents": 52,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_2bf2b7d5-02a8-40c6-82a8-1001125d26b0",
+   "held_by_closest": 0.0755
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4070",
+   "ngrams": 89,
+   "shared_ngrams": 1,
+   "most_documents": 402,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_44668",
+   "held_by_closest": 0.0112
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4071",
+   "ngrams": 133,
+   "shared_ngrams": 12,
+   "most_documents": 322,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_18287",
+   "held_by_closest": 0.0301
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4072",
+   "ngrams": 64,
+   "shared_ngrams": 2,
+   "most_documents": 6,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_66469",
+   "held_by_closest": 0.0312
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4074",
+   "ngrams": 61,
+   "shared_ngrams": 4,
+   "most_documents": 52,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_db1b1cb4-dbd5-433f-9b7b-2e9ba1506e5b",
+   "held_by_closest": 0.0656
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4075",
+   "ngrams": 54,
+   "shared_ngrams": 4,
+   "most_documents": 52,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_2bf2b7d5-02a8-40c6-82a8-1001125d26b0",
+   "held_by_closest": 0.0741
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4076",
+   "ngrams": 54,
+   "shared_ngrams": 4,
+   "most_documents": 52,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_2bf2b7d5-02a8-40c6-82a8-1001125d26b0",
+   "held_by_closest": 0.0741
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4078",
+   "ngrams": 54,
+   "shared_ngrams": 20,
+   "most_documents": 881,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_b8a21533-1346-454f-a923-af9024d82f9d",
+   "held_by_closest": 0.2407
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4079",
+   "ngrams": 76,
+   "shared_ngrams": 2,
+   "most_documents": 1062,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_17af4821-602a-43a4-804a-57a5239ef83c",
+   "held_by_closest": 0.0263
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4081",
+   "ngrams": 98,
+   "shared_ngrams": 2,
+   "most_documents": 1062,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_17af4821-602a-43a4-804a-57a5239ef83c",
+   "held_by_closest": 0.0204
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4083",
+   "ngrams": 100,
+   "shared_ngrams": 1,
+   "most_documents": 31,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_33184cc7-c9a1-4855-b9f6-2f5ca285f544",
+   "held_by_closest": 0.01
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4084",
+   "ngrams": 106,
+   "shared_ngrams": 5,
+   "most_documents": 35,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_3c40e263-f391-43aa-9330-17525bcf21a5",
+   "held_by_closest": 0.0283
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4085",
+   "ngrams": 226,
+   "shared_ngrams": 18,
+   "most_documents": 53,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_45113",
+   "held_by_closest": 0.0265
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4086",
+   "ngrams": 78,
+   "shared_ngrams": 2,
+   "most_documents": 5,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_63592",
+   "held_by_closest": 0.0256
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4088",
+   "ngrams": 77,
+   "shared_ngrams": 3,
+   "most_documents": 11,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5a740f90-6e97-46dc-92d4-52b85f911e6a",
+   "held_by_closest": 0.026
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4089",
+   "ngrams": 38,
+   "shared_ngrams": 1,
+   "most_documents": 16,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_db1b1cb4-dbd5-433f-9b7b-2e9ba1506e5b",
+   "held_by_closest": 0.0263
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4090",
+   "ngrams": 77,
+   "shared_ngrams": 10,
+   "most_documents": 402,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_13178",
+   "held_by_closest": 0.1039
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4091",
+   "ngrams": 77,
+   "shared_ngrams": 10,
+   "most_documents": 402,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_13178",
+   "held_by_closest": 0.1039
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4092",
+   "ngrams": 59,
+   "shared_ngrams": 3,
+   "most_documents": 112,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_36273",
+   "held_by_closest": 0.0339
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4093",
+   "ngrams": 44,
+   "shared_ngrams": 13,
+   "most_documents": 15,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_bddfffad-2b9f-439e-8648-fbea9e83dc0b",
+   "held_by_closest": 0.0909
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4094",
+   "ngrams": 86,
+   "shared_ngrams": 1,
+   "most_documents": 24,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_e48d00ff-6f8d-407e-b5e8-73876a0665cd",
+   "held_by_closest": 0.0116
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4095",
+   "ngrams": 86,
+   "shared_ngrams": 1,
+   "most_documents": 24,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_e48d00ff-6f8d-407e-b5e8-73876a0665cd",
+   "held_by_closest": 0.0116
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4097",
+   "ngrams": 66,
+   "shared_ngrams": 1,
+   "most_documents": 11,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5e9a43d8-1d87-45a3-9cce-57d76d139450",
+   "held_by_closest": 0.0152
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4099",
+   "ngrams": 134,
+   "shared_ngrams": 3,
+   "most_documents": 11,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5a740f90-6e97-46dc-92d4-52b85f911e6a",
+   "held_by_closest": 0.0149
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4100",
+   "ngrams": 116,
+   "shared_ngrams": 7,
+   "most_documents": 51,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_a7080bb3-3e61-4d4f-8b6b-d9dd62377ac0",
+   "held_by_closest": 0.0259
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4102",
+   "ngrams": 40,
+   "shared_ngrams": 6,
+   "most_documents": 93,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_e730aa99-a4bc-415c-84d9-fe5ecfeee5ac",
+   "held_by_closest": 0.1
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4103",
+   "ngrams": 103,
+   "shared_ngrams": 1,
+   "most_documents": 1,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_59244",
+   "held_by_closest": 0.0097
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4104",
+   "ngrams": 40,
+   "shared_ngrams": 6,
+   "most_documents": 93,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_e730aa99-a4bc-415c-84d9-fe5ecfeee5ac",
+   "held_by_closest": 0.1
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4105",
+   "ngrams": 46,
+   "shared_ngrams": 6,
+   "most_documents": 44,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_97189",
+   "held_by_closest": 0.1304
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4106",
+   "ngrams": 70,
+   "shared_ngrams": 4,
+   "most_documents": 23,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_a4059c18-8d77-403f-a808-f0a99ba48830",
+   "held_by_closest": 0.0571
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4108",
+   "ngrams": 156,
+   "shared_ngrams": 4,
+   "most_documents": 27,
+   "closest_document": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2_72065",
+   "held_by_closest": 0.0064
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4111",
+   "ngrams": 30,
+   "shared_ngrams": 2,
+   "most_documents": 11,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_95e63a19-0f40-4cbd-8d95-8b72b469c1e7",
+   "held_by_closest": 0.0333
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4112",
+   "ngrams": 146,
+   "shared_ngrams": 2,
+   "most_documents": 20,
+   "closest_document": "OpenThoughts3-full-filtered-code-subsampled-decontam-v2_20562",
+   "held_by_closest": 0.0068
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4113",
+   "ngrams": 108,
+   "shared_ngrams": 5,
+   "most_documents": 78,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_111411",
+   "held_by_closest": 0.0278
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4114",
+   "ngrams": 30,
+   "shared_ngrams": 2,
+   "most_documents": 11,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_95e63a19-0f40-4cbd-8d95-8b72b469c1e7",
+   "held_by_closest": 0.0333
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4116",
+   "ngrams": 169,
+   "shared_ngrams": 2,
+   "most_documents": 3,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_34048",
+   "held_by_closest": 0.0118
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4117",
+   "ngrams": 71,
+   "shared_ngrams": 16,
+   "most_documents": 280,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_70085",
+   "held_by_closest": 0.0986
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4118",
+   "ngrams": 91,
+   "shared_ngrams": 5,
+   "most_documents": 41,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5a740f90-6e97-46dc-92d4-52b85f911e6a",
+   "held_by_closest": 0.022
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4119",
+   "ngrams": 73,
+   "shared_ngrams": 7,
+   "most_documents": 12,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_bddfffad-2b9f-439e-8648-fbea9e83dc0b",
+   "held_by_closest": 0.0548
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4120",
+   "ngrams": 55,
+   "shared_ngrams": 3,
+   "most_documents": 103,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_a8cc98a9-d231-464b-9b42-42c4b8d2f4ff",
+   "held_by_closest": 0.0364
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4121",
+   "ngrams": 121,
+   "shared_ngrams": 6,
+   "most_documents": 11,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5a740f90-6e97-46dc-92d4-52b85f911e6a",
+   "held_by_closest": 0.0165
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4122",
+   "ngrams": 233,
+   "shared_ngrams": 5,
+   "most_documents": 51,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_53944",
+   "held_by_closest": 0.0086
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4123",
+   "ngrams": 59,
+   "shared_ngrams": 8,
+   "most_documents": 38,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_56525",
+   "held_by_closest": 0.0678
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4126",
+   "ngrams": 45,
+   "shared_ngrams": 6,
+   "most_documents": 322,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_111733",
+   "held_by_closest": 0.0889
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4127",
+   "ngrams": 111,
+   "shared_ngrams": 1,
+   "most_documents": 21,
+   "closest_document": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_87309",
+   "held_by_closest": 0.009
+  },
+  {
+   "group": "leetcode",
+   "id": "leetcode_4128",
+   "ngrams": 67,
+   "shared_ngrams": 4,
+   "most_documents": 12,
+   "closest_document": "correct-python-sft-187k-x16-thoughts-filtered-decontam-v2_5a740f90-6e97-46dc-92d4-52b85f911e6a",
+   "held_by_closest": 0.0448
+  }
+ ]
+}
