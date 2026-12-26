@@ -25,7 +25,7 @@ from rapidfuzz import fuzz
 
 from ..data import DOLCI, BenchmarkItem, TrainingDocument
 from ..data.labelled_pairs import ALTERED, DISTINCT, SAME, LabelledPair, load
-from ..decon import DeconBinary, report_rows, write_eval_set, write_training_set
+from ..errors import MissingDataError
 from ..filters import S1_WORDS, FuzzyRatio, MatchingRule, PhraseAgreement, SharedNgram
 from ..filters.embedding import Encoder
 from .base import Experiment
@@ -76,13 +76,19 @@ class RealPairs(Experiment):
 
     def __init__(self, study, binary: Path | None = None) -> None:
         super().__init__(study)
-        # Beside this checkout, where the README has decon cloned.
-        self.binary = binary or Path("../decon/target/release/decon.exe")
+        # Beside this checkout by default. The README says how to build it.
+        built = Path("../decon/target/release")
+        self.binary = binary or next(
+            (p for p in (built / "decon.exe", built / "decon") if p.exists()), built / "decon"
+        )
 
     # ------------------------------------------------------------- scoring
 
     def _decon(self, name: str, documents: Sequence[str], items: Sequence[BenchmarkItem]) -> dict:
         """Whether decon links each document to its own question, at both answer settings."""
+        # Imported here because decon.py itself imports this package.
+        from ..decon import DeconBinary, report_rows, write_eval_set, write_training_set
+
         # By text, since decon reports only the first of several identical questions.
         distinct = list({item.problem: item for item in items}.values())
         position = {item.problem: i for i, item in enumerate(distinct)}
@@ -126,6 +132,8 @@ class RealPairs(Experiment):
     # ----------------------------------------------------------------- run
 
     def run(self):
+        if not self.binary.exists():
+            raise MissingDataError(f"{self.binary} is missing; build decon as the README describes")
         self.encoder = Encoder()
         pairs = load(self.study.paths.benchmarks)
         items = [as_item(pair) for pair in pairs]

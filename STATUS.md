@@ -19,7 +19,7 @@ Skipped on purpose for this cycle: a coding benchmark, a toolkit release, more f
 
 ## Rules to follow
 
-- Branch is `real-validation`, cut from `full-corpus` at `2e30c8f`. Two commits were made by the assistant before the user asked it not to, `0e5eded` (their pending work) and one after it. The user may keep or redo them. Paper build files stay untracked on purpose.
+- Branch is `real-validation`, cut from `full-corpus` at `2e30c8f` and pushed to `origin` by the user. Paper build files stay untracked on purpose.
 - **Never run git commit, push, reset, stash or clean.** At each milestone give the user a paste-ready commit command and let them run it. No AI co-author trailers, no inline git name or email.
 - Paper prose has no colons and should read as human-written. Use `\ref{}`, never typed numbers.
 - No LLM judge. The authors dropped it, so never present LLM labels as evidence.
@@ -38,11 +38,11 @@ Skipped on purpose for this cycle: a coding benchmark, a toolkit release, more f
 |---|---|---|
 | Validation on published labels | `data/labelled_pairs.py`, `experiments/real_pairs.py`, `tests/test_real_pairs.py` | done, `results/paper/real_pairs.json` |
 | Blind labelling set and tool | `annotation/`, `src/contamination_audit/annotation.py` | being built |
-| Mixture bound | `src/contamination_audit/experiments/identification.py` | being built |
-| Certification | `src/contamination_audit/experiments/certification.py` | being built |
+| Mixture bound | `experiments/identification.py`, `tests/test_identification.py` | done, `identification.json`, in the paper (matched section and appendix) |
+| Certification | `experiments/certification.py` | done, `certification.json`, in the paper (sections on combining and on the fixed rule, and appendix) |
 | Fixed pair on Nemotron | `experiments/transfer.py` | running, needs CPU embedding, about an hour |
-| Paper edits | `results/paper/acl_latex_arr.tex` | starting |
-| Register new experiments in `experiments/__init__.py` and README | | not started |
+| Paper edits | `results/paper/acl_latex_arr.tex` | labelled duplicates, mixture bound, certification, abstract, intro, related work and limitations done. Runs over 8 pages on purpose. The user said to leave it over and will decide the cuts, so do not trim. Missing the Nemotron sentence (section on the fixed rule) and a final number audit |
+| Register new experiments | `experiments/__init__.py`, `README.md` | done, except the annotation tool |
 
 ## Facts established so far
 
@@ -52,8 +52,8 @@ Skipped on purpose for this cycle: a coding benchmark, a toolkit release, more f
 - **Main new finding.** On the same questions, planted mechanical copies overstate recall on real edited duplicates (89 pairs, 46 questions, unweighted). s1 94% to 39%, OT3 98% to 49%, Tulu 3 77% to 19%, phrase 0.20 90% to 17%, fuzzy 65 74% to 56%, cosine 0.85 64% to 58%, the fixed pair 97% to 62%. The ranking of the string rules reverses, phrase 0.20 beats fuzzy 65 on planted copies and loses on real ones.
 - **Planted forms bracket real recall.** For each rule, real recall falls between its mechanical and its paraphrase recall. Report both ends.
 - **Altered problems.** The pair also flags 72 of 141 pairs whose numbers or conditions changed (51% of the sample, 14% weighted).
-- **The old "at most a fifth" claim is wrong.** Corrected upper limits on the contaminated share of flags are 33% (s1) and 38% (OT3) at perfect recall, and 41% and 49% at 80% recall.
-- **The fixed pair does not certify 2%.** 2 of 242 gives a one-sided 95% upper bound of 2.6%.
+- **Contamination allowed by the matched comparison.** Upper limits on the contaminated share of flags are 33% (s1) and 39% (OT3) at recall 1.0, and 41% and 49% at 0.8. At 0.6 the data rule nothing out. The older "at most a fifth" claim is wrong.
+- **The fixed pair does not certify 2% on competitions.** 2 of 242 gives a one-sided 95% upper bound of 2.6%. 0 of 159 research controls gives 1.9%. With 69 clean tuning items even zero flags only certify 4.2%, so the 2% tuning budget could never be certified. Requiring the bound to stay within 10% works for cosine (2.6% test FP).
 
 ## Needs a human
 

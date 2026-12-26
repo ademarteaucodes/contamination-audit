@@ -1,0 +1,2117 @@
+{
+ "confidence": 0.95,
+ "published": {
+  "s1-8gram-word": {
+   "all": {
+    "flagged": 56,
+    "n": 280,
+    "pct": 20.0,
+    "upper_pct": 24.341220596523794
+   },
+   "competition": {
+    "flagged": 37,
+    "n": 69,
+    "pct": 53.6231884057971,
+    "upper_pct": 63.94883338456481
+   },
+   "research": {
+    "flagged": 19,
+    "n": 211,
+    "pct": 9.004739336492891,
+    "upper_pct": 12.932855330665571
+   }
+  },
+  "ot3-13gram-qwen-or-fuzz75": {
+   "all": {
+    "flagged": 64,
+    "n": 280,
+    "pct": 22.857142857142858,
+    "upper_pct": 27.369062400475542
+   },
+   "competition": {
+    "flagged": 38,
+    "n": 69,
+    "pct": 55.072463768115945,
+    "upper_pct": 65.3255862003927
+   },
+   "research": {
+    "flagged": 26,
+    "n": 211,
+    "pct": 12.322274881516588,
+    "upper_pct": 16.683926742000253
+   }
+  },
+  "ot114k-fuzz95": {
+   "all": {
+    "flagged": 0,
+    "n": 280,
+    "pct": 0.0,
+    "upper_pct": 1.0642012638938154
+   },
+   "competition": {
+    "flagged": 0,
+    "n": 69,
+    "pct": 0.0,
+    "upper_pct": 4.248741054859373
+   },
+   "research": {
+    "flagged": 0,
+    "n": 211,
+    "pct": 0.0,
+    "upper_pct": 1.4097470064807778
+   }
+  },
+  "tulu3-8gram-50pct": {
+   "all": {
+    "flagged": 1,
+    "n": 280,
+    "pct": 0.35714285714285715,
+    "upper_pct": 1.6829526048082633
+   },
+   "competition": {
+    "flagged": 1,
+    "n": 69,
+    "pct": 1.4492753623188406,
+    "upper_pct": 6.691432889533289
+   },
+   "research": {
+    "flagged": 0,
+    "n": 211,
+    "pct": 0.0,
+    "upper_pct": 1.4097470064807778
+   }
+  },
+  "decon": {
+   "all": {
+    "flagged": 0,
+    "n": 280,
+    "pct": 0.0,
+    "upper_pct": 1.0642012638938154
+   },
+   "competition": {
+    "flagged": 0,
+    "n": 69,
+    "pct": 0.0,
+    "upper_pct": 4.248741054859373
+   },
+   "research": {
+    "flagged": 0,
+    "n": 211,
+    "pct": 0.0,
+    "upper_pct": 1.4097470064807778
+   }
+  }
+ },
+ "fixed_pair": {
+  "held_out": {
+   "tulu_competition": {
+    "flagged": 2,
+    "n": 242,
+    "pct": 0.8264462809917356,
+    "upper_pct": 2.5785731068244333
+   },
+   "dolci_research": {
+    "flagged": 0,
+    "n": 159,
+    "pct": 0.0,
+    "upper_pct": 1.86646997586608
+   }
+  },
+  "chose_the_pair": {
+   "tulu_competition": {
+    "flagged": 3,
+    "n": 69,
+    "pct": 4.3478260869565215,
+    "upper_pct": 10.855291465738336
+   },
+   "dolci_all": {
+    "flagged": 3,
+    "n": 280,
+    "pct": 1.0714285714285714,
+    "upper_pct": 2.745735128650507
+   },
+   "dolci_competition": {
+    "flagged": 3,
+    "n": 69,
+    "pct": 4.3478260869565215,
+    "upper_pct": 10.855291465738336
+   },
+   "dolci_research": {
+    "flagged": 0,
+    "n": 211,
+    "pct": 0.0,
+    "upper_pct": 1.4097470064807778
+   }
+  }
+ },
+ "controls_needed": {
+  "0.05": 59,
+  "0.02": 149,
+  "0.01": 299,
+  "0.005": 598
+ },
+ "selection": {
+  "splits": 200,
+  "tune_clean": 69,
+  "tune_clean_by_kind": {
+   "competition": {
+    "n": 17,
+    "upper_pct_at_zero_flags": 16.156611126074004
+   },
+   "research": {
+    "n": 52,
+    "upper_pct_at_zero_flags": 5.598218012623546
+   }
+  },
+  "test_clean": 73,
+  "test_half": 142,
+  "pool": 280,
+  "feasibility": {
+   "string": {
+    "bound": {
+     "tests": 1,
+     "upper_pct_at_zero_flags": 4.248741054859373,
+     "controls_needed": {
+      "0.02": 149,
+      "0.05": 59,
+      "0.1": 29
+     },
+     "most_flags_allowed": {
+      "0.02": null,
+      "0.05": 0,
+      "0.1": 2
+     }
+    },
+    "bonferroni": {
+     "tests": 14,
+     "upper_pct_at_zero_flags": 7.841808935288874,
+     "controls_needed": {
+      "0.02": 279,
+      "0.05": 110,
+      "0.1": 54
+     },
+     "most_flags_allowed": {
+      "0.02": null,
+      "0.05": null,
+      "0.1": 0
+     }
+    },
+    "fixed_sequence": {
+     "tests": 4,
+     "upper_pct_at_zero_flags": 6.153304346927335,
+     "controls_needed": {
+      "0.02": 217,
+      "0.05": 86,
+      "0.1": 42
+     },
+     "most_flags_allowed": {
+      "0.02": null,
+      "0.05": null,
+      "0.1": 1
+     }
+    }
+   },
+   "embedding": {
+    "bound": {
+     "tests": 1,
+     "upper_pct_at_zero_flags": 4.248741054859373,
+     "controls_needed": {
+      "0.02": 149,
+      "0.05": 59,
+      "0.1": 29
+     },
+     "most_flags_allowed": {
+      "0.02": null,
+      "0.05": 0,
+      "0.1": 2
+     }
+    },
+    "bonferroni": {
+     "tests": 8,
+     "upper_pct_at_zero_flags": 7.091332353681845,
+     "controls_needed": {
+      "0.02": 252,
+      "0.05": 99,
+      "0.1": 49
+     },
+     "most_flags_allowed": {
+      "0.02": null,
+      "0.05": null,
+      "0.1": 1
+     }
+    },
+    "fixed_sequence": {
+     "tests": 1,
+     "upper_pct_at_zero_flags": 4.248741054859373,
+     "controls_needed": {
+      "0.02": 149,
+      "0.05": 59,
+      "0.1": 29
+     },
+     "most_flags_allowed": {
+      "0.02": null,
+      "0.05": 0,
+      "0.1": 2
+     }
+    }
+   },
+   "combined": {
+    "bound": {
+     "tests": 1,
+     "upper_pct_at_zero_flags": 4.248741054859373,
+     "controls_needed": {
+      "0.02": 149,
+      "0.05": 59,
+      "0.1": 29
+     },
+     "most_flags_allowed": {
+      "0.02": null,
+      "0.05": 0,
+      "0.1": 2
+     }
+    },
+    "bonferroni": {
+     "tests": 112,
+     "upper_pct_at_zero_flags": 10.57773193955791,
+     "controls_needed": {
+      "0.02": 382,
+      "0.05": 151,
+      "0.1": 74
+     },
+     "most_flags_allowed": {
+      "0.02": null,
+      "0.05": null,
+      "0.1": null
+     }
+    },
+    "fixed_sequence": {
+     "tests": 14,
+     "upper_pct_at_zero_flags": 7.841808935288874,
+     "controls_needed": {
+      "0.02": 279,
+      "0.05": 110,
+      "0.1": 54
+     },
+     "most_flags_allowed": {
+      "0.02": null,
+      "0.05": null,
+      "0.1": 0
+     }
+    }
+   }
+  },
+  "limits": {
+   "0.02": {
+    "string": {
+     "rate": {
+      "splits_with_a_choice": 200,
+      "chosen": {
+       "phrase 0.20 + -": 118,
+       "word n=13 + -": 25,
+       "phrase 0.10 + -": 19,
+       "qwen n=20 + -": 16,
+       "fuzz 65 + -": 8,
+       "fuzz 70 + -": 6,
+       "word n=15 + -": 5,
+       "word n=10 + -": 3
+      },
+      "test_fp": {
+       "mean": 2.102739726027397,
+       "low": 0.0,
+       "high": 8.21917808219178
+      },
+      "pool_fp": {
+       "mean": 1.810714285714286,
+       "low": 0.7142857142857143,
+       "high": 5.0
+      },
+      "pool_competition_fp": {
+       "mean": 7.166666666666668,
+       "low": 2.898550724637681,
+       "high": 18.84057971014493
+      },
+      "over_limit": {
+       "test_clean": 69,
+       "test_half": 71,
+       "pool": 71
+      },
+      "test_recall": {
+       "verbatim": {
+        "mean": 99.81884057971016,
+        "low": 98.55072463768117,
+        "high": 100.0
+       },
+       "with_answer": {
+        "mean": 99.81884057971016,
+        "low": 98.55072463768117,
+        "high": 100.0
+       },
+       "retypeset": {
+        "mean": 56.79710144927536,
+        "low": 37.68115942028986,
+        "high": 100.0
+       },
+       "stem": {
+        "mean": 92.33333333333334,
+        "low": 10.108695652173914,
+        "high": 100.0
+       },
+       "in_conversation": {
+        "mean": 96.28985507246378,
+        "low": 46.3768115942029,
+        "high": 100.0
+       },
+       "paraphrase": {
+        "mean": 1.9202898550724639,
+        "low": 0.0,
+        "high": 18.87681159420291
+       },
+       "paraphrase_free": {
+        "mean": 0.2536231884057971,
+        "low": 0.0,
+        "high": 2.898550724637681
+       }
+      }
+     },
+     "bound": {
+      "splits_with_a_choice": 0,
+      "chosen": {},
+      "test_fp": null,
+      "pool_fp": null,
+      "pool_competition_fp": null,
+      "over_limit": {
+       "test_clean": 0,
+       "test_half": 0,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": null,
+       "with_answer": null,
+       "retypeset": null,
+       "stem": null,
+       "in_conversation": null,
+       "paraphrase": null,
+       "paraphrase_free": null
+      }
+     },
+     "bonferroni": {
+      "splits_with_a_choice": 0,
+      "chosen": {},
+      "test_fp": null,
+      "pool_fp": null,
+      "pool_competition_fp": null,
+      "over_limit": {
+       "test_clean": 0,
+       "test_half": 0,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": null,
+       "with_answer": null,
+       "retypeset": null,
+       "stem": null,
+       "in_conversation": null,
+       "paraphrase": null,
+       "paraphrase_free": null
+      }
+     },
+     "fixed_sequence": {
+      "splits_with_a_choice": 0,
+      "chosen": {},
+      "test_fp": null,
+      "pool_fp": null,
+      "pool_competition_fp": null,
+      "over_limit": {
+       "test_clean": 0,
+       "test_half": 0,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": null,
+       "with_answer": null,
+       "retypeset": null,
+       "stem": null,
+       "in_conversation": null,
+       "paraphrase": null,
+       "paraphrase_free": null
+      }
+     }
+    },
+    "embedding": {
+     "rate": {
+      "splits_with_a_choice": 200,
+      "chosen": {
+       "- + 0.85": 136,
+       "- + 0.8": 62,
+       "- + 0.75": 2
+      },
+      "test_fp": {
+       "mean": 1.4315068493150682,
+       "low": 0.0,
+       "high": 6.8493150684931505
+      },
+      "pool_fp": {
+       "mean": 1.1964285714285716,
+       "low": 0.35714285714285715,
+       "high": 2.857142857142857
+      },
+      "pool_competition_fp": {
+       "mean": 4.855072463768116,
+       "low": 1.4492753623188406,
+       "high": 11.594202898550725
+      },
+      "over_limit": {
+       "test_clean": 52,
+       "test_half": 62,
+       "pool": 64
+      },
+      "test_recall": {
+       "verbatim": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "with_answer": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "retypeset": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "stem": {
+        "mean": 37.73188405797102,
+        "low": 23.18840579710145,
+        "high": 60.90579710144929
+       },
+       "in_conversation": {
+        "mean": 14.1231884057971,
+        "low": 5.797101449275362,
+        "high": 24.637681159420293
+       },
+       "paraphrase": {
+        "mean": 68.7536231884058,
+        "low": 52.13768115942029,
+        "high": 91.30434782608695
+       },
+       "paraphrase_free": {
+        "mean": 26.15217391304348,
+        "low": 11.594202898550725,
+        "high": 43.47826086956522
+       }
+      }
+     },
+     "bound": {
+      "splits_with_a_choice": 0,
+      "chosen": {},
+      "test_fp": null,
+      "pool_fp": null,
+      "pool_competition_fp": null,
+      "over_limit": {
+       "test_clean": 0,
+       "test_half": 0,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": null,
+       "with_answer": null,
+       "retypeset": null,
+       "stem": null,
+       "in_conversation": null,
+       "paraphrase": null,
+       "paraphrase_free": null
+      }
+     },
+     "bonferroni": {
+      "splits_with_a_choice": 0,
+      "chosen": {},
+      "test_fp": null,
+      "pool_fp": null,
+      "pool_competition_fp": null,
+      "over_limit": {
+       "test_clean": 0,
+       "test_half": 0,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": null,
+       "with_answer": null,
+       "retypeset": null,
+       "stem": null,
+       "in_conversation": null,
+       "paraphrase": null,
+       "paraphrase_free": null
+      }
+     },
+     "fixed_sequence": {
+      "splits_with_a_choice": 0,
+      "chosen": {},
+      "test_fp": null,
+      "pool_fp": null,
+      "pool_competition_fp": null,
+      "over_limit": {
+       "test_clean": 0,
+       "test_half": 0,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": null,
+       "with_answer": null,
+       "retypeset": null,
+       "stem": null,
+       "in_conversation": null,
+       "paraphrase": null,
+       "paraphrase_free": null
+      }
+     }
+    },
+    "combined": {
+     "rate": {
+      "splits_with_a_choice": 200,
+      "chosen": {
+       "phrase 0.20 + 0.85": 98,
+       "phrase 0.20 + 0.8": 48,
+       "phrase 0.20 + 0.9": 17,
+       "word n=15 + 0.85": 11,
+       "phrase 0.10 + 0.85": 6,
+       "fuzz 70 + 0.85": 5,
+       "qwen n=20 + 0.85": 4,
+       "word n=15 + 0.8": 3,
+       "phrase 0.10 + 0.8": 3,
+       "word n=15 + 0.75": 2,
+       "word n=13 + 0.85": 1,
+       "word n=15 + 0.9": 1,
+       "fuzz 75 + 0.8": 1
+      },
+      "test_fp": {
+       "mean": 2.3904109589041096,
+       "low": 0.0,
+       "high": 8.253424657534254
+      },
+      "pool_fp": {
+       "mean": 2.0053571428571426,
+       "low": 0.7142857142857143,
+       "high": 5.39285714285715
+      },
+      "pool_competition_fp": {
+       "mean": 8.07246376811594,
+       "low": 2.898550724637681,
+       "high": 20.434782608695688
+      },
+      "over_limit": {
+       "test_clean": 85,
+       "test_half": 85,
+       "pool": 68
+      },
+      "test_recall": {
+       "verbatim": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "with_answer": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "retypeset": {
+        "mean": 99.95652173913044,
+        "low": 98.55072463768117,
+        "high": 100.0
+       },
+       "stem": {
+        "mean": 95.92028985507245,
+        "low": 53.297101449275374,
+        "high": 100.0
+       },
+       "in_conversation": {
+        "mean": 98.231884057971,
+        "low": 53.44202898550726,
+        "high": 100.0
+       },
+       "paraphrase": {
+        "mean": 65.21739130434783,
+        "low": 28.985507246376812,
+        "high": 91.30434782608695
+       },
+       "paraphrase_free": {
+        "mean": 24.27536231884058,
+        "low": 5.797101449275362,
+        "high": 42.06521739130435
+       }
+      }
+     },
+     "bound": {
+      "splits_with_a_choice": 0,
+      "chosen": {},
+      "test_fp": null,
+      "pool_fp": null,
+      "pool_competition_fp": null,
+      "over_limit": {
+       "test_clean": 0,
+       "test_half": 0,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": null,
+       "with_answer": null,
+       "retypeset": null,
+       "stem": null,
+       "in_conversation": null,
+       "paraphrase": null,
+       "paraphrase_free": null
+      }
+     },
+     "bonferroni": {
+      "splits_with_a_choice": 0,
+      "chosen": {},
+      "test_fp": null,
+      "pool_fp": null,
+      "pool_competition_fp": null,
+      "over_limit": {
+       "test_clean": 0,
+       "test_half": 0,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": null,
+       "with_answer": null,
+       "retypeset": null,
+       "stem": null,
+       "in_conversation": null,
+       "paraphrase": null,
+       "paraphrase_free": null
+      }
+     },
+     "fixed_sequence": {
+      "splits_with_a_choice": 0,
+      "chosen": {},
+      "test_fp": null,
+      "pool_fp": null,
+      "pool_competition_fp": null,
+      "over_limit": {
+       "test_clean": 0,
+       "test_half": 0,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": null,
+       "with_answer": null,
+       "retypeset": null,
+       "stem": null,
+       "in_conversation": null,
+       "paraphrase": null,
+       "paraphrase_free": null
+      }
+     }
+    }
+   },
+   "0.05": {
+    "string": {
+     "rate": {
+      "splits_with_a_choice": 200,
+      "chosen": {
+       "phrase 0.10 + -": 88,
+       "word n=10 + -": 47,
+       "qwen n=20 + -": 28,
+       "phrase 0.20 + -": 27,
+       "word n=13 + -": 6,
+       "fuzz 65 + -": 3,
+       "qwen n=15 + -": 1
+      },
+      "test_fp": {
+       "mean": 5.191780821917807,
+       "low": 0.0,
+       "high": 10.95890410958904
+      },
+      "pool_fp": {
+       "mean": 4.666071428571429,
+       "low": 0.7142857142857143,
+       "high": 6.785714285714286
+      },
+      "pool_competition_fp": {
+       "mean": 17.543478260869566,
+       "low": 2.898550724637681,
+       "high": 24.637681159420293
+      },
+      "over_limit": {
+       "test_clean": 116,
+       "test_half": 108,
+       "pool": 48
+      },
+      "test_recall": {
+       "verbatim": {
+        "mean": 99.768115942029,
+        "low": 98.55072463768117,
+        "high": 100.0
+       },
+       "with_answer": {
+        "mean": 99.768115942029,
+        "low": 98.55072463768117,
+        "high": 100.0
+       },
+       "retypeset": {
+        "mean": 67.59420289855073,
+        "low": 41.992753623188406,
+        "high": 87.02898550724639
+       },
+       "stem": {
+        "mean": 97.0217391304348,
+        "low": 89.78260869565217,
+        "high": 100.0
+       },
+       "in_conversation": {
+        "mean": 99.07246376811594,
+        "low": 97.10144927536231,
+        "high": 100.0
+       },
+       "paraphrase": {
+        "mean": 2.2971014492753623,
+        "low": 0.0,
+        "high": 8.695652173913043
+       },
+       "paraphrase_free": {
+        "mean": 0.5362318840579711,
+        "low": 0.0,
+        "high": 2.9347826086956603
+       }
+      }
+     },
+     "bound": {
+      "splits_with_a_choice": 200,
+      "chosen": {
+       "phrase 0.20 + -": 93,
+       "fuzz 70 + -": 41,
+       "fuzz 95 + -": 17,
+       "word n=15 + -": 16,
+       "fuzz 75 + -": 15,
+       "word n=13 + -": 7,
+       "fuzz 65 + -": 5,
+       "qwen n=20 + -": 4,
+       "phrase 0.10 + -": 2
+      },
+      "test_fp": {
+       "mean": 1.2191780821917808,
+       "low": 0.0,
+       "high": 5.47945205479452
+      },
+      "pool_fp": {
+       "mean": 0.9053571428571427,
+       "low": 0.0,
+       "high": 4.285714285714286
+      },
+      "pool_competition_fp": {
+       "mean": 3.659420289855072,
+       "low": 0.0,
+       "high": 17.391304347826086
+      },
+      "over_limit": {
+       "test_clean": 6,
+       "test_half": 5,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": {
+        "mean": 99.8623188405797,
+        "low": 98.55072463768117,
+        "high": 100.0
+       },
+       "with_answer": {
+        "mean": 99.42028985507248,
+        "low": 94.20289855072464,
+        "high": 100.0
+       },
+       "retypeset": {
+        "mean": 63.18115942028986,
+        "low": 24.637681159420293,
+        "high": 100.0
+       },
+       "stem": {
+        "mean": 61.88405797101449,
+        "low": 0.0,
+        "high": 100.0
+       },
+       "in_conversation": {
+        "mean": 73.1231884057971,
+        "low": 0.0,
+        "high": 100.0
+       },
+       "paraphrase": {
+        "mean": 2.8840579710144927,
+        "low": 0.0,
+        "high": 15.942028985507244
+       },
+       "paraphrase_free": {
+        "mean": 0.5217391304347825,
+        "low": 0.0,
+        "high": 2.898550724637681
+       }
+      }
+     },
+     "bonferroni": {
+      "splits_with_a_choice": 0,
+      "chosen": {},
+      "test_fp": null,
+      "pool_fp": null,
+      "pool_competition_fp": null,
+      "over_limit": {
+       "test_clean": 0,
+       "test_half": 0,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": null,
+       "with_answer": null,
+       "retypeset": null,
+       "stem": null,
+       "in_conversation": null,
+       "paraphrase": null,
+       "paraphrase_free": null
+      }
+     },
+     "fixed_sequence": {
+      "splits_with_a_choice": 0,
+      "chosen": {},
+      "test_fp": null,
+      "pool_fp": null,
+      "pool_competition_fp": null,
+      "over_limit": {
+       "test_clean": 0,
+       "test_half": 0,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": null,
+       "with_answer": null,
+       "retypeset": null,
+       "stem": null,
+       "in_conversation": null,
+       "paraphrase": null,
+       "paraphrase_free": null
+      }
+     }
+    },
+    "embedding": {
+     "rate": {
+      "splits_with_a_choice": 200,
+      "chosen": {
+       "- + 0.8": 127,
+       "- + 0.75": 49,
+       "- + 0.85": 24
+      },
+      "test_fp": {
+       "mean": 3.86986301369863,
+       "low": 0.0,
+       "high": 10.95890410958904
+      },
+      "pool_fp": {
+       "mean": 3.519642857142857,
+       "low": 0.35714285714285715,
+       "high": 6.785714285714286
+      },
+      "pool_competition_fp": {
+       "mean": 14.282608695652172,
+       "low": 1.4492753623188406,
+       "high": 27.536231884057973
+      },
+      "over_limit": {
+       "test_clean": 61,
+       "test_half": 48,
+       "pool": 49
+      },
+      "test_recall": {
+       "verbatim": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "with_answer": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "retypeset": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "stem": {
+        "mean": 50.67391304347826,
+        "low": 27.536231884057973,
+        "high": 71.08695652173914
+       },
+       "in_conversation": {
+        "mean": 22.22463768115942,
+        "low": 8.695652173913043,
+        "high": 37.717391304347835
+       },
+       "paraphrase": {
+        "mean": 85.47101449275362,
+        "low": 57.971014492753625,
+        "high": 98.55072463768117
+       },
+       "paraphrase_free": {
+        "mean": 38.61594202898551,
+        "low": 20.2536231884058,
+        "high": 56.52173913043478
+       }
+      }
+     },
+     "bound": {
+      "splits_with_a_choice": 200,
+      "chosen": {
+       "- + 0.85": 124,
+       "- + 0.9": 59,
+       "- + 0.8": 16,
+       "- + 0.75": 1
+      },
+      "test_fp": {
+       "mean": 0.7260273972602738,
+       "low": 0.0,
+       "high": 5.47945205479452
+      },
+      "pool_fp": {
+       "mean": 0.4839285714285714,
+       "low": 0.0,
+       "high": 2.857142857142857
+      },
+      "pool_competition_fp": {
+       "mean": 1.963768115942029,
+       "low": 0.0,
+       "high": 11.594202898550725
+      },
+      "over_limit": {
+       "test_clean": 8,
+       "test_half": 2,
+       "pool": 1
+      },
+      "test_recall": {
+       "verbatim": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "with_answer": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "retypeset": {
+        "mean": 99.8840579710145,
+        "low": 98.55072463768117,
+        "high": 100.0
+       },
+       "stem": {
+        "mean": 28.77536231884058,
+        "low": 10.108695652173914,
+        "high": 53.69565217391307
+       },
+       "in_conversation": {
+        "mean": 9.956521739130435,
+        "low": 0.0,
+        "high": 21.73913043478261
+       },
+       "paraphrase": {
+        "mean": 53.94927536231884,
+        "low": 26.05072463768116,
+        "high": 88.40579710144928
+       },
+       "paraphrase_free": {
+        "mean": 18.17391304347826,
+        "low": 2.898550724637681,
+        "high": 40.57971014492754
+       }
+      }
+     },
+     "bonferroni": {
+      "splits_with_a_choice": 0,
+      "chosen": {},
+      "test_fp": null,
+      "pool_fp": null,
+      "pool_competition_fp": null,
+      "over_limit": {
+       "test_clean": 0,
+       "test_half": 0,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": null,
+       "with_answer": null,
+       "retypeset": null,
+       "stem": null,
+       "in_conversation": null,
+       "paraphrase": null,
+       "paraphrase_free": null
+      }
+     },
+     "fixed_sequence": {
+      "splits_with_a_choice": 200,
+      "chosen": {
+       "- + 0.85": 124,
+       "- + 0.9": 59,
+       "- + 0.8": 16,
+       "- + 0.75": 1
+      },
+      "test_fp": {
+       "mean": 0.7260273972602738,
+       "low": 0.0,
+       "high": 5.47945205479452
+      },
+      "pool_fp": {
+       "mean": 0.4839285714285714,
+       "low": 0.0,
+       "high": 2.857142857142857
+      },
+      "pool_competition_fp": {
+       "mean": 1.963768115942029,
+       "low": 0.0,
+       "high": 11.594202898550725
+      },
+      "over_limit": {
+       "test_clean": 8,
+       "test_half": 2,
+       "pool": 1
+      },
+      "test_recall": {
+       "verbatim": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "with_answer": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "retypeset": {
+        "mean": 99.8840579710145,
+        "low": 98.55072463768117,
+        "high": 100.0
+       },
+       "stem": {
+        "mean": 28.77536231884058,
+        "low": 10.108695652173914,
+        "high": 53.69565217391307
+       },
+       "in_conversation": {
+        "mean": 9.956521739130435,
+        "low": 0.0,
+        "high": 21.73913043478261
+       },
+       "paraphrase": {
+        "mean": 53.94927536231884,
+        "low": 26.05072463768116,
+        "high": 88.40579710144928
+       },
+       "paraphrase_free": {
+        "mean": 18.17391304347826,
+        "low": 2.898550724637681,
+        "high": 40.57971014492754
+       }
+      }
+     }
+    },
+    "combined": {
+     "rate": {
+      "splits_with_a_choice": 200,
+      "chosen": {
+       "phrase 0.20 + 0.8": 96,
+       "phrase 0.20 + 0.75": 30,
+       "phrase 0.10 + 0.8": 22,
+       "phrase 0.20 + 0.85": 18,
+       "word n=15 + 0.75": 10,
+       "phrase 0.10 + 0.85": 6,
+       "word n=15 + 0.8": 4,
+       "qwen n=20 + 0.8": 4,
+       "phrase 0.10 + 0.75": 3,
+       "qwen n=20 + 0.85": 2,
+       "qwen n=20 + 0.75": 2,
+       "word n=10 + 0.85": 1,
+       "word n=10 + 0.8": 1,
+       "word n=10 + 0.75": 1
+      },
+      "test_fp": {
+       "mean": 5.041095890410959,
+       "low": 0.0,
+       "high": 12.32876712328767
+      },
+      "pool_fp": {
+       "mean": 4.6125,
+       "low": 1.0714285714285714,
+       "high": 9.642857142857144
+      },
+      "pool_competition_fp": {
+       "mean": 18.44927536231884,
+       "low": 4.3478260869565215,
+       "high": 37.68115942028986
+      },
+      "over_limit": {
+       "test_clean": 87,
+       "test_half": 81,
+       "pool": 80
+      },
+      "test_recall": {
+       "verbatim": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "with_answer": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "retypeset": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "stem": {
+        "mean": 98.31159420289856,
+        "low": 92.7536231884058,
+        "high": 100.0
+       },
+       "in_conversation": {
+        "mean": 99.87681159420288,
+        "low": 98.55072463768117,
+        "high": 100.0
+       },
+       "paraphrase": {
+        "mean": 85.08695652173914,
+        "low": 59.38405797101449,
+        "high": 98.55072463768117
+       },
+       "paraphrase_free": {
+        "mean": 38.14492753623189,
+        "low": 20.2536231884058,
+        "high": 56.52173913043478
+       }
+      }
+     },
+     "bound": {
+      "splits_with_a_choice": 200,
+      "chosen": {
+       "phrase 0.20 + 0.85": 61,
+       "phrase 0.20 + 0.9": 32,
+       "fuzz 70 + 0.85": 28,
+       "fuzz 75 + 0.85": 12,
+       "phrase 0.20 + 0.8": 12,
+       "fuzz 95 + 0.85": 12,
+       "fuzz 70 + 0.9": 11,
+       "word n=15 + 0.9": 8,
+       "word n=15 + 0.85": 7,
+       "fuzz 95 + 0.9": 5,
+       "fuzz 75 + 0.9": 2,
+       "qwen n=20 + 0.85": 2,
+       "fuzz 70 + 0.8": 2,
+       "word n=13 + 0.85": 1,
+       "word n=15 + 0.75": 1,
+       "word n=15 + 0.8": 1,
+       "fuzz 75 + 0.8": 1,
+       "qwen n=20 + 0.9": 1,
+       "phrase 0.10 + 0.85": 1
+      },
+      "test_fp": {
+       "mean": 1.7397260273972603,
+       "low": 0.0,
+       "high": 5.47945205479452
+      },
+      "pool_fp": {
+       "mean": 1.226785714285714,
+       "low": 0.3482142857142859,
+       "high": 3.9375000000000018
+      },
+      "pool_competition_fp": {
+       "mean": 4.971014492753623,
+       "low": 1.4130434782608703,
+       "high": 15.978260869565224
+      },
+      "over_limit": {
+       "test_clean": 15,
+       "test_half": 7,
+       "pool": 2
+      },
+      "test_recall": {
+       "verbatim": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "with_answer": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "retypeset": {
+        "mean": 99.90579710144928,
+        "low": 98.55072463768117,
+        "high": 100.0
+       },
+       "stem": {
+        "mean": 73.35507246376812,
+        "low": 14.492753623188406,
+        "high": 100.0
+       },
+       "in_conversation": {
+        "mean": 75.42753623188406,
+        "low": 5.7608695652173925,
+        "high": 100.0
+       },
+       "paraphrase": {
+        "mean": 54.39855072463768,
+        "low": 26.05072463768116,
+        "high": 88.40579710144928
+       },
+       "paraphrase_free": {
+        "mean": 18.22463768115942,
+        "low": 2.898550724637681,
+        "high": 40.57971014492754
+       }
+      }
+     },
+     "bonferroni": {
+      "splits_with_a_choice": 0,
+      "chosen": {},
+      "test_fp": null,
+      "pool_fp": null,
+      "pool_competition_fp": null,
+      "over_limit": {
+       "test_clean": 0,
+       "test_half": 0,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": null,
+       "with_answer": null,
+       "retypeset": null,
+       "stem": null,
+       "in_conversation": null,
+       "paraphrase": null,
+       "paraphrase_free": null
+      }
+     },
+     "fixed_sequence": {
+      "splits_with_a_choice": 0,
+      "chosen": {},
+      "test_fp": null,
+      "pool_fp": null,
+      "pool_competition_fp": null,
+      "over_limit": {
+       "test_clean": 0,
+       "test_half": 0,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": null,
+       "with_answer": null,
+       "retypeset": null,
+       "stem": null,
+       "in_conversation": null,
+       "paraphrase": null,
+       "paraphrase_free": null
+      }
+     }
+    }
+   },
+   "0.1": {
+    "string": {
+     "rate": {
+      "splits_with_a_choice": 200,
+      "chosen": {
+       "word n=10 + -": 136,
+       "qwen n=15 + -": 28,
+       "phrase 0.10 + -": 27,
+       "qwen n=20 + -": 8,
+       "word n=8 + -": 1
+      },
+      "test_fp": {
+       "mean": 7.678082191780821,
+       "low": 1.36986301369863,
+       "high": 15.102739726027405
+      },
+      "pool_fp": {
+       "mean": 7.310714285714287,
+       "low": 4.285714285714286,
+       "high": 12.5
+      },
+      "pool_competition_fp": {
+       "mean": 25.33333333333334,
+       "low": 17.391304347826086,
+       "high": 36.231884057971016
+      },
+      "over_limit": {
+       "test_clean": 35,
+       "test_half": 29,
+       "pool": 29
+      },
+      "test_recall": {
+       "verbatim": {
+        "mean": 99.70289855072464,
+        "low": 98.55072463768117,
+        "high": 100.0
+       },
+       "with_answer": {
+        "mean": 99.70289855072464,
+        "low": 98.55072463768117,
+        "high": 100.0
+       },
+       "retypeset": {
+        "mean": 78.01449275362319,
+        "low": 60.83333333333334,
+        "high": 89.85507246376811
+       },
+       "stem": {
+        "mean": 97.60144927536231,
+        "low": 94.20289855072464,
+        "high": 100.0
+       },
+       "in_conversation": {
+        "mean": 99.70289855072464,
+        "low": 98.55072463768117,
+        "high": 100.0
+       },
+       "paraphrase": {
+        "mean": 4.355072463768115,
+        "low": 0.0,
+        "high": 21.77536231884059
+       },
+       "paraphrase_free": {
+        "mean": 0.826086956521739,
+        "low": 0.0,
+        "high": 2.898550724637681
+       }
+      }
+     },
+     "bound": {
+      "splits_with_a_choice": 200,
+      "chosen": {
+       "phrase 0.20 + -": 75,
+       "phrase 0.10 + -": 51,
+       "qwen n=20 + -": 30,
+       "word n=13 + -": 20,
+       "word n=10 + -": 18,
+       "fuzz 65 + -": 6
+      },
+      "test_fp": {
+       "mean": 3.554794520547945,
+       "low": 0.0,
+       "high": 9.58904109589041
+      },
+      "pool_fp": {
+       "mean": 3.121428571428571,
+       "low": 0.7142857142857143,
+       "high": 6.785714285714286
+      },
+      "pool_competition_fp": {
+       "mean": 12.036231884057974,
+       "low": 2.898550724637681,
+       "high": 24.637681159420293
+      },
+      "over_limit": {
+       "test_clean": 4,
+       "test_half": 0,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": {
+        "mean": 99.78985507246377,
+        "low": 98.55072463768117,
+        "high": 100.0
+       },
+       "with_answer": {
+        "mean": 99.78985507246377,
+        "low": 98.55072463768117,
+        "high": 100.0
+       },
+       "retypeset": {
+        "mean": 60.64492753623188,
+        "low": 40.54347826086957,
+        "high": 100.0
+       },
+       "stem": {
+        "mean": 95.80434782608695,
+        "low": 68.00724637681161,
+        "high": 100.0
+       },
+       "in_conversation": {
+        "mean": 98.34057971014492,
+        "low": 62.06521739130435,
+        "high": 100.0
+       },
+       "paraphrase": {
+        "mean": 2.086956521739131,
+        "low": 0.0,
+        "high": 16.014492753623202
+       },
+       "paraphrase_free": {
+        "mean": 0.39130434782608686,
+        "low": 0.0,
+        "high": 2.9347826086956603
+       }
+      }
+     },
+     "bonferroni": {
+      "splits_with_a_choice": 200,
+      "chosen": {
+       "phrase 0.20 + -": 93,
+       "fuzz 70 + -": 41,
+       "fuzz 95 + -": 17,
+       "word n=15 + -": 16,
+       "fuzz 75 + -": 15,
+       "word n=13 + -": 7,
+       "fuzz 65 + -": 5,
+       "qwen n=20 + -": 4,
+       "phrase 0.10 + -": 2
+      },
+      "test_fp": {
+       "mean": 1.2191780821917808,
+       "low": 0.0,
+       "high": 5.47945205479452
+      },
+      "pool_fp": {
+       "mean": 0.9053571428571427,
+       "low": 0.0,
+       "high": 4.285714285714286
+      },
+      "pool_competition_fp": {
+       "mean": 3.659420289855072,
+       "low": 0.0,
+       "high": 17.391304347826086
+      },
+      "over_limit": {
+       "test_clean": 0,
+       "test_half": 0,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": {
+        "mean": 99.8623188405797,
+        "low": 98.55072463768117,
+        "high": 100.0
+       },
+       "with_answer": {
+        "mean": 99.42028985507248,
+        "low": 94.20289855072464,
+        "high": 100.0
+       },
+       "retypeset": {
+        "mean": 63.18115942028986,
+        "low": 24.637681159420293,
+        "high": 100.0
+       },
+       "stem": {
+        "mean": 61.88405797101449,
+        "low": 0.0,
+        "high": 100.0
+       },
+       "in_conversation": {
+        "mean": 73.1231884057971,
+        "low": 0.0,
+        "high": 100.0
+       },
+       "paraphrase": {
+        "mean": 2.8840579710144927,
+        "low": 0.0,
+        "high": 15.942028985507244
+       },
+       "paraphrase_free": {
+        "mean": 0.5217391304347825,
+        "low": 0.0,
+        "high": 2.898550724637681
+       }
+      }
+     },
+     "fixed_sequence": {
+      "splits_with_a_choice": 200,
+      "chosen": {
+       "phrase 0.20 + -": 118,
+       "word n=13 + -": 25,
+       "phrase 0.10 + -": 19,
+       "qwen n=20 + -": 16,
+       "fuzz 65 + -": 8,
+       "fuzz 70 + -": 6,
+       "word n=15 + -": 5,
+       "word n=10 + -": 3
+      },
+      "test_fp": {
+       "mean": 2.102739726027397,
+       "low": 0.0,
+       "high": 8.21917808219178
+      },
+      "pool_fp": {
+       "mean": 1.810714285714286,
+       "low": 0.7142857142857143,
+       "high": 5.0
+      },
+      "pool_competition_fp": {
+       "mean": 7.166666666666668,
+       "low": 2.898550724637681,
+       "high": 18.84057971014493
+      },
+      "over_limit": {
+       "test_clean": 2,
+       "test_half": 0,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": {
+        "mean": 99.81884057971016,
+        "low": 98.55072463768117,
+        "high": 100.0
+       },
+       "with_answer": {
+        "mean": 99.81884057971016,
+        "low": 98.55072463768117,
+        "high": 100.0
+       },
+       "retypeset": {
+        "mean": 56.79710144927536,
+        "low": 37.68115942028986,
+        "high": 100.0
+       },
+       "stem": {
+        "mean": 92.33333333333334,
+        "low": 10.108695652173914,
+        "high": 100.0
+       },
+       "in_conversation": {
+        "mean": 96.28985507246378,
+        "low": 46.3768115942029,
+        "high": 100.0
+       },
+       "paraphrase": {
+        "mean": 1.9202898550724639,
+        "low": 0.0,
+        "high": 18.87681159420291
+       },
+       "paraphrase_free": {
+        "mean": 0.2536231884057971,
+        "low": 0.0,
+        "high": 2.898550724637681
+       }
+      }
+     }
+    },
+    "embedding": {
+     "rate": {
+      "splits_with_a_choice": 200,
+      "chosen": {
+       "- + 0.75": 162,
+       "- + 0.8": 31,
+       "- + 0.7": 7
+      },
+      "test_fp": {
+       "mean": 6.650684931506849,
+       "low": 1.36986301369863,
+       "high": 15.102739726027405
+      },
+      "pool_fp": {
+       "mean": 6.451785714285714,
+       "low": 2.857142857142857,
+       "high": 14.642857142857144
+      },
+      "pool_competition_fp": {
+       "mean": 26.1304347826087,
+       "low": 11.594202898550725,
+       "high": 57.971014492753625
+      },
+      "over_limit": {
+       "test_clean": 17,
+       "test_half": 7,
+       "pool": 7
+      },
+      "test_recall": {
+       "verbatim": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "with_answer": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "retypeset": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "stem": {
+        "mean": 63.33333333333333,
+        "low": 44.891304347826086,
+        "high": 79.74637681159422
+       },
+       "in_conversation": {
+        "mean": 32.8768115942029,
+        "low": 15.942028985507244,
+        "high": 44.96376811594203
+       },
+       "paraphrase": {
+        "mean": 94.4855072463768,
+        "low": 82.57246376811594,
+        "high": 100.0
+       },
+       "paraphrase_free": {
+        "mean": 50.1231884057971,
+        "low": 30.434782608695656,
+        "high": 66.70289855072464
+       }
+      }
+     },
+     "bound": {
+      "splits_with_a_choice": 200,
+      "chosen": {
+       "- + 0.8": 126,
+       "- + 0.85": 63,
+       "- + 0.75": 11
+      },
+      "test_fp": {
+       "mean": 2.5753424657534243,
+       "low": 0.0,
+       "high": 8.253424657534254
+      },
+      "pool_fp": {
+       "mean": 2.285714285714286,
+       "low": 0.35714285714285715,
+       "high": 6.785714285714286
+      },
+      "pool_competition_fp": {
+       "mean": 9.27536231884058,
+       "low": 1.4492753623188406,
+       "high": 27.536231884057973
+      },
+      "over_limit": {
+       "test_clean": 2,
+       "test_half": 1,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "with_answer": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "retypeset": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "stem": {
+        "mean": 44.44927536231884,
+        "low": 23.18840579710145,
+        "high": 65.21739130434783
+       },
+       "in_conversation": {
+        "mean": 17.70289855072464,
+        "low": 7.246376811594203,
+        "high": 33.369565217391305
+       },
+       "paraphrase": {
+        "mean": 78.7536231884058,
+        "low": 55.072463768115945,
+        "high": 95.68840579710147
+       },
+       "paraphrase_free": {
+        "mean": 32.630434782608695,
+        "low": 15.942028985507244,
+        "high": 53.62318840579711
+       }
+      }
+     },
+     "bonferroni": {
+      "splits_with_a_choice": 200,
+      "chosen": {
+       "- + 0.85": 136,
+       "- + 0.8": 62,
+       "- + 0.75": 2
+      },
+      "test_fp": {
+       "mean": 1.4315068493150682,
+       "low": 0.0,
+       "high": 6.8493150684931505
+      },
+      "pool_fp": {
+       "mean": 1.1964285714285716,
+       "low": 0.35714285714285715,
+       "high": 2.857142857142857
+      },
+      "pool_competition_fp": {
+       "mean": 4.855072463768116,
+       "low": 1.4492753623188406,
+       "high": 11.594202898550725
+      },
+      "over_limit": {
+       "test_clean": 1,
+       "test_half": 1,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "with_answer": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "retypeset": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "stem": {
+        "mean": 37.73188405797102,
+        "low": 23.18840579710145,
+        "high": 60.90579710144929
+       },
+       "in_conversation": {
+        "mean": 14.1231884057971,
+        "low": 5.797101449275362,
+        "high": 24.637681159420293
+       },
+       "paraphrase": {
+        "mean": 68.7536231884058,
+        "low": 52.13768115942029,
+        "high": 91.30434782608695
+       },
+       "paraphrase_free": {
+        "mean": 26.15217391304348,
+        "low": 11.594202898550725,
+        "high": 43.47826086956522
+       }
+      }
+     },
+     "fixed_sequence": {
+      "splits_with_a_choice": 200,
+      "chosen": {
+       "- + 0.8": 126,
+       "- + 0.85": 63,
+       "- + 0.75": 11
+      },
+      "test_fp": {
+       "mean": 2.5753424657534243,
+       "low": 0.0,
+       "high": 8.253424657534254
+      },
+      "pool_fp": {
+       "mean": 2.285714285714286,
+       "low": 0.35714285714285715,
+       "high": 6.785714285714286
+      },
+      "pool_competition_fp": {
+       "mean": 9.27536231884058,
+       "low": 1.4492753623188406,
+       "high": 27.536231884057973
+      },
+      "over_limit": {
+       "test_clean": 2,
+       "test_half": 1,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "with_answer": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "retypeset": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "stem": {
+        "mean": 44.44927536231884,
+        "low": 23.18840579710145,
+        "high": 65.21739130434783
+       },
+       "in_conversation": {
+        "mean": 17.70289855072464,
+        "low": 7.246376811594203,
+        "high": 33.369565217391305
+       },
+       "paraphrase": {
+        "mean": 78.7536231884058,
+        "low": 55.072463768115945,
+        "high": 95.68840579710147
+       },
+       "paraphrase_free": {
+        "mean": 32.630434782608695,
+        "low": 15.942028985507244,
+        "high": 53.62318840579711
+       }
+      }
+     }
+    },
+    "combined": {
+     "rate": {
+      "splits_with_a_choice": 200,
+      "chosen": {
+       "phrase 0.20 + 0.75": 86,
+       "phrase 0.10 + 0.75": 52,
+       "phrase 0.10 + 0.8": 15,
+       "phrase 0.20 + 0.8": 13,
+       "word n=15 + 0.75": 8,
+       "word n=10 + 0.75": 7,
+       "qwen n=20 + 0.75": 6,
+       "word n=10 + 0.8": 4,
+       "phrase 0.20 + 0.7": 4,
+       "word n=13 + 0.7": 2,
+       "qwen n=20 + 0.8": 1,
+       "word n=10 + 0.7": 1,
+       "word n=13 + 0.75": 1
+      },
+      "test_fp": {
+       "mean": 8.363013698630136,
+       "low": 1.36986301369863,
+       "high": 16.43835616438356
+      },
+      "pool_fp": {
+       "mean": 8.04642857142857,
+       "low": 3.214285714285714,
+       "high": 14.642857142857144
+      },
+      "pool_competition_fp": {
+       "mean": 31.94202898550725,
+       "low": 13.043478260869565,
+       "high": 57.971014492753625
+      },
+      "over_limit": {
+       "test_clean": 45,
+       "test_half": 52,
+       "pool": 14
+      },
+      "test_recall": {
+       "verbatim": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "with_answer": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "retypeset": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "stem": {
+        "mean": 98.60869565217392,
+        "low": 94.20289855072464,
+        "high": 100.0
+       },
+       "in_conversation": {
+        "mean": 99.92028985507248,
+        "low": 98.55072463768117,
+        "high": 100.0
+       },
+       "paraphrase": {
+        "mean": 94.39855072463769,
+        "low": 82.57246376811594,
+        "high": 100.0
+       },
+       "paraphrase_free": {
+        "mean": 49.95652173913044,
+        "low": 30.434782608695656,
+        "high": 66.70289855072464
+       }
+      }
+     },
+     "bound": {
+      "splits_with_a_choice": 200,
+      "chosen": {
+       "phrase 0.20 + 0.8": 92,
+       "phrase 0.20 + 0.85": 63,
+       "word n=15 + 0.8": 12,
+       "phrase 0.10 + 0.8": 8,
+       "phrase 0.10 + 0.85": 7,
+       "phrase 0.20 + 0.75": 5,
+       "word n=15 + 0.75": 4,
+       "word n=10 + 0.85": 3,
+       "word n=13 + 0.8": 1,
+       "qwen n=20 + 0.85": 1,
+       "word n=13 + 0.85": 1,
+       "word n=15 + 0.85": 1,
+       "word n=10 + 0.8": 1,
+       "phrase 0.10 + 0.75": 1
+      },
+      "test_fp": {
+       "mean": 3.431506849315068,
+       "low": 0.0,
+       "high": 9.623287671232884
+      },
+      "pool_fp": {
+       "mean": 3.1017857142857146,
+       "low": 1.0714285714285714,
+       "high": 7.142857142857142
+      },
+      "pool_competition_fp": {
+       "mean": 12.41304347826087,
+       "low": 4.3478260869565215,
+       "high": 28.985507246376812
+      },
+      "over_limit": {
+       "test_clean": 5,
+       "test_half": 4,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "with_answer": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "retypeset": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "stem": {
+        "mean": 98.08695652173913,
+        "low": 92.7536231884058,
+        "high": 100.0
+       },
+       "in_conversation": {
+        "mean": 99.90579710144928,
+        "low": 98.55072463768117,
+        "high": 100.0
+       },
+       "paraphrase": {
+        "mean": 76.8623188405797,
+        "low": 53.62318840579711,
+        "high": 95.65217391304348
+       },
+       "paraphrase_free": {
+        "mean": 31.57246376811594,
+        "low": 14.456521739130435,
+        "high": 50.79710144927538
+       }
+      }
+     },
+     "bonferroni": {
+      "splits_with_a_choice": 0,
+      "chosen": {},
+      "test_fp": null,
+      "pool_fp": null,
+      "pool_competition_fp": null,
+      "over_limit": {
+       "test_clean": 0,
+       "test_half": 0,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": null,
+       "with_answer": null,
+       "retypeset": null,
+       "stem": null,
+       "in_conversation": null,
+       "paraphrase": null,
+       "paraphrase_free": null
+      }
+     },
+     "fixed_sequence": {
+      "splits_with_a_choice": 200,
+      "chosen": {
+       "phrase 0.20 + 0.85": 61,
+       "phrase 0.20 + 0.9": 32,
+       "fuzz 70 + 0.85": 28,
+       "fuzz 75 + 0.85": 12,
+       "phrase 0.20 + 0.8": 12,
+       "fuzz 95 + 0.85": 12,
+       "fuzz 70 + 0.9": 11,
+       "word n=15 + 0.9": 8,
+       "word n=15 + 0.85": 7,
+       "fuzz 95 + 0.9": 5,
+       "fuzz 75 + 0.9": 2,
+       "qwen n=20 + 0.85": 2,
+       "fuzz 70 + 0.8": 2,
+       "word n=13 + 0.85": 1,
+       "word n=15 + 0.75": 1,
+       "word n=15 + 0.8": 1,
+       "fuzz 75 + 0.8": 1,
+       "qwen n=20 + 0.9": 1,
+       "phrase 0.10 + 0.85": 1
+      },
+      "test_fp": {
+       "mean": 1.7397260273972603,
+       "low": 0.0,
+       "high": 5.47945205479452
+      },
+      "pool_fp": {
+       "mean": 1.226785714285714,
+       "low": 0.3482142857142859,
+       "high": 3.9375000000000018
+      },
+      "pool_competition_fp": {
+       "mean": 4.971014492753623,
+       "low": 1.4130434782608703,
+       "high": 15.978260869565224
+      },
+      "over_limit": {
+       "test_clean": 1,
+       "test_half": 1,
+       "pool": 0
+      },
+      "test_recall": {
+       "verbatim": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "with_answer": {
+        "mean": 100.0,
+        "low": 100.0,
+        "high": 100.0
+       },
+       "retypeset": {
+        "mean": 99.90579710144928,
+        "low": 98.55072463768117,
+        "high": 100.0
+       },
+       "stem": {
+        "mean": 73.35507246376812,
+        "low": 14.492753623188406,
+        "high": 100.0
+       },
+       "in_conversation": {
+        "mean": 75.42753623188406,
+        "low": 5.7608695652173925,
+        "high": 100.0
+       },
+       "paraphrase": {
+        "mean": 54.39855072463768,
+        "low": 26.05072463768116,
+        "high": 88.40579710144928
+       },
+       "paraphrase_free": {
+        "mean": 18.22463768115942,
+        "low": 2.898550724637681,
+        "high": 40.57971014492754
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

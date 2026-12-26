@@ -62,6 +62,7 @@ Each experiment writes one file, `results/paper/<name>.json`.
 | Filter agreement and bootstrap intervals | `agreement` |
 | Flag rates by kind of question, on both sides of the split | `strata` |
 | Each competition against its own 2026 edition | `matched` |
+| Contamination that comparison allows, for an assumed recall | `identification` |
 | Training documents each filter removes, and how many only for controls | `collateral` |
 | False positives against corpus size, up to all of Dolci | `scaling` |
 | Replication on Tülu 3 and Nemotron | `tulu`, `nemotron`, plus `decon_tulu`, `decon_nemotron` |
@@ -76,6 +77,9 @@ Each experiment writes one file, `results/paper/<name>.json`.
 | A string rule and the embedding filter together, tuned and tested on separate items | `combined` |
 | Both tuned filters over 200 random tuning and test splits | `stability` |
 | The recommended pair, fixed in advance, on items that did not choose it | `frozen` |
+| The same pair on Nemotron | `transfer` |
+| Recall on duplicates labelled by people, against planted copies of the same questions | `real_pairs` |
+| Upper bounds on false positives, and settings chosen by them | `certification` |
 | Corpus composition, and the sources the flags come from | `composition` |
 
 Almost everything reads the whole corpus: all of Dolci, or all of the other two
@@ -226,6 +230,17 @@ data/benchmarks/    measurement and control questions
 results/paper/      one JSON file per experiment
 tests/
 ```
+
+## Labelled duplicates
+
+`real_pairs` scores every filter on 594 pairs of training and benchmark
+questions labelled by two reviewers, released with Xin (arXiv 2610.21229) under
+the MIT licence at
+[ethxin0011/rlvr_data_contamination](https://github.com/ethxin0011/rlvr_data_contamination),
+commit `1136a49`. `data/benchmarks/xin_labelled_pairs.jsonl` joins its labels to
+their texts and adds the sampling weight of each pair, computed from its
+candidate list by `data/labelled_pairs.py`. The experiment expects decon built
+at `../decon`.
 
 ## Reproducibility
 

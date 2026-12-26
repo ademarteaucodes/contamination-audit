@@ -1,0 +1,387 @@
+{
+ "resamples": 10000,
+ "interval": "central 95% of the resamples, so the upper end is their 97.5th percentile",
+ "filters": {
+  "s1-8gram-word": {
+   "earlier": {
+    "flagged": 95,
+    "n": 189
+   },
+   "later": {
+    "flagged": 37,
+    "n": 69
+   },
+   "earlier_pct": 50.67632850241546,
+   "later_pct": 53.623188405797094,
+   "by_recall": {
+    "1.0": {
+     "prevalence": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       17.85714285714285
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       32.79619754231394
+      ],
+      "unidentified_resamples": 0
+     }
+    },
+    "0.9": {
+     "prevalence": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       21.757770632368707
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       36.032853931824704
+      ],
+      "unidentified_resamples": 0
+     }
+    },
+    "0.8": {
+     "prevalence": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       27.910052910052908
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       41.198529144063784
+      ],
+      "unidentified_resamples": 0
+     }
+    },
+    "0.6": {
+     "prevalence": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       100.0
+      ],
+      "unidentified_resamples": 1244
+     },
+     "share_of_flags": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       100.0
+      ],
+      "unidentified_resamples": 1244
+     }
+    },
+    "0.5": {
+     "prevalence": {
+      "value": null,
+      "ci": [
+       0.0,
+       100.0
+      ],
+      "unidentified_resamples": 7483
+     },
+     "share_of_flags": {
+      "value": null,
+      "ci": [
+       0.0,
+       100.0
+      ],
+      "unidentified_resamples": 7483
+     }
+    }
+   }
+  },
+  "ot3-13gram-qwen-or-fuzz75": {
+   "earlier": {
+    "flagged": 103,
+    "n": 189
+   },
+   "later": {
+    "flagged": 38,
+    "n": 69
+   },
+   "earlier_pct": 53.429951690821255,
+   "later_pct": 55.072463768115945,
+   "by_recall": {
+    "1.0": {
+     "prevalence": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       22.058823529411775
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       38.50446428571428
+      ],
+      "unidentified_resamples": 0
+     }
+    },
+    "0.9": {
+     "prevalence": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       27.102803738317743
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       42.519505329625254
+      ],
+      "unidentified_resamples": 0
+     }
+    },
+    "0.8": {
+     "prevalence": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       35.13513513513514
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       48.646336880030056
+      ],
+      "unidentified_resamples": 0
+     }
+    },
+    "0.6": {
+     "prevalence": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       100.0
+      ],
+      "unidentified_resamples": 2019
+     },
+     "share_of_flags": {
+      "value": 0.0,
+      "ci": [
+       0.0,
+       100.0
+      ],
+      "unidentified_resamples": 2019
+     }
+    },
+    "0.5": {
+     "prevalence": {
+      "value": null,
+      "ci": [
+       0.0,
+       100.0
+      ],
+      "unidentified_resamples": 8099
+     },
+     "share_of_flags": {
+      "value": null,
+      "ci": [
+       0.0,
+       100.0
+      ],
+      "unidentified_resamples": 8099
+     }
+    }
+   }
+  },
+  "ot114k-fuzz95": {
+   "earlier": {
+    "flagged": 5,
+    "n": 189
+   },
+   "later": {
+    "flagged": 0,
+    "n": 69
+   },
+   "earlier_pct": 3.0434782608695654,
+   "later_pct": 0.0,
+   "by_recall": {
+    "1.0": {
+     "prevalence": {
+      "value": 3.0434782608695654,
+      "ci": [
+       0.5314009661835749,
+       6.038647342995169
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": null
+    },
+    "0.9": {
+     "prevalence": {
+      "value": 3.3816425120772946,
+      "ci": [
+       0.5904455179817499,
+       6.709608158883521
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": null
+    },
+    "0.8": {
+     "prevalence": {
+      "value": 3.804347826086957,
+      "ci": [
+       0.6642512077294686,
+       7.54830917874396
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": null
+    },
+    "0.6": {
+     "prevalence": {
+      "value": 5.072463768115942,
+      "ci": [
+       0.885668276972625,
+       10.064412238325282
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": null
+    },
+    "0.5": {
+     "prevalence": {
+      "value": 6.086956521739131,
+      "ci": [
+       1.0628019323671498,
+       12.077294685990339
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": null
+    }
+   }
+  },
+  "tulu3-8gram-50pct": {
+   "earlier": {
+    "flagged": 7,
+    "n": 189
+   },
+   "later": {
+    "flagged": 1,
+    "n": 69
+   },
+   "earlier_pct": 4.009661835748793,
+   "later_pct": 1.4492753623188406,
+   "by_recall": {
+    "1.0": {
+     "prevalence": {
+      "value": 2.5980392156862746,
+      "ci": [
+       0.0,
+       6.521739130434782
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": {
+      "value": 64.79447200566973,
+      "ci": [
+       0.0,
+       100.0
+      ],
+      "unidentified_resamples": 9
+     }
+    },
+    "0.9": {
+     "prevalence": {
+      "value": 2.8914348063284234,
+      "ci": [
+       0.0,
+       7.246376811594203
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": {
+      "value": 64.90051860469703,
+      "ci": [
+       0.0,
+       100.0
+      ],
+      "unidentified_resamples": 9
+     }
+    },
+    "0.8": {
+     "prevalence": {
+      "value": 3.2595325953259535,
+      "ci": [
+       0.0,
+       8.152173913043477
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": {
+      "value": 65.03356599831058,
+      "ci": [
+       0.0,
+       100.0
+      ],
+      "unidentified_resamples": 9
+     }
+    },
+    "0.6": {
+     "prevalence": {
+      "value": 4.372937293729374,
+      "ci": [
+       0.0,
+       10.869565217391305
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": {
+      "value": 65.43600143146844,
+      "ci": [
+       0.0,
+       100.0
+      ],
+      "unidentified_resamples": 9
+     }
+    },
+    "0.5": {
+     "prevalence": {
+      "value": 5.273631840796021,
+      "ci": [
+       0.0,
+       13.043478260869565
+      ],
+      "unidentified_resamples": 0
+     },
+     "share_of_flags": {
+      "value": 65.76155367739615,
+      "ci": [
+       0.0,
+       100.0
+      ],
+      "unidentified_resamples": 9
+     }
+    }
+   }
+  }
+ }
+}
