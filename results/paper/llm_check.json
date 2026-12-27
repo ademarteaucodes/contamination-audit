@@ -512,5 +512,80 @@
    },
    "accepted": []
   }
+ },
+ "top": {
+  "texts": 10,
+  "calls": 970,
+  "unusable_answers": 0,
+  "input_tokens": 440015,
+  "output_tokens": 5854,
+  "dollars": 4.69,
+  "calls_with_closest": 1182,
+  "dollars_with_closest": 5.72,
+  "new_questions": {
+   "contest": {
+    "questions_read": 40,
+    "with_all_texts": 14,
+    "matches": 218,
+    "flagged": {
+     "flagged": 0,
+     "n": 69,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      5.20580578630796
+     ]
+    },
+    "flagged_not_reused": {
+     "flagged": 0,
+     "n": 69,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      5.20580578630796
+     ]
+    },
+    "accepted": []
+   },
+   "leetcode": {
+    "questions_read": 172,
+    "with_all_texts": 58,
+    "matches": 984,
+    "flagged": {
+     "flagged": 2,
+     "n": 288,
+     "pct": 0.6944444444444444,
+     "ci": [
+      0.08421136558294401,
+      2.4859205344361257
+     ]
+    },
+    "flagged_not_reused": {
+     "flagged": 0,
+     "n": 288,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      1.2726928093101724
+     ]
+    },
+    "accepted": [
+     {
+      "id": "leetcode_3895#4",
+      "cosine": 0.7046,
+      "document_id": "nemotron-post-training-dataset-subset-ngram-filtered-no-tool-calls_25940",
+      "copies": 4,
+      "reuses": "an exercise that counts how often a digit appears in an array"
+     },
+     {
+      "id": "leetcode_3962#8",
+      "cosine": 0.7042,
+      "document_id": "SYNTHETIC-2-SFT-cn-fltrd-final-ngram-filtered-chinese-filtered_11231",
+      "copies": 1,
+      "reuses": "Sereja and Swaps, from Codeforces"
+     }
+    ]
+   }
+  }
  }
 }

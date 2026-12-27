@@ -166,7 +166,9 @@ item's closest document.
 the tool's published prompt to `gpt-6-astra` for 479 pairs that
 `data/benchmarks/llm_check_protocol.json` fixed before the first call. The answers
 are committed in `llm_check_verdicts.jsonl`, with ids and no text, so the experiment
-reads them and makes no call. Asking again needs `OPENAI_API_KEY` and cost $2.15.
+reads them and makes no call. A second run (`llm_check_top10_*`) reads the ten
+closest different texts of each new question. Asking again needs
+`OPENAI_API_KEY` and cost $2.15 and $4.69.
 
 Encoding all of Dolci takes about 1.5 hours on a laptop RTX 4060, and we estimate
 about 14 hours on CPU. Finished shards are saved under

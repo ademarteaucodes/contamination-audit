@@ -7,7 +7,8 @@ is at least 0.70 and the model answers True.
 
 On the labelled pairs both steps see the pair itself. For the new questions the model
 sees the closest Dolci document, which is what the released code does by default
-(top_k = 1), so a match further down the list would go unnoticed.
+(top_k = 1). A match further down the list would go unnoticed, so `top` repeats the
+check on the ten closest different texts and flags a question if any is accepted.
 
 `contamination_audit.llm_check` asked the model and saved its answers. This reads them
 and never calls an API. The reviewers' labels are the reference and the model is under test.
@@ -23,13 +24,28 @@ from ..data import DOLCI
 from ..data.labelled_pairs import ALTERED, SAME, load
 from ..filters.embedding import Encoder
 from ..jsonio import read_json, read_jsonl
-from ..llm_check import PROTOCOL, THRESHOLD, VERDICTS, cost
+from ..llm_check import (
+    PROTOCOL,
+    THRESHOLD,
+    TOP,
+    TOP_PROTOCOL,
+    TOP_VERDICTS,
+    VERDICTS,
+    cost,
+)
 from .base import Experiment
 from .edit_size import BINS, HEAVIEST, MEASURES, bin_of
 from .frozen import rate_with_interval
 from .loosening import WITHOUT_TOP
 from .real_pairs import clustered_rate
 from .strata import kind_of
+
+# Accepted matches that were read and pose the same task as the new question. They stay in
+# the raw counts and are also counted apart.
+REUSED = {
+    "leetcode_3895": "an exercise that counts how often a digit appears in an array",
+    "leetcode_3962": "Sereja and Swaps, from Codeforces",
+}
 
 
 def answers(records: list[dict], messages: dict[str, str]) -> dict[str, bool]:
@@ -54,6 +70,13 @@ class LLMCheck(Experiment):
         benchmarks = self.study.paths.benchmarks
         protocol, records = read_json(benchmarks / PROTOCOL), read_jsonl(benchmarks / VERDICTS)
         said = answers(records, protocol["messages"])
+        later = read_json(benchmarks / TOP_PROTOCOL)
+        later_records = read_jsonl(benchmarks / TOP_VERDICTS)
+        by_message = {protocol["messages"][name]: yes for name, yes in said.items()} | {
+            later["messages"][name]: yes
+            for name, yes in answers(later_records, later["messages"]).items()
+        }
+        asked_new = [r for r in records if r["group"] in ("contest", "leetcode")]
         return {
             "model": sorted({r["model"] for r in records}),
             "threshold": THRESHOLD,
@@ -64,6 +87,18 @@ class LLMCheck(Experiment):
             "dollars": round(sum(map(cost, records)), 2),
             "pairs": self._pairs(said),
             "new_questions": self._new_questions(said),
+            "top": {
+                "texts": TOP,
+                "calls": len(later_records),
+                "unusable_answers": sum(r["verdict"] is None for r in later_records),
+                "input_tokens": sum(r["input_tokens"] for r in later_records),
+                "output_tokens": sum(r["output_tokens"] for r in later_records),
+                "dollars": round(sum(map(cost, later_records)), 2),
+                # Including the closest documents, which the first run asked about.
+                "calls_with_closest": len(asked_new) + len(later_records),
+                "dollars_with_closest": round(sum(map(cost, asked_new + later_records)), 2),
+                "new_questions": self._top(later["matches"], by_message),
+            },
         }
 
     def _pairs(self, said: dict[str, bool]) -> dict:
@@ -120,12 +155,36 @@ class LLMCheck(Experiment):
             ],
         }
 
-    def _new_questions(self, said: dict[str, bool]) -> dict:
+    def _sizes(self) -> dict[str, int]:
         control = self.study.split(DOLCI).control
         code = self.study.load_result("code_domain")["groups"]["leetcode_2026"]["n"]
-        sizes = {"contest": sum(kind_of(i) == "competition" for i in control), "leetcode": code}
+        return {"contest": sum(kind_of(i) == "competition" for i in control), "leetcode": code}
+
+    def _top(self, matches: list[dict], by_message: dict[str, bool]) -> dict:
+        """The new questions flagged when any of their closest texts is accepted."""
         result = {}
-        for group, n in sizes.items():
+        for group, n in self._sizes().items():
+            own = [m for m in matches if m["group"] == group]
+            texts = Counter(m["question_id"] for m in own)
+            accepted = [m for m in own if by_message[m["message"]]]
+            flagged = {m["question_id"] for m in accepted}
+            result[group] = {
+                "questions_read": len(texts),
+                "with_all_texts": sum(count == TOP for count in texts.values()),
+                "matches": len(own),
+                "flagged": rate_with_interval(len(flagged), n),
+                "flagged_not_reused": rate_with_interval(len(flagged - REUSED.keys()), n),
+                "accepted": [
+                    {k: m[k] for k in ("id", "cosine", "document_id", "copies")}
+                    | {"reuses": REUSED.get(m["question_id"])}
+                    for m in accepted
+                ],
+            }
+        return result
+
+    def _new_questions(self, said: dict[str, bool]) -> dict:
+        result = {}
+        for group, n in self._sizes().items():
             asked = {name: yes for name, yes in said.items() if name.startswith(f"{group}/")}
             result[group] = {
                 "retrieved": rate_with_interval(len(asked), n),
@@ -148,4 +207,14 @@ class LLMCheck(Experiment):
                 f"{s} {cell(row[s], row[s]['n'], 'flagged')}" for s in ("retrieved", "flagged")
             )
             lines.append(f"new {name}: " + "  ".join(steps))
+        top = result["top"]
+        lines.append(
+            f"the {top['texts']} closest texts, {top['calls']} more calls, ${top['dollars']}"
+        )
+        for name, row in top["new_questions"].items():
+            lines.append(
+                f"new {name}: {row['matches']} texts, {row['questions_read']} questions, flagged "
+                f"{cell(row['flagged'], row['flagged']['n'], 'flagged')}, not reused "
+                f"{row['flagged_not_reused']['flagged']}, accepted {row['accepted']}"
+            )
         return lines
