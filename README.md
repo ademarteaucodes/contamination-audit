@@ -83,6 +83,7 @@ Each experiment writes one file, `results/paper/<name>.json`.
 | Corpus composition, and the sources the flags come from | `composition` |
 | Programming problems from after the corpus, with every threshold carried over | `code_domain`, plus `decon_code` |
 | Recall by how much a copy was edited, planted against labelled | `edit_size` |
+| The same recall by kind of edit, such as words added or reworded | `edit_type` |
 | How the ranking of filters depends on the planted copies | `rankings` |
 | Questions flagged against documents removed | `denominators` |
 | Heavily edited duplicates found against controls flagged, as each setting loosens | `loosening` |

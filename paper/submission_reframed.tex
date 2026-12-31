@@ -8,38 +8,36 @@
 \usepackage{graphicx}
 \graphicspath{{figures/}}
 \usepackage{booktabs}
-\title{Easy Copies, False Confidence \\
-How String Filters Fail in Both Directions}
+\title{Decontaminated by Whose Standard? \\
+A Two-Sided Test for Decontamination Filters}
 \author{Anonymous ACL submission}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-String filters that keep benchmark questions out of training data look reliable because they are tested on easy copies. We test five published ones in both directions. Questions published after a corpus was released should not be in it, so we count flags on them as false alarms. On 2.25 million Dolci documents, the 8-gram filter of s1 flags 75\% of new LeetCode problems and 54\% of new competition mathematics problems, often because contests reuse stock phrases. The same filter finds 95\% of mechanical copies that keep the whole question but only 56\% of labeled duplicates of the same questions. OpenThoughts3 also fails in both directions. The other three filters raise almost no false alarms and find at most 42\% of the duplicates. Most of the gap comes from how far real duplicates are edited. Of 126 labeled duplicates, 43\% change more of the wording than almost any mechanical copy. Of the 41 most heavily edited, s1 finds one. Loosening a filter trades one error for the other. An embedding threshold that finds 73\% of those 41 also flags 58\% of new contest problems. We then evaluate an existing retrieve-then-judge design, in which a language model reads the retrieved matches. It accepts no match for any new contest problem and keeps every labeled duplicate that the threshold finds. What it cannot recover are duplicates that retrieval never proposes, including most copies inside longer prompts. We recommend that decontamination claims report false alarms by question type and recall by edit size.
+When a project says that its training data is decontaminated, a filter is often the only evidence, and projects rarely report how often that filter is wrong. We propose a two-sided test, for false alarms and for missed duplicates, that a project can run on its own filter. Questions published after a corpus was released should not be in it, so flags on them count as false alarms and nobody has to label a match. Recall is measured on copies that range from verbatim to heavily reworded, including duplicates labeled by reviewers. We test five published string filters on 2.25 million Dolci documents. The 8-gram filter of s1 flags 75\% of new LeetCode problems and 54\% of new contest mathematics problems, often because contests reuse stock phrases. It finds 95\% of mechanical copies that keep the whole question but only 56\% of labeled duplicates of the same questions. OpenThoughts3 also fails in both directions. The other three filters rarely raise a false alarm but find at most 42\% of the duplicates. The same test shows which fixes work. Loosening an embedding threshold finds 73\% of the most heavily edited duplicates but flags 58\% of new contest problems. Combining two strict rules keeps false alarms low but finds only 22\% of those duplicates. An existing design in which a language model reads each retrieved match accepts none for any new contest problem and keeps every labeled duplicate that retrieval finds. It cannot recover what retrieval never proposes, including most copies inside longer prompts. Decontamination claims should report false alarms by question type and recall by edit size.
 \end{abstract}
 
 \section{Introduction}
 
 A LeetCode problem from 2026 should not appear in a training corpus released in 2025. Yet the filter that s1 uses to remove benchmark questions flags three quarters of such problems as contaminated. Now take a benchmark question that asks for the radius of a sphere whose volume and surface area are numerically equal. A training problem states that the surface area of a sphere is equal to its volume and asks for the radius. The same filter finds nothing. It reacts to shared wording, which new questions have in abundance and rewritten duplicates lack.
 
-These errors matter because benchmark exposure can inflate model scores \citep{sainz2023,chen-etal-2025-benchmarking-large}, and a filter is often the only evidence that a benchmark is clean. Open model projects describe their filters in detail \citep{s1,tulu3,openthoughts,olmo2025olmo3}. They rarely say how often a filter is wrong. Where a test exists, it uses copies that are easy to find. OpenThoughts, for instance, alters benchmark questions by adding context, replacing words or changing the formatting, and reports that its filter catches 99.6\% of the results \citep{openthoughts}. Such a test shows that a filter works on the edits its authors thought of. Does it also work on the duplicates that training data contain?
+These errors matter because benchmark exposure can inflate model scores \citep{sainz2023,chen-etal-2025-benchmarking-large}, and a filter is often the only evidence that a benchmark is clean. Open model projects describe their filters in detail \citep{s1,tulu3,openthoughts,olmo2025olmo3}. They rarely say how often a filter is wrong, and where a test exists it uses copies that are easy to find. OpenThoughts alters benchmark questions by adding context, replacing words or changing the formatting, and reports that its filter catches 99.6\% of the results \citep{openthoughts}. When we run the same rule on duplicates that reviewers labeled, it catches 64\%. Both numbers can be right, because they describe different copies. A filter can only be trusted as far as its test.
 
-We test filters in both directions. To measure false alarms, we use questions published after a corpus was released. They should not be in it, so we count flags on them as false alarms and no one has to judge the matches. To measure misses, we compare two kinds of copy of the same benchmark questions. The first are mechanical copies that we plant ourselves. The second are labeled duplicates, training problems that reviewers in concurrent work judged to be the same problem \citep{xin2026remove}. We place both on one scale of edit size. We apply this design to five published filters and find the following.
+We propose a two-sided test that a project can run on its own filter. One side uses questions published after the corpus was released. They should not be in it, so we count flags on them as false alarms and no one has to judge the matches. The other side uses two kinds of copy of the same benchmark questions. The first are mechanical copies that we plant ourselves. The second are labeled duplicates, training problems that reviewers in concurrent work judged to be the same problem \citep{xin2026remove}. We place both on one scale of edit size, which shows how far a set of test copies reaches. We run the test on five published filters and then on three ways to fix them.
 
-\paragraph{False alarms.} On 2.25 million documents of Dolci, s1 flags 75\% of new LeetCode problems and 54\% of new competition mathematics problems. It flags earlier editions of the same contests about as often. Phrases that occur in at least 10 documents explain 229 of the 273 flags we trace. Such errors are invisible in the rate that developers usually report. The OpenThoughts3 filter would discard only 0.5\% of the documents while flagging 23\% of the new mathematics questions (Section~\ref{sec:disagreement}).
+\paragraph{False alarms.} On 2.25 million documents of Dolci, s1 flags 75\% of new LeetCode problems and 54\% of new contest mathematics problems. It flags earlier editions of the same contests about as often. Phrases that occur in at least 10 documents explain 229 of the 273 flags we trace. Such errors stay hidden when a project only counts the documents it removes. The OpenThoughts3 filter would discard 0.5\% of the documents while flagging 23\% of the new mathematics questions (Section~\ref{sec:disagreement}).
 
-\paragraph{False confidence.} On mechanical copies the same two filters look nearly perfect. They find 95\% and 100\% of copies that keep the whole question. On labeled duplicates of the same questions they find 56\% and 64\%, so both fail in both directions. The other three filters raise almost no false alarms and mainly fail on recall (Sections~\ref{sec:planted} and~\ref{sec:blind}).
+\paragraph{Missed duplicates.} Mechanical copies give false confidence. s1 finds 95\% of those that keep the whole question and 56\% of labeled duplicates of the same questions. For OpenThoughts3 the figures are 100\% and 64\%, so both filters fail in both directions. The other three rarely raise a false alarm and mainly miss duplicates. Of the 56 labeled duplicates that s1 misses, 48 are reworded. Only 2 of our 630 mechanical copies are. Among the 41 most heavily edited duplicates s1 finds one (Section~\ref{sec:missed}).
 
-\paragraph{A blind spot.} Of the 56 labeled duplicates that s1 misses, 47 change more of the wording than 626 of our 630 mechanical copies. Tests on mechanical copies almost never reach the duplicates that filters miss. Among the 41 most heavily edited duplicates s1 finds one, and the best single rule we test at a low false-alarm rate finds nine. Mechanical copies can even reverse a comparison. When some of them are cut short or placed in a longer prompt, phrase matching beats fuzzy matching by 13 points, yet it loses by 30 on labeled duplicates (Section~\ref{sec:rankings}).
-
-\paragraph{A second reader helps.} A looser threshold reaches more of the rewritten duplicates and brings the false alarms back. Embedding similarity can find 73\% of the heaviest edits, but at that threshold it flags 58\% of new contest problems. \citet{yang2023rephrase} proposed to let a language model judge each retrieved match. We evaluate their design in both directions. It removes all of these false alarms and loses none of the duplicates that retrieval finds. The errors that remain are duplicates that retrieval never proposes (Section~\ref{sec:loosening}).
+\paragraph{Which fixes work.} The same test shows which fixes to trust. Loosening trades one error for the other. An embedding threshold that finds 73\% of the most heavily edited duplicates also flags 58\% of new contest problems. A union of two strict rules raises few false alarms and catches copies whose length changed, but it finds only 22\% of those duplicates. Reading the matches helps on both sides. \citet{yang2023rephrase} proposed to let a language model judge each retrieved match. In our test their design removes every false alarm on contest problems and loses no labeled duplicate that retrieval finds. What it misses are duplicates that retrieval never proposes (Section~\ref{sec:fixes}).
 
 A single count of removed documents hides both errors. We recommend that a decontamination claim report false alarms by question type and recall by edit size (Section~\ref{sec:practice}). Neither requires access to a model, and the first requires no labels. We release our code, the results and scripts that fetch the data.
 
 \section{Related Work}
 
 \paragraph{How filters have been tested.}
-OpenThoughts reports the most explicit test we know of \citep[Appendix F]{openthoughts}. Its authors build 3,092 contaminated samples from exact test questions and from questions they alter by adding context, replacing words and expressions, or changing the formatting. Their filter misses 12 of these samples and discards 1.4\% of 3,000 clean questions written by hand. We evaluate the same filter and see two things this test does not show. Sections~\ref{sec:documents} and~\ref{sec:blind} explain both. Rufus-Air \citep{rufusair} samples 20 evenly spaced eight-word phrases from each benchmark item, drops a training sample once half of an item's phrases hit, and inspects unusual match counts by hand. It reports no error rates. Our phrase-agreement rule follows theirs with a lower threshold.
+Matching n-grams against benchmarks goes back at least to GPT-3, whose authors searched their training data for 13-grams shared with each test set \citep{gpt3}. OpenThoughts reports the most explicit test of such a filter we know of \citep[Appendix F]{openthoughts}. Its authors build 3,092 contaminated samples from exact test questions and from questions they alter by adding context, replacing words and expressions, or changing the formatting. Their filter misses 12 of these samples and discards 1.4\% of 3,000 clean questions written by hand. We evaluate the same filter and see two things this test does not show. Sections~\ref{sec:documents} and~\ref{sec:labeled} explain both. Rufus-Air \citep{rufusair} samples 20 evenly spaced eight-word phrases from each benchmark item, drops a training sample once half of an item's phrases hit, and inspects unusual match counts by hand. It reports no error rates. Our phrase-agreement rule follows theirs with a lower threshold.
 
 \paragraph{Contamination beyond literal copies.}
 \citet{yang2023rephrase} show that rephrased and translated questions evade string matching and still benefit a model trained on them. Their LLM Decontaminator retrieves close matches by embedding and asks a language model whether the two questions are the same. We test both steps. \citet{spiesberger2026soft} search Olmo~3's post-training data for semantic duplicates and find that no published pipeline removes more than 6.5\% of those for two code benchmarks. In concurrent work, \citet{xin2026remove} has reviewers label pairs of training and benchmark questions and compares eight removal policies on them. None of these studies measures how often a filter flags a question that is absent, or relates what a filter misses to how such filters are tested. We use Xin's labels to do the second. \citet{singh2024evaluationdatacontaminationllms} compare overlap metrics by whether models score higher on the examples each one marks.
@@ -47,10 +45,10 @@ OpenThoughts reports the most explicit test we know of \citep[Appendix F]{openth
 \paragraph{Publication dates and calibration.}
 Dates have been used to compare model performance before and after a training cutoff \citep{ICLR2024_2d04d975,zhang-etal-2026-test}, and other audits look for exposure in token probabilities \citep{shi2024detectingpretrainingdatalarge,oren2024}. We use dates to pick questions that a fixed corpus should not contain, which removes the model from the comparison. Work on auditing shows how distribution shift, low power and implementation choices distort conclusions \citep{reliabilitygap,detectable,auditingtheaudit}, and \citet{controllable} bound the share of contaminated examples among those kept as clean.
 
-\section{Testing a Filter in Both Directions}
+\section{A Two-Sided Test}
 \label{sec:filters}
 
-A filter flags a benchmark question if at least one training document matches it. It can err by flagging a question the corpus does not contain or by missing a duplicate it does contain. We measure the first error with questions that are newer than the corpus and the second with copies whose origin we know.
+A filter flags a benchmark question if at least one training document matches it. It can err by flagging a question the corpus does not contain or by missing a duplicate it does contain. We measure the first error with questions that are newer than the corpus and the second with copies whose origin we know. For each filter the test reports how many new questions it flags, by question type, and how many copies it finds, by edit size. A project can run both halves on its own filter and corpus.
 
 \subsection{Filters}
 \label{sec:rules}
@@ -59,7 +57,7 @@ We reimplement four published rules and run the released \texttt{decon} binary, 
 
 \textbf{s1} \citep{s1} flags a question that shares one 8-gram of lowercased words with a document. \textbf{OpenThoughts3} (OT3) \citep{openthoughts} accepts a shared 13-gram of Qwen2 tokens \citep{qwen2} or a \texttt{fuzz.ratio} of at least 75. \textbf{OpenThoughts-114K} (OT-114K) uses only \texttt{fuzz.ratio}, with a cutoff of 95. \textbf{T\"ulu~3} \citep{tulu3} requires shared 8-grams of spaCy tokens to cover more than half the question. Olmo~3's \textbf{decon} \citep{olmo2025olmo3} scores clusters of shared 5-grams with a threshold of 0.8. We run it with reference answers indexed and, marked $^{*}$, without them.
 
-We add three rules at settings that flag at most 2.5\% of our mathematics controls. They are \texttt{fuzz.ratio} at 65, phrase agreement with 20\% of an item's phrases in one document, and a cosine similarity of 0.85 under the default encoder of the LLM Decontaminator \citep{yang2023rephrase}. Section~\ref{sec:loosening} adds that tool's second step, in which a language model reads each match. Appendix~\ref{app:repro} gives versions and Appendix~\ref{sec:improve} explains how we chose the settings.
+We add three rules at settings that flag at most 2.5\% of our mathematics controls. They are \texttt{fuzz.ratio} at 65, phrase agreement with 20\% of an item's phrases in one document, and a cosine similarity of 0.85 under the default encoder of the LLM Decontaminator \citep{yang2023rephrase}. Section~\ref{sec:fixes} combines two of them and adds that tool's second step, in which a language model reads each match. Appendix~\ref{app:repro} gives versions and Appendix~\ref{sec:improve} explains how we chose the settings.
 
 \subsection{Questions newer than the corpus}
 \label{sec:corpora}
@@ -68,7 +66,9 @@ Our main corpus is Dolci-Think-SFT-32B \citep{olmo2025olmo3}, released in Novemb
 
 The 280 mathematics controls are 69 problems from the 2026 editions of AIME, HMMT February and USAMO and 211 questions derived from research papers, all from MathArena \citep{matharena}. The 335 programming controls are 288 LeetCode problems from 2026 contests and 47 problems from four ICPC-style contests in autumn 2026. We compare them with 502 mathematics problems \citep{olymmath,matharena} and 236 LeetCode problems published before the release, whose exposure is unknown (Figure~\ref{fig:corpus_overview} and Appendix~\ref{app:code}). Appendix~\ref{app:replication} repeats the mathematics test on T\"ulu~3 and Nemotron.
 
-An old problem can resurface in a new contest. We found three such cases. T\"ulu~3 already contains one AIME 2026 problem, and two LeetCode problems from 2026 repeat older problems in Dolci. We keep all three in the raw counts (Appendix~\ref{app:checks}).
+Dolci's authors had already filtered it against their own evaluation sets with the T\"ulu~3 rule \citep{olmo2025olmo3}. This can lower the counts on earlier questions, above all for that rule. It could not target our controls, which did not exist yet.
+
+An old problem can still resurface in a new contest. We found three such cases. T\"ulu~3 already contains one AIME 2026 problem, and two LeetCode problems from 2026 repeat older problems in Dolci. We keep all three in the raw counts (Appendix~\ref{app:checks}).
 
 \subsection{Copies with a known origin}
 \label{sec:copies}
@@ -77,7 +77,7 @@ An old problem can resurface in a new contest. We found three such cases. T\"ulu
 
 \paragraph{Labeled duplicates.} We take the 594 pairs of training and benchmark questions released by \citet{xin2026remove}. Two blinded reviewers labeled each pair and a third pass settled disagreements. They judged 126 pairs, covering 62 benchmark questions, to be the same problem. We plant mechanical copies of those same questions, so both kinds of copy are scored on identical questions, one pair at a time.
 
-\paragraph{Edit size.} Our main measure of how much a copy was changed is one minus the Dice overlap of the two bags of words and numbers. It ignores order and typesetting. We repeat every comparison with the character edit distance divided by the length of the longer text. That measure is close to \texttt{fuzz.ratio}, so fuzzy rules pass small character edits almost by construction. We fixed both measures and five ranges of edit size after a pilot and before the full analysis. Intervals resample benchmark questions 10,000 times, because one question can supply several pairs.
+\paragraph{Edit size.} Our main measure of how much a copy was changed is one minus the Dice overlap of the two bags of words and numbers. It ignores order and most typesetting. We repeat every comparison with the character edit distance divided by the length of the longer text. That measure is close to \texttt{fuzz.ratio}, so fuzzy rules pass small character edits almost by construction. We fixed both measures and five ranges of edit size after a pilot and before the full analysis. Intervals resample benchmark questions 10,000 times, because one question can supply several pairs.
 
 \section{False Alarms}
 \label{sec:disagreement}
@@ -109,7 +109,7 @@ An old problem can resurface in a new contest. We found three such cases. T\"ulu
   \label{tab:filter-flags}
 \end{table}
 
-s1 flags 75.3\% of LeetCode problems published after Dolci was released (95\% interval 69.9--80.2\%). It also flags 53.6\% of new contest mathematics problems, and OT3 flags 55.1\% (Table~\ref{tab:filter-flags}). The other three filters flag at most one problem in any newer set. The published filters disagree just as much on earlier questions, where they flag between 0 and 231 of 502. The rules we add need the same breakdown. Fuzzy 65 flags 2.5\% of all 280 mathematics controls, which hides a rate of 10.1\% on contest problems. It flags no LeetCode problem.
+s1 flags 75.3\% of LeetCode problems published after Dolci was released (95\% interval 69.9--80.2\%). It also flags 53.6\% of new contest mathematics problems, and OT3 flags 55.1\% (Table~\ref{tab:filter-flags}). The other three filters flag at most one problem in any newer set. The published filters disagree just as much on earlier questions, where they flag between 0 and 231 of 502. The rules we add need the same breakdown. Fuzzy 65 flags 2.5\% of all 280 mathematics controls, which hides a rate of 10.1\% on contest problems.
 
 Dolci is not a special case. T\"ulu~3 and Nemotron have their own release dates and therefore their own controls. s1 flags 19.2\% of them on T\"ulu~3 and 7.1\% on Nemotron, where every control is a research question. OT3 flags 17.6\% and 19.9\% (Appendix~\ref{app:replication}).
 
@@ -123,7 +123,7 @@ Dolci is not a special case. T\"ulu~3 and Nemotron have their own release dates 
   \label{fig:false_positive_example}
 \end{figure}
 
-Contests repeat themselves in wording and not in content. AIME asks for a reduced fraction $m/n$ and then for $m+n$ (Figure~\ref{fig:false_positive_example}). LeetCode opens with \emph{you are given an integer array nums and}, which is already eight words long. We traced all 273 flags that s1 raises on new mathematics and LeetCode questions. We say that a stock phrase explains a flag if the question shares an 8-gram that occurs in at least 10 Dolci documents and no single document holds more than half of its 8-grams. This covers 229 of the 273 flags, 43 of 56 in mathematics and 186 of 217 on LeetCode. The count depends on the cutoff. It is 258 if 5 documents are enough and 124 if a phrase must occur in 50. No flagged question has more than a quarter of its 8-grams in any one document, so none of these flags points to a close copy (Appendix~\ref{app:mechanism}). Research questions share fewer conventions and are flagged far less often.
+Contests repeat themselves in wording and not in content. AIME asks for a reduced fraction $m/n$ and then for $m+n$ (Figure~\ref{fig:false_positive_example}). LeetCode opens with \emph{you are given an integer array nums and}, which is already eight words long. The authors of Olmo~3 met the same problem and told their filter to ignore generic phrases that they identified by hand \citep{olmo2025olmo3}. We traced all 273 flags that s1 raises on new mathematics and LeetCode questions. We say that a stock phrase explains a flag if the question shares an 8-gram that occurs in at least 10 Dolci documents and no single document holds more than half of its 8-grams. This covers 229 of the 273 flags, 43 of 56 in mathematics and 186 of 217 on LeetCode. The count depends on the cutoff. It is 258 if 5 documents are enough and 124 if a phrase must occur in 50. No flagged question has more than a quarter of its 8-grams in any one document, so none of these flags points to a close copy (Appendix~\ref{app:mechanism}). Research questions share fewer conventions and are flagged far less often.
 
 If flags mostly reflected leaked problems, earlier editions of a contest would be flagged more often than new ones. They are not. For AIME, HMMT February and USAMO, s1 flags 50.7\% of the 2023 to 2025 problems and 53.6\% of the 2026 ones. For LeetCode the rates are 76.3\% in 2025 and 75.3\% in 2026. OT3 shows the same pattern in both domains. The mathematics intervals still allow an excess of up to 12 points, and Appendix~\ref{app:mixture} works out how much contamination that leaves room for. In either case a flag from these filters says little about whether a contest problem leaked.
 
@@ -134,9 +134,12 @@ How can OpenThoughts report that the same rule discards only 1.4\% of clean samp
 
 Which rate matters depends on the task. A team that cleans training data pays for a false alarm in documents, and most corpora can spare the 0.43\% that s1 would discard. A team that audits a benchmark pays in questions. It would report a fifth of these new mathematics questions as contaminated, or drop them from its clean test set, although none of them should be in the corpus.
 
-The two rates also respond differently to scale. For 10 controls drawn at random, OT3 would discard 0.02\% of the documents on average, and the figure grows with every question added. The expected share of questions flagged stays at 22.9\%. That share grows with the corpus instead. In the first 12,500 Dolci documents s1 flags 6.8\% of the mathematics controls, against 20.0\% in the full corpus (Appendix~\ref{app:scaling}). A false-alarm rate measured on a sample of the corpus is therefore too low.
+The share of questions flagged also grows with the corpus. In the first 12,500 Dolci documents s1 flags 6.8\% of the mathematics controls, against 20.0\% in the full corpus (Appendix~\ref{app:replication}). A false-alarm rate measured on a sample of the corpus is therefore too low.
 
-\section{False Confidence}
+\section{Missed Duplicates}
+\label{sec:missed}
+
+\subsection{Nearly perfect on easy copies}
 \label{sec:planted}
 
 \begin{table}[t]
@@ -163,14 +166,14 @@ The two rates also respond differently to scale. For 10 controls drawn at random
   \label{tab:planted}
 \end{table}
 
-Mechanical copies make these filters look excellent. On copies of our own controls, s1 finds between 88\% and 100\% of every mechanical form and OT3 between 97\% and 100\% (Table~\ref{tab:planted}). A developer who tested either filter this way would conclude that little gets through. This agrees with the 99.6\% that OpenThoughts reports for its own altered copies.
+On mechanical copies s1 and OT3 look excellent. s1 finds between 88\% and 100\% of every mechanical form of our own controls and OT3 between 97\% and 100\% (Table~\ref{tab:planted}). A developer who tested either filter this way would conclude that little gets through. This agrees with the 99.6\% that OpenThoughts reports for its own altered copies. OT-114K and T\"ulu~3 already lose most copies that are retypeset or cut short.
 
-The table already contains a warning. When a language model restates the same questions, s1 finds 4\% of them. OT3 finds 30\% when the notation is kept and 3\% when it is rewritten. No published filter does better. Which of these numbers describes the duplicates that training data really contain?
+The same copies expose a flaw in \texttt{decon}. It gives a question at most 0.75 of its score when the benchmark item has a reference answer, which is below its own threshold of 0.8. It therefore misses verbatim copies of all 80 controls that have an answer when the training question appears alone. Turning answer indexing off raises verbatim recall from 42\% to 99\%.
 
-The tests also expose a flaw in one filter. \texttt{decon} gives a question at most 0.75 of its score when the benchmark item has a reference answer, which is below its own threshold of 0.8. It therefore misses verbatim copies of all 80 controls that have an answer when the training question appears alone. Turning answer indexing off raises verbatim recall from 42\% to 99\%.
+The table also contains a warning. When a language model restates the same questions, s1 finds 4\% of them. OT3 finds 30\% when the notation is kept and 3\% when it is rewritten. No published filter does better. Which of these numbers describes the duplicates that training data really contain?
 
-\section{The Blind Spot}
-\label{sec:blind}
+\subsection{Real edits go further}
+\label{sec:labeled}
 
 \begin{figure*}[t]
   \centering
@@ -206,18 +209,15 @@ The tests also expose a flaw in one filter. \texttt{decon} gives a question at m
 
 The labeled duplicates answer the question. On the same 62 questions, s1 finds 95\% of mechanical copies that keep the whole question and 56\% of labeled duplicates. OT3 finds all of the first and 64\% of the second (Table~\ref{tab:matchedgap}). These two filters therefore fail in both directions. The other three fail mainly in one. They almost never raise a false alarm, but T\"ulu~3 finds 42\% of the labeled duplicates, \texttt{decon} without indexed answers 36\% and OT-114K 29\%.
 
-\subsection{Real edits go further}
-\label{sec:labeled}
-
-Of the 56 labeled duplicates that s1 misses, 47 change more of the wording than 626 of our 630 mechanical copies. Mechanical copies barely change a question. Their median word distance is at most 0.03 for each form, against 0.11 for the labeled duplicates. Of the 126 duplicates, 54 (43\%) have a distance of at least 0.15, which only 4 of 630 mechanical copies reach. Character distance gives almost the same split, with 55 duplicates and again 4 mechanical copies beyond the range the two share.
+Mechanical copies barely change a question. Their median word distance is at most 0.03 for each form, against 0.11 for the labeled duplicates. Of the 126 duplicates, 54 (43\%) have a distance of at least 0.15. Only 4 of the 630 mechanical copies go that far, but 47 of the 56 duplicates that s1 misses do. Character distance gives almost the same split, with 55 duplicates and again 4 mechanical copies beyond the range the two share.
 
 Inside the shared range, which holds 72 of the 126 duplicates, the filters behave much as the mechanical test promises. Across all duplicates s1's gap is 40 points. On these 72, at equal edit size, it is 7 (95\% interval $-$1 to 17). OT3's falls from 36 to 3 by words and to 0 by characters. The phrase rule and \texttt{decon} keep a clearer gap. For every rule in Table~\ref{tab:matchedgap}, most of the missed duplicates lie beyond the shared range.
 
 Beyond that range recall collapses (Figure~\ref{fig:editsize}). At a word distance of 0.3 or more there are 24 duplicates, and no rule in Table~\ref{tab:matchedgap} finds more than one. The 41 duplicates with a character distance of at least 0.5 form a larger group. They come from only 20 questions, and one question supplies 10 of them. s1 finds one of the 41 and OT3 two. T\"ulu~3, fuzzy matching and phrase agreement find at most two. Cosine similarity does best and still finds only nine. Table~\ref{tab:examples} shows three of these pairs. A model trained on the right-hand text has met the benchmark problem in other words, and no rule in Table~\ref{tab:matchedgap} connects the two.
 
-Our paraphrases of the controls point the same way on different questions. Their median character distances are 0.59 and 0.69, and among those at 0.5 or more s1 finds 2\% and 3\% in the two styles. OT3 finds 22\% and 1\%, and cosine similarity 54\% and 18\%. The pattern also survives weighting the pairs to the pool they were drawn from and removing the two most frequent questions (Appendix~\ref{app:editsize}).
+The kind of edit differs as well as its size. We call a copy \emph{reworded} if it drops at least 5\% of the question's words and at least 5\% of its own words are new. This holds for 59 of the 126 labeled duplicates and for 2 of the 630 mechanical copies. s1 finds 11 of the 59 (19\%), against 45 of the 48 duplicates that keep nearly the same words. Of its 56 misses, 48 are reworded (Appendix~\ref{app:editsize}). A test on mechanical copies almost never asks a filter to recognize a question in other words.
 
-When a duplicate is edited lightly, the filters do find it. We retrieved the closest Dolci document for each earlier question, and an exploratory LLM-assisted reading of the pairs above a cosine of 0.90 picked out 16 likely duplicates. s1 finds 13 of them and OT3 14 (Appendix~\ref{sec:leaks}). This sample favors close matches by design, so it says nothing about the heavy edits above.
+Our paraphrases of the controls point the same way on different questions. Their median character distances are 0.59 and 0.69, and among those at 0.5 or more s1 finds 2\% and 3\% in the two styles. OT3 finds 22\% and 1\%, and cosine similarity 54\% and 18\%. The pattern also survives weighting the pairs to the pool they were drawn from and removing the two most frequent questions (Appendix~\ref{app:editsize}). When a duplicate is edited lightly, the filters do find it. An exploratory, LLM-assisted reading of the closest Dolci matches picked out 16 likely duplicates, of which s1 finds 13 and OT3 14. This sample favors close matches by design (Appendix~\ref{sec:leaks}).
 
 \begin{table*}[t]
   \centering
@@ -237,16 +237,37 @@ When a duplicate is edited lightly, the filters do find it. We retrieved the clo
   \label{tab:examples}
 \end{table*}
 
-\subsection{Easy copies can reverse a comparison}
-\label{sec:rankings}
+\paragraph{Easy copies can reverse a comparison.} A test on mechanical copies can also favor the wrong rule. Averaged over the five forms of Table~\ref{tab:planted}, phrase agreement beats fuzzy matching by 13 points (95\% interval 7 to 20). On the labeled duplicates it loses by 30 (18 to 42), and the order flips in every bootstrap resample. The first halves and long prompts among those forms cause the reversal. On copies that keep the whole question, fuzzy matching leads by 100\% to 87\%. No weighting of the mechanical forms adds the rewording on which filters fail (Appendix~\ref{app:rankings}).
 
-A test on mechanical copies does more than inflate recall. It can also change which of two rules looks better. We compare nine single rules on the 126 duplicates and on seven mechanical forms of the same questions (Table~\ref{tab:forms}). Averaging the forms requires weights, so we draw 20,000 random mixtures of them. OT3 ranks first in every one (Appendix~\ref{app:rankings}). On the labeled duplicates cosine similarity leads with 71\%, followed by \texttt{fuzz.ratio} at 65 with 69\% and OT3 with 64\%. Cosine similarity leads OT3 by 6 points on the same questions (95\% interval $-$3 to 14). s1 beats cosine similarity in 96\% of the mixtures and trails it by 15 points on the labeled duplicates.
+\section{Which Fixes Work}
+\label{sec:fixes}
 
-The clearest reversal involves two rules a developer might well choose between. Averaged over the five forms of Table~\ref{tab:planted}, phrase agreement beats fuzzy matching by 13 points (95\% interval 7 to 20). On the labeled duplicates it loses by 30 (18 to 42). The order flips in every bootstrap resample. The reversal depends on the first halves and long prompts among those forms. On copies that keep the whole question, fuzzy matching leads by 100\% to 87\%. The false-alarm rate does not explain such reversals. Word 13-grams and fuzzy matching at 65 both flag 2.5\% of the mathematics controls. The 13-grams find 79\% of the mechanical copies against 74\% for fuzzy matching, but only 30\% of the labeled duplicates against 69\%.
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{1.6pt}
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{False alarms} & \multicolumn{3}{c}{Duplicates found} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-6}
+    & Contest & LeetCode & All & Heaviest & Prompt \\
+    Rule & (69) & (288) & (126) & (41) & (139) \\
+    \midrule
+    s1 & 53.6 & 75.3 & 56 & 2 & 100 \\
+    Cosine 0.85 & 1.4 & 1.0 & 71 & 22 & 7 \\
+    \midrule
+    Cosine 0.70 & 58.0 & 59.7 & 91 & 73 & 42 \\
+    Phrase or cosine & 4.3 & 2.4 & 73 & 22 & 100 \\
+    0.70 with LLM & 0.0 & 0.7 & 91 & 73 & $\leq$42 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Three fixes under the same test, in percent. The last three rows loosen the cosine threshold, combine two strict rules, and let a language model read what the 0.70 threshold retrieves. \emph{Heaviest} are the most heavily edited labeled duplicates and \emph{Prompt} are copies of controls inside longer prompts. We did not run the check on those, so 42\% is the most it could reach.}
+  \label{tab:fixes}
+\end{table}
 
-Copies that only change formatting come closer to the right order, with a Kendall's $\tau$ of 0.70 against 0.17 for the five forms of Table~\ref{tab:planted}. But OT3, fuzzy matching and cosine similarity all find at least 99\% of them, so such copies cannot tell the best rules apart. No choice of weights adds the heavy edits on which filters fail. The test needs different copies.
+A project whose filter fails this test can loosen the rule, combine strict rules or let a language model read the matches. The same test scores all three (Table~\ref{tab:fixes}).
 
-\subsection{Loosening alone brings false alarms back}
+\subsection{Loosening brings false alarms back}
 \label{sec:loosening}
 
 \begin{figure}[t]
@@ -258,7 +279,17 @@ Copies that only change formatting come closer to the right order, with a Kendal
 
 Could a developer simply loosen the threshold? With string rules the price is prohibitive (Figure~\ref{fig:loosening}). Word n-grams find 46\% of the most heavily edited duplicates once $n$ falls to 5, and at that length they flag 99\% of new contest problems. Fuzzy matching at 60 finds 29\% and flags 29\%. The two errors are two ends of one setting.
 
-Cosine similarity offers a far better trade. At 0.70 it flags about as many new contest problems as s1 (58\% against 54\%) but finds 73\% of the heaviest edits, against 2\%. On new LeetCode problems it flags 60\%, against 75\% for s1. The better trade still has a price. At 0.80 the rule finds 46\% of the heaviest edits and flags 12\% of new contest problems and 9\% of LeetCode problems. At 0.85 it finds 22\% and flags 1.4\% and 1.0\%. Research questions barely react, with one of 211 flagged at 0.70. The setting that suits one kind of question therefore fails on another, and only controls of each kind reveal it. The looser threshold also accepts 74\% of training problems that reviewers called altered versions of the benchmark question, against 36\% at 0.85 (Appendix~\ref{app:loosening}). That sample favors close matches, so both rates would be lower in a whole corpus.
+Cosine similarity offers a far better trade. At 0.70 it flags about as many new contest problems as s1 (58\% against 54\%) but finds 73\% of the heaviest edits, against 2\%. The better trade still has a price. At 0.80 the rule finds 46\% of the heaviest edits and flags 12\% of new contest problems and 9\% of LeetCode problems. At 0.85 it finds 22\% and flags 1.4\% and 1.0\%. Research questions barely react, with one of 211 flagged at 0.70. The setting that suits one kind of question therefore fails on another, and only controls of each kind reveal it. The looser threshold also accepts 74\% of training problems that reviewers called altered versions of the benchmark question, against 36\% at 0.85 (Appendix~\ref{app:loosening}). That sample favors close matches, so both rates would be lower in a whole corpus.
+
+\subsection{Combining strict rules misses rewording}
+\label{sec:combining}
+
+At 0.85 cosine similarity finds only 7\% of copies inside longer prompts, and phrase agreement finds all of them. Their union is an obvious candidate, and controls can choose its settings. On half of the mathematics controls we looked for the settings that find the most mechanical copies while flagging at most 2\% of clean questions. Over 200 random splits the most frequent choice was phrase agreement at 0.20 or cosine similarity at 0.85. Choices made on so few questions are fragile. The pair chosen on a split stays within the 2\% budget on its held-out questions in only 115 of the 200. We therefore fixed the most frequent pair and tested it on new questions. It flags 2 of 242 contest problems on T\"ulu~3 (0.8\%, 95\% interval 0.1 to 3.0\%), where s1 flags 59. That corpus is a seventh the size of Dolci. On Dolci the pair flags 7 of the 288 new LeetCode problems.
+
+The union does little for reworded questions. It finds 73\% of the labeled duplicates, against 71\% for cosine similarity alone, and the same 9 of the 41 heaviest edits. We had chosen its settings on mechanical copies, so nothing in the choice rewarded finding a question in other words (Appendix~\ref{sec:improve}).
+
+\subsection{Reading the matches removes false alarms}
+\label{sec:reading}
 
 What if something read each match? \citet{yang2023rephrase} proposed this retrieve-then-judge design. Their LLM Decontaminator retrieves by embedding and asks a language model whether the two questions are the same. The method is theirs, and we test both of its errors. We place their published prompt behind the 0.70 threshold with one current model, GPT-6 Astra. We fixed the prompt, the model and the pairs before seeing any answer.
 
@@ -266,7 +297,9 @@ On false alarms, the released tool reads only the closest document. There the mo
 % AUTHORS: confirm the next sentence by reading both pairs yourselves (leetcode 3895 and 3962, in work/llm_check/pairs_top10.jsonl).
 These two are not mistakes. Each repeats an older problem that Dolci holds in other words (Appendix~\ref{app:checks}).
 
-On misses, the check keeps every labeled duplicate that passes the threshold. Recall stays at 91\% on all 126 (81 to 98) and at 73\% on the 41 heaviest edits (46 to 93). The share of altered problems accepted falls from 74\% to 4\%. All 11 duplicates that are still missed have a cosine below 0.70, so the model never sees them. They include the sphere problem from our introduction. Copies inside longer prompts are a larger gap. At 0.70 retrieval finds only 42\% of such copies of our controls, and the check cannot recover the rest (Table~\ref{tab:embedding}). A second reader removes the false alarms in this test, and retrieval sets the limit on recall. Reading up to ten texts for each flagged question took 1,182 calls and about six dollars. Cleaning a corpus would need a call for every document above the threshold.
+On misses, the check keeps every labeled duplicate that passes the threshold. Recall stays at 91\% on all 126 (81 to 98) and at 73\% on the 41 heaviest edits (46 to 93). The share of altered problems accepted falls from 74\% to 4\%. All 11 duplicates that are still missed have a cosine below 0.70, so the model never sees them. They include the sphere problem from our introduction. Copies inside longer prompts are a larger gap. At 0.70 retrieval finds only 42\% of such copies of our controls, and the check cannot recover the rest (Table~\ref{tab:embedding}). A second reader removes the false alarms in this test, and retrieval sets the limit on recall.
+
+The last two fixes cover different edits. Reading makes a loose threshold usable and so recovers rewording, while phrase agreement recovers changes in length. A project could read the matches of both rules, which we did not test. Reading also has a cost. Up to ten texts for each flagged question took 1,182 calls and about six dollars. Cleaning Dolci of our 502 earlier mathematics questions would take at least 33,277 calls, one for each document above the threshold.
 
 \section{What a Decontamination Claim Should Report}
 \label{sec:practice}
@@ -275,19 +308,21 @@ A sentence such as \emph{we removed all 8-gram matches} leaves both errors open.
 
 \paragraph{False alarms by question type.} Run the filter on questions newer than the corpus and report how many it flags, separately for each kind of question the benchmark contains. On Dolci s1 flags 9\% of research questions and 75\% of LeetCode problems, and no single rate describes both. Count benchmark questions as well as documents. Give an upper bound too, since 59 controls without a flag are needed to support a rate below 5\% (Appendix~\ref{app:certification}).
 
-\paragraph{Recall by edit size.} Report recall separately for light and heavy edits, and state how far the test copies are from the original. A set of copies with no distance above 0.3 cannot show what happens beyond it. Paraphrases are a cheap way to reach that range. A single average over forms hides the failure and can reverse a comparison.
+\paragraph{Recall by edit size.} Report recall separately for light and heavy edits, and state how far the test copies are from the original. A set of copies with no distance above 0.3 cannot show what happens beyond it. Paraphrases are a cheap way to reach that range and to add reworded copies. A single average over forms hides the failure and can reverse a comparison.
 
 \paragraph{Both errors of the whole procedure.} If a second step reads the matches, test the two steps together. In our test a loose embedding threshold followed by a language model finds more duplicates than any string rule, and the only new questions it flags are two that repeat older problems. Its recall can be no better than that of the retrieval step, so report the retrieval threshold and what falls below it.
 
-\paragraph{The limits of the search.} State the fields searched, the benchmark versions, the tokenizer and the thresholds. Say which questions chose the thresholds and which ones tested them. Zero flags can mean a clean corpus, a scoring rule that cannot fire, or duplicates that were rewritten.
+\paragraph{The limits of the search.} State the fields searched, the benchmark versions, the tokenizer and the thresholds. Say which questions chose the thresholds and which ones tested them, since a choice made on few questions may not hold on others (Section~\ref{sec:combining}). Zero flags can mean a clean corpus, a scoring rule that cannot fire, or duplicates that were rewritten.
 
-Controls can also guide the choice of a filter that needs no language model. We used them to choose a union of phrase agreement at 0.20 and cosine similarity at 0.85, fixed it and tested it on new questions. It flags 2 of 242 contest problems on T\"ulu~3 (0.8\%, 95\% interval 0.1 to 3.0\%), where s1 flags 59, and 2.4\% of new LeetCode problems on Dolci. It finds 73\% of the labeled duplicates but only 22\% of the most heavily edited ones (Appendix~\ref{sec:improve}).
+\section{Conclusion}
+
+String filters react to shared wording. New contest questions have plenty of it and rewritten duplicates have little, so one filter can raise false alarms and miss duplicates at once. A test on easy copies shows neither error. Questions newer than the corpus reveal the first and copies of known edit size reveal the second. Together they tell a project which change to its filter is an improvement. A count of removed documents asks readers to trust the filter. The two error rates let them check it.
 
 \section*{Limitations}
 
-Our recall on real edits rests on one labeled dataset. Its 126 duplicates cover 62 questions, mostly from MATH-500, and its authors do not describe the reviewers. The pairs were proposed by n-gram overlap and by an embedding model, so duplicates that neither would propose are absent and recall over a whole corpus may be lower. This may favor cosine similarity in particular. Section~\ref{sec:loosening} was added after the main analysis and combines duplicates drawn mostly from MATH-500 with false alarms on newer contests. The share of heavy edits describes this sample and not contamination in general. The programming tests use one corpus and have no labeled duplicates, so they speak to false alarms alone.
+Our recall on real edits rests on one labeled dataset. Its 126 duplicates cover 62 questions, mostly from MATH-500, and its authors do not describe the reviewers. The pairs were proposed by n-gram overlap and by an embedding model, so duplicates that neither would propose are absent and recall over a whole corpus may be lower. This may favor cosine similarity in particular. The looser settings and the language-model check of Section~\ref{sec:fixes} were added after the main analysis, and they combine duplicates drawn mostly from MATH-500 with false alarms on newer contests. The share of heavy edits describes this sample and not contamination in general. The programming tests use one corpus and have no labeled duplicates, so they speak to false alarms alone.
 
-Temporal controls assume that a new problem did not circulate earlier. That fails for at least three of ours, and other cases may remain. Controls contain some repeated texts, and exact intervals treat items as independent. No measure of edit size is unrelated to every filter, which is why we report two. One model wrote the paraphrases, and their equivalence was not checked independently. We search first user turns only, and adapt T\"ulu~3's retrieval step. The language-model check uses one model and one prompt. It read the labeled pairs directly, while in a full corpus other texts could push a duplicate out of the ten it reads. We did not run it on copies inside longer prompts, so 42\% is the most it could recover there. If the undescribed reviewers relied on a language model themselves, its agreement with them would be overstated. The corpora were already filtered by their producers. We ran no training experiment, so we do not know how either error affects model scores.
+Temporal controls assume that a new problem did not circulate earlier. That fails for at least three of ours, and other cases may remain. Controls contain some repeated texts, and exact intervals treat items as independent. No measure of edit size is unrelated to every filter, which is why we report two. One model wrote the paraphrases, and their equivalence was not checked independently. We search first user turns only, and adapt T\"ulu~3's retrieval step. The language-model check uses one model and one prompt. It read the labeled pairs directly, while in a full corpus other texts could push a duplicate out of the ten it reads. We did not run it on copies inside longer prompts, so 42\% is the most it could recover there. If the undescribed reviewers relied on a language model themselves, its agreement with them would be overstated. We ran no training experiment, so we do not know how either error affects model scores.
 
 \bibliography{custom}
 \clearpage
@@ -309,7 +344,7 @@ We call the 502 mathematics problems published before Dolci the \emph{measuremen
 \label{app:checks}
 
 \paragraph{When a control fails.}
-A publication date tells us when a question appeared on a benchmark. Its content may be older. AIME I 2026 problem~1 occurs almost verbatim in T\"ulu~3's NuminaMath data uploaded in November 2024. This is the only OT-114K control flag on that corpus. We retain it in raw flag counts and identify it separately. On Dolci no string filter points to such a case. OT-114K flags no control, and the one T\"ulu~3 coverage match shares stock wording about a remainder modulo 1000. The language-model check of Section~\ref{sec:loosening} finds two among the LeetCode problems, both restated in other words. LeetCode 3895 asks how often a digit appears in the numbers of an array, which is an older exercise that Dolci contains. LeetCode 3962 asks for the largest subarray sum after at most $k$ swaps, which is the Codeforces problem \emph{Sereja and Swaps}. The source documents have cosines of 0.705 and 0.704 and are the fourth and eighth closest texts. We keep both problems in every count. s1 flags both, but through stock phrases in other documents and not through the ones they repeat. Without them its LeetCode rate would be 75.2\% in place of 75.3\%. These checks cannot exclude every earlier occurrence.
+A publication date tells us when a question appeared on a benchmark. Its content may be older. AIME I 2026 problem~1 occurs almost verbatim in T\"ulu~3's NuminaMath data uploaded in November 2024. This is the only OT-114K control flag on that corpus. We retain it in raw flag counts and identify it separately. On Dolci no string filter points to such a case. OT-114K flags no control, and the one T\"ulu~3 coverage match shares stock wording about a remainder modulo 1000. The language-model check of Section~\ref{sec:reading} finds two among the LeetCode problems, both restated in other words. LeetCode 3895 asks how often a digit appears in the numbers of an array, which is an older exercise that Dolci contains. LeetCode 3962 asks for the largest subarray sum after at most $k$ swaps, which is the Codeforces problem \emph{Sereja and Swaps}. The source documents have cosines of 0.705 and 0.704 and are the fourth and eighth closest texts. We keep both problems in every count. s1 flags both, but through stock phrases in other documents and not through the ones they repeat. Without them its LeetCode rate would be 75.2\% in place of 75.3\%. These checks cannot exclude every earlier occurrence.
 
 \paragraph{Checking what the filters matched.}
 A separate check examines the longest shared passages. In the first 100,000 Dolci documents, 127 measurement items and 36 controls share at least eight consecutive words with a document (Table~\ref{tab:longest-match}). Four of the five longest control matches concern the convention illustrated in Figure~\ref{fig:false_positive_example}. AIME often asks solvers to express a result as a reduced fraction $m/n$ and return $m+n$. Even a 15-word match can fall entirely within that instruction. The fifth passage defines a palindrome. In each case the phrase describes how to give an answer or interpret a term while leaving out the mathematical task.
@@ -439,7 +474,7 @@ For s1 and OT3 we find no detectable excess on earlier editions (Table~\ref{tab:
   \label{fig:scaling}
 \end{figure*}
 
-As we extend nested Dolci prefixes from 12,500 documents to the full corpus, the control rate rises from 6.8\% to 20.0\% for s1 and from 5.4\% to 22.9\% for OT3 (Figure~\ref{fig:scaling} and Appendix~\ref{app:scaling}). A larger prefix offers more chances to match and may also change the mix of sources. In T\"ulu~3 the first 100,000 math documents all come from one synthetic source. On these documents s1 flags 3.3\% of measurement items, rising to 28.3\% on the full corpus.
+As we extend nested Dolci prefixes from 12,500 documents to the full corpus, the control rate rises from 6.8\% to 20.0\% for s1 and from 5.4\% to 22.9\% for OT3 (Figure~\ref{fig:scaling} and Appendix~\ref{app:scaling}). A larger prefix offers more chances to match and may also change the mix of sources. The share of documents that a rule would discard grows with the number of questions instead. For 10 controls drawn at random, OT3 would discard 0.02\% of the documents on average, against 0.53\% for all 280, while the expected share of questions flagged stays at 22.9\%. In T\"ulu~3 the first 100,000 math documents all come from one synthetic source. On these documents s1 flags 3.3\% of measurement items, rising to 28.3\% on the full corpus.
 
 Across all T\"ulu~3 math documents, s1 and OT3 flag 19.2\% and 17.6\% of controls. On Nemotron they flag 7.1\% and 19.9\%, respectively (Table~\ref{tab:corpora}). Nemotron's controls are entirely research-derived, and its documents hold only 95,170 distinct questions. Comparing these percentages across corpora therefore changes both the documents searched and the questions used to test them.
 
@@ -477,7 +512,7 @@ Edited 89 & 34/89 & 15 {\footnotesize [$-$1, 35]} & 0 {\footnotesize [0, 0]} & 1
 \setlength{\tabcolsep}{6pt}
 \begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
-Distance & Labeled & Mech. & s1 & OT3 & T\"ulu~3 & decon$^{*}$ & Fuzzy & Phrase & Cosine \\
+Edit & Labeled & Mech. & s1 & OT3 & T\"ulu~3 & decon$^{*}$ & Fuzzy & Phrase & Cosine \\
 \midrule
 \multicolumn{10}{@{}l}{\emph{Word distance}} \\
 0--0.05 & 54 (27) & 570 & 91 & 98 & 72 & 72 & 100 & 67 & 100 \\
@@ -492,14 +527,20 @@ Distance & Labeled & Mech. & s1 & OT3 & T\"ulu~3 & decon$^{*}$ & Fuzzy & Phrase 
 0.15--0.3 & 21 (14) & 63 & 76 & 100 & 48 & 24 & 100 & 38 & 86 \\
 0.3--0.5 & 14 (10) & 4 & 57 & 57 & 7 & 14 & 100 & 21 & 86 \\
 0.5--1 & 41 (20) & 0 & 2 & 5 & 2 & 0 & 5 & 0 & 22 \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Kind of edit}} \\
+Same words & 48 (23) & 513 & 94 & 98 & 73 & 79 & 100 & 69 & 100 \\
+Words added & 12 (10) & 115 & 67 & 92 & 50 & 33 & 92 & 50 & 92 \\
+Words removed & 7 (5) & 0 & 86 & 100 & 100 & 14 & 100 & 71 & 100 \\
+Reworded & 59 (30) & 2 & 19 & 27 & 8 & 3 & 36 & 8 & 39 \\
 \bottomrule
 \end{tabular}
-\caption{Recall in percent on labeled duplicates by edit size. \emph{Labeled} counts pairs, with benchmark questions in parentheses, and \emph{Mech.} counts mechanical copies that keep the whole question.}
+\caption{Recall in percent on labeled duplicates by edit size and by kind of edit. \emph{Labeled} counts pairs, with benchmark questions in parentheses, and \emph{Mech.} counts mechanical copies that keep the whole question. A reworded copy both adds and removes words.}
 \label{tab:bins}
 \end{table*}
 We fixed the five ranges, the two measures and the comparison rule before the full analysis, after a pilot that used the character measure. The main text leads with words because character distance is so close to what fuzzy rules compute. A range enters the comparison if it holds at least 5 labeled duplicates and 20 mechanical copies. Within those ranges we reweight mechanical recall to the number of labeled duplicates in each and subtract labeled recall.
 
-Table~\ref{tab:robust} repeats this for each population. OT3 and fuzzy matching show almost no gap at equal edit size anywhere. For s1 the gap is 9 points or less in both unweighted analyses of all duplicates, and the weighted intervals are wide. On the 89 edited duplicates alone, phrase agreement and T\"ulu~3 keep large gaps under the word measure. These two rules react to typesetting, which that measure ignores. Table~\ref{tab:bins} gives recall in every range. Under the word measure all rules find at most one of the 12 duplicates in each of the two highest ranges.
+Table~\ref{tab:robust} repeats this for each population. OT3 and fuzzy matching show almost no gap at equal edit size anywhere. For s1 the gap is 9 points or less in both unweighted analyses of all duplicates, and the weighted intervals are wide. On the 89 edited duplicates alone, phrase agreement and T\"ulu~3 keep large gaps under the word measure. These two rules react to typesetting, which that measure mostly ignores. Table~\ref{tab:bins} gives recall in every range. Under the word measure all rules find at most one of the 12 duplicates in each of the two highest ranges.
 
 \begin{table}[t]
 \centering\small
@@ -530,6 +571,8 @@ Table~\ref{tab:withouttop} leaves out the question that supplies 10 of the 41 mo
 
 \texttt{decon} weights tokens by how often they occur in the indexed questions. Its counts here differ by one pair from Table~\ref{tab:labeledfull}, where all 594 pairs are indexed.
 
+\paragraph{Kind of edit.} Edit size says how much of a question changed and not in what way. We therefore also compute the share of the question's words that a copy drops and the share of the copy's words that are new. With a cut of 5\% on both, a copy keeps the same words, adds words, removes words, or does both and counts as reworded. We set this rule after the main analysis and after reading the pairs, but before looking at any filter's results by kind. The last block of Table~\ref{tab:bins} gives the results. Reworded copies make up 48 of the 56 duplicates that s1 misses and 43 of the 45 that OT3 misses. Size alone does not account for this, although the numbers become small. Between 0.15 and 0.3 in word distance, s1 finds 3 of 25 reworded duplicates and 3 of 5 others. One question supplies 14 of the 59 reworded duplicates, and without it s1 finds 10 of 45. The cut matters little. At 0\% and at 10\%, 48 and 46 of the duplicates that s1 misses are reworded. The word measure treats \texttt{ab} and \texttt{a b} in a formula as different words. When we read formulas letter by letter, 56 duplicates remain reworded and s1 finds 8 of them. All 560 paraphrases of our controls are reworded.
+
 \section{Rankings under other mixtures}
 \label{app:rankings}
 
@@ -555,7 +598,11 @@ Long prompt & 98 & 100 & 0 & 100 & 89 & 91 & 24 & 98 & 2 \\
 \caption{Recall in percent by kind of copy, on the questions of the 126 labeled duplicates. Cosine similarity finds nearly every reformatted copy and few copies whose length changed, so an average over all forms hides what it does on either.}
 \label{tab:forms}
 \end{table*}
-Section~\ref{sec:rankings} draws mixture weights from a uniform Dirichlet distribution over the seven mechanical forms in Table~\ref{tab:forms}. The result does not depend on that choice. OT3 also ranks first in every mixture when the weights are more extreme or more even (concentrations of 0.5 and 5) and when only the five forms of Table~\ref{tab:planted} are used. Kendall's $\tau$ between the ranking on labeled duplicates and the ranking on the average of those five forms is 0.17. It is 0.70 for the average of the three forms that only change formatting and 0.11 for the two that change length. Across pairs of rules that differ by at least 5 points on labeled duplicates, a random mixture of the seven forms puts 25\% in the wrong order on average.
+A test on mechanical copies can change which of two rules looks better. We compare nine single rules on the 126 duplicates and on seven mechanical forms of the same questions (Table~\ref{tab:forms}). Averaging the forms requires weights, so we draw 20,000 random mixtures of them from a uniform Dirichlet distribution. OT3 ranks first in every one. On the labeled duplicates cosine similarity leads with 71\%, followed by \texttt{fuzz.ratio} at 65 with 69\% and OT3 with 64\%. The lead of cosine similarity over OT3 is 6 points on the same questions (95\% interval $-$3 to 14). s1 beats cosine similarity in 96\% of the mixtures and trails it by 15 points on the labeled duplicates.
+
+The result does not depend on the distribution of the weights. OT3 also ranks first in every mixture when they are more extreme or more even (concentrations of 0.5 and 5) and when only the five forms of Table~\ref{tab:planted} are used. Kendall's $\tau$ between the ranking on labeled duplicates and the ranking on the average of those five forms is 0.17. It is 0.70 for the average of the three forms that only change formatting and 0.11 for the two that change length. Copies that only change formatting thus come closest to the right order, but OT3, fuzzy matching and cosine similarity all find at least 99\% of them, so such copies cannot tell the best rules apart. Across pairs of rules that differ by at least 5 points on labeled duplicates, a random mixture of the seven forms puts 25\% in the wrong order on average.
+
+The false-alarm rate does not explain such reversals. Word 13-grams and fuzzy matching at 65 both flag 2.5\% of the mathematics controls. Averaged over the five forms of Table~\ref{tab:planted}, the 13-grams find 79\% of the mechanical copies against 74\% for fuzzy matching, but they find only 30\% of the labeled duplicates against 69\%.
 
 These mixtures vary the weights and hold the questions fixed. The intervals in the text do the reverse.
 
@@ -815,7 +862,7 @@ Long prompt & 100 & 100 & 2 & 100 & 100 & 100 & 4 & 100 \\
 LeetCode problems come from a public mirror.\footnote{\url{https://huggingface.co/datasets/whiskwhite/leetcode-complete}, revision \texttt{54892fb1}.} We keep free problems in the Algorithms category that were used in a contest. We date each one by its contest number,\footnote{\url{https://github.com/doocs/leetcode}, revision \texttt{3b20ff82}.} since the dates in the mirror are approximate. The 288 controls come from contests held between January 3 and November 29, 2026. The ICPC-style problems come from the 2026 editions of DAPC, UKIEPC, BAPC and NWERC.\footnote{\url{https://huggingface.co/datasets/xiaoyuanwang/fresh-contest-problems-2026}, revision \texttt{c1fc77b9}.} LeetCode's text carries no stated license. Our release therefore contains a download script and problem numbers but no problem text.
 
 \paragraph{Procedure.}
-We fixed the sets, the filters and the primary question before running any filter except s1, which we had tried on LeetCode first. The primary question was how many LeetCode controls the fixed pair flags. These problems have no short reference answers, so \texttt{decon} scores the question alone. The planted forms are the description verbatim, the description reformatted, the full page with examples and constraints, the first half of its words, and the description inside a longer prompt. Reformatting turns LeetCode's HTML into markdown. For ICPC-style problems it changes \LaTeX{} delimiters as in Section~\ref{sec:planted}. The longer prompt places an unrelated Dolci code prompt before the problem. Each problem is scored against its own copy, except that \texttt{decon} searches all planted copies of a form at once. Table~\ref{tab:codeplanted} gives every form.
+We fixed the sets, the filters and the primary question before running any filter except s1, which we had tried on LeetCode first. The primary question was how many LeetCode controls the fixed pair flags. These problems have no short reference answers, so \texttt{decon} scores the question alone. The planted forms are the description verbatim, the description reformatted, the full page with examples and constraints, the first half of its words, and the description inside a longer prompt. Reformatting turns LeetCode's HTML into markdown. For ICPC-style problems it changes \LaTeX{} delimiters as in Section~\ref{sec:copies}. The longer prompt places an unrelated Dolci code prompt before the problem. Each problem is scored against its own copy, except that \texttt{decon} searches all planted copies of a form at once. Table~\ref{tab:codeplanted} gives every form.
 
 \paragraph{Full statements.}
 Searching for the whole statement adds examples, constraints and input formats, which contain further stock text. s1 then flags 256 of the 288 LeetCode controls (88.9\%) and 46 of the 47 ICPC-style ones. OT3 flags 164 (56.9\%) and 46. OT-114K and T\"ulu~3 flag none, and the fixed pair flags four and none. On the 2025 LeetCode problems s1 flags 84.7\% and OT3 58.1\%. We did not run \texttt{decon} on full statements.

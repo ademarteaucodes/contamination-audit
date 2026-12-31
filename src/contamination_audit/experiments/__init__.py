@@ -13,6 +13,7 @@ from .combined import CombinedFilter
 from .composition import Composition
 from .denominators import Denominators
 from .edit_size import EditSize
+from .edit_type import EditType
 from .embedding import EmbeddingFilter
 from .flag_causes import FlagCauses
 from .flag_counts import FlagCounts
@@ -68,6 +69,7 @@ EXPERIMENTS: dict[str, type[Experiment]] = {
         Composition,
         CodeDomain,
         EditSize,
+        EditType,
         Rankings,
         Denominators,
         Loosening,
